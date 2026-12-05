@@ -13,7 +13,7 @@ The ESP32 connects the phone app to the Daisy. It is a Bluetooth Low Energy (BLE
 | | |
 |---|---|
 | **Tested on a computer** | 91 bridge checks: MTU 23, 185 and 247; frames up to 529 bytes; bursts; a lost BLE fragment; UART garbage and overflow; every local message; the update flow, including a retried chunk, a gap and a bad hash. 17 end-to-end checks run the app's full connect sequence through the bridge into the real Daisy code (`HELLO`, whole catalog, all 64 preset names, edit buffer, a 30-step knob drag, preset load), plus a pairing request from the Daisy's buttons. |
-| **Compiled, not run** | Builds with ESP-IDF 5.3.2 with no warnings from this code: a 1.02 MB app (47 % of each update slot free), 52 % of DRAM used. It has never run on an ESP32, so pairing and notification flow control are still to be checked with a real phone. |
+| **Runs on the board** | Builds with ESP-IDF 6.1.1 with no warnings from this code: a 1.03 MB app (45 % of each update slot free), 54 % of DRAM used. Flashed through J4 on the first assembled board (ESP32 rev v3.1): it boots, starts the dual-mode controller and advertises as `PocketAmp-XXXX`. Not yet checked: a phone connection, pairing, notification flow control, the UART link to the Daisy, and Bluetooth updates. |
 | **Not implemented** | Receiving Bluetooth music (A2DP sink → I2S to the Daisy). The controller already runs in dual mode and the I2S lines are wired, so this can be added later without touching the BLE part. Until then `BT_INFO.a2dp` is always 0. |
 
 ## How it works
@@ -47,8 +47,8 @@ If the new firmware doesn't reach the end of start-up, the bootloader rolls back
 cd firmware/esp32/host && make test && make e2e
 ```
 
-## Build and flash the ESP32 (needs ESP-IDF 5.x)
-1. ESP-IDF 5.3.2 is installed on this computer in `~/esp/esp-idf`. Load it in each new terminal with `. ~/esp/esp-idf/export.sh`. On another computer, follow Espressif's "Get started" guide.
+## Build and flash the ESP32 (needs ESP-IDF 6.1)
+1. Install ESP-IDF 6.1.1 with Espressif's installer (on Windows it goes to `C:\esp\v6.1.1` and `C:\Espressif`). Open the "ESP-IDF 6.1 PowerShell" shortcut, or load it in any terminal with `. C:\Espressif\tools\Microsoft.v6.1.1.PowerShell_profile.ps1`. On macOS/Linux, use `. <idf path>/export.sh`. The OTA hash uses PSA Crypto (Mbed TLS 4), so ESP-IDF 5.x no longer builds this code unchanged.
 2. Build:
    ```bash
    cd firmware/esp32 && idf.py set-target esp32 && idf.py build
@@ -61,6 +61,7 @@ cd firmware/esp32/host && make test && make e2e
      cd firmware/esp32 && idf.py -p /dev/cu.usbserial-0001 flash monitor
      ```
    - The log shows `PocketAmp-XXXX ready`.
+   - J4 has no DTR/RTS, so esptool can't reset the chip itself. If `idf.py flash` says "Wrong boot mode" or "Invalid head of packet", the chip is often already waiting in download mode: flash again from `build/` with `python -m esptool --chip esp32 -p COM3 -b 460800 --before no-reset --after no-reset write-flash @flash_args`, then press RESET to start the firmware.
 4. **Later updates** can go over Bluetooth from the app (`ESP_FW_*`), or again through J4.
 
 ## Testing without the app
