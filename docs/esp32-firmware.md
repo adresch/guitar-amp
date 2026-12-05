@@ -13,7 +13,7 @@ The ESP32 connects the phone app to the Daisy. It is a Bluetooth Low Energy (BLE
 | | |
 |---|---|
 | **Tested on a computer** | 91 bridge checks: MTU 23, 185 and 247; frames up to 529 bytes; bursts; a lost BLE fragment; UART garbage and overflow; every local message; the update flow, including a retried chunk, a gap and a bad hash. 17 end-to-end checks run the app's full connect sequence through the bridge into the real Daisy code (`HELLO`, whole catalog, all 64 preset names, edit buffer, a 30-step knob drag, preset load), plus a pairing request from the Daisy's buttons. |
-| **Runs on the board** | Builds with ESP-IDF 6.1.1 with no warnings from this code: a 1.03 MB app (45 % of each update slot free), 54 % of DRAM used. Flashed through J4 on the first assembled board (ESP32 rev v3.1): it boots, starts the dual-mode controller and advertises as `PocketAmp-XXXX`. Not yet checked: a phone connection, pairing, notification flow control, the UART link to the Daisy, and Bluetooth updates. |
+| **Runs on the board** | Builds with ESP-IDF 6.1.1 with no warnings from this code: a 1.03 MB app (45 % of each update slot free), 54 % of DRAM used. Flashed through J4 on the first assembled board (ESP32 rev v3.1): it boots, starts the dual-mode controller and advertises as `PocketAmp-XXXX`. Checked with an Android phone and the app: it connects, and with the pairing window closed a new phone's pairing is refused (`pairing request refused`) and no bond is stored. Not yet checked: a successful pairing with the window open, notification flow control, the UART link to the Daisy, and Bluetooth updates. |
 | **Not implemented** | Receiving Bluetooth music (A2DP sink → I2S to the Daisy). The controller already runs in dual mode and the I2S lines are wired, so this can be added later without touching the BLE part. Until then `BT_INFO.a2dp` is always 0. |
 
 ## How it works
@@ -29,6 +29,7 @@ The ESP32 connects the phone app to the Daisy. It is a Bluetooth Low Energy (BLE
 ### Pairing and security
 - **"Just works" pairing:** the amp has no screen, so there's no PIN to show. LE Secure Connections with bonding are used, and the characteristics require encryption.
 - **New phones can only pair** during the 60 s after both preset buttons are held for 3 s. The Daisy sends `BT_PAIRING`, the ESP32 opens the window, and a phone that's already bonded reconnects at any time.
+- **The window check needs the phone to start pairing.** Bluedroid raises `ESP_GAP_BLE_SEC_REQ_EVT` (where the window is checked) only for a Pairing Request from the phone, not for pairing the ESP32 starts with `esp_ble_set_encryption()`. So the ESP32 requests security on connect only while the window is open. Otherwise the phone's first write gets "insufficient encryption/authentication": a bonded phone re-encrypts with its stored key, and a new phone starts pairing, which is refused.
 - **During development**, switch this off in `idf.py menuconfig` → Pocket amp → "Only accept new phones while pairing mode is open". Any phone can then connect without pairing, which also makes testing with generic BLE apps easier.
 - **`BT_FORGET_ALL`** removes every bonded phone.
 

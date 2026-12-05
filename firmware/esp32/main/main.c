@@ -38,6 +38,11 @@ static const uint8_t kFwVersion[3] = {0, 1, 0};
 #define PA_REQUIRE_PAIRING 0
 #endif
 
+/* The bridge task waits 2 ms per loop. At a 100 Hz tick that rounds to 0 ticks and the task spins
+ * on CPU 1 (task watchdog every 5 s, and the congestion retry in hook_notify stops waiting). */
+_Static_assert(CONFIG_FREERTOS_HZ >= 1000, "set CONFIG_FREERTOS_HZ=1000 (see sdkconfig.defaults)");
+#define PA_WAIT_MS(ms) (pdMS_TO_TICKS(ms) > 0 ? pdMS_TO_TICKS(ms) : 1)
+
 /* ------------------------------------------------------------------ pins (README pin map) */
 #define PA_UART      UART_NUM_2
 #define PA_UART_TX   17   /* -> Daisy D14 (USART1 RX) */
@@ -126,7 +131,7 @@ static bool hook_notify(void *ctx, const uint8_t *pkt, size_t len)
         if (!congested &&
             esp_ble_gatts_send_indicate(gattsIf, connId, handles[IDX_TX_VAL], (uint16_t)len, (uint8_t *)pkt, false) == ESP_OK)
             return true;
-        vTaskDelay(pdMS_TO_TICKS(2));
+        vTaskDelay(PA_WAIT_MS(2));
     }
     return false;
 }
@@ -244,7 +249,8 @@ static void gap_cb(esp_gap_ble_cb_event_t event, esp_ble_gap_cb_param_t *param)
         break;
     }
     case ESP_GAP_BLE_AUTH_CMPL_EVT:
-        if (!param->ble_security.auth_cmpl.success) ESP_LOGW(TAG, "pairing failed");
+        if (param->ble_security.auth_cmpl.success) ESP_LOGI(TAG, "link encrypted");
+        else ESP_LOGW(TAG, "pairing failed (reason 0x%x)", param->ble_security.auth_cmpl.fail_reason);
         break;
     default:
         break;
@@ -274,7 +280,12 @@ static void gatts_cb(esp_gatts_cb_event_t event, esp_gatt_if_t ifc, esp_ble_gatt
         notifyOn = false;
         congested = false;
 #if PA_REQUIRE_PAIRING
-        esp_ble_set_encryption(param->connect.remote_bda, ESP_BLE_SEC_ENCRYPT_NO_MITM);
+        /* Start security ourselves only while the pairing window is open. Pairing that this side starts
+         * never raises ESP_GAP_BLE_SEC_REQ_EVT (Bluedroid smp_proc_pair_cmd), so it would bypass the window
+         * check in gap_cb, even for a device that only spoofs a bonded phone's address. Otherwise the phone
+         * gets "insufficient encryption" on its first write: a bonded phone re-encrypts with its stored key,
+         * any other phone starts pairing, which gap_cb accepts or refuses. */
+        if (pairingOpen) esp_ble_set_encryption(param->connect.remote_bda, ESP_BLE_SEC_ENCRYPT_NO_MITM);
 #endif
         post(EV_CONNECT, NULL, 0);
         break;
@@ -324,7 +335,7 @@ static void bridge_task(void *arg)
             }
             free(e);
         }
-        int n = uart_read_bytes(PA_UART, buf, sizeof buf, pdMS_TO_TICKS(2));
+        int n = uart_read_bytes(PA_UART, buf, sizeof buf, PA_WAIT_MS(2));
         if (n > 0) pa_bridge_uart_rx(&bridge, buf, (size_t)n);
 
         int64_t now = esp_timer_get_time();
