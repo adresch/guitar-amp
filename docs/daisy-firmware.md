@@ -1,0 +1,114 @@
+# Daisy Seed firmware 0.1 (Proto 1)
+
+The audio and control firmware for the Daisy Seed. It speaks the protocol in [protocol.md](protocol.md), so this document is also the reference for **what the ESP32 bridge has to carry**.
+
+| Where | What |
+|---|---|
+| [firmware/daisy/core/](../firmware/daisy/core/) | Everything that doesn't touch hardware: effect blocks, chain, presets, engine, tuner, protocol server. Builds on a computer too. |
+| [firmware/daisy/src/main.cpp](../firmware/daisy/src/main.cpp) | Daisy hardware glue: audio callback, UART to the ESP32, buttons, pot, LED, headphone detect, QSPI storage |
+| [firmware/daisy/host/](../firmware/daisy/host/) | Computer-side tests and a renderer that writes each factory preset to a WAV file |
+| [firmware/common/pa_protocol.h](../firmware/common/pa_protocol.h) | Protocol definitions shared with the ESP32 firmware |
+
+## Status
+| | |
+|---|---|
+| **Tested on a computer** | 277 protocol and engine checks pass (`make test`): every message type the app uses, chain limits, saving and reloading through storage, the UART framing and the tuner (within 1 cent on 65–330 Hz test tones). All six factory presets render with no NaN or runaway feedback, at −13 to −16 dBFS RMS. |
+| **Compiled, not run** | Builds for the STM32H750 with ARM GCC 13.3 and current libDaisy with no warnings from this code: a 131 KB image (run from SRAM through the Daisy bootloader), 108 KB of the 128 KB fast data RAM (DTCM) used, and 8 MB of SDRAM for the effect arenas. It has never run on a Daisy, so the first power-up is still the real test. |
+| **Not listened to** | The amp, cab and effect voicings are designed and measured, not tuned by ear. Expect to adjust them once you hear them through the real input stage. |
+| **Not implemented** | File transfer (neural captures, IR sets), firmware update over Bluetooth, USB audio and USB control. The cab block uses a built-in filter model rather than IR files for now; its `ir` parameter is accepted and ignored. |
+
+## How it works
+```
+ guitar ─► AUDIO_IN_L ─► input gain (×1/×2) ─► 8-slot chain ─► preset level ─► master (pot) ─► limiter ─► AUDIO_OUT L/R
+                                    └─► tuner (decimated to 12 kHz, analyzed on the main loop)
+ ESP32 ◄─ UART 921600, COBS frames ─► protocol server ─► engine (presets, edit buffer, globals)
+```
+- **Audio:** 48 kHz with 48-sample buffers (1 ms of latency per buffer). The guitar is mono until the first stereo block (chorus, delays, reverbs), then stereo. A mono block placed after a stereo one sums the signal back to mono.
+- **Amps:** each amp runs 2–4 asymmetric soft-clipping gain stages at 4× oversampling (192 kHz), then a tone stack, then a power stage that sags (compresses as you play harder) and a presence control. The four models differ in stage count, gain range, filter frequencies, sag and controls, so the app can lay out each skin's own knob set.
+- **Changing a block or preset** fades the audio out over 5 ms, rebuilds, and fades back in. Bypass is a 5 ms crossfade. Turning knobs never interrupts the sound: each block recomputes its filters once per 1 ms buffer.
+- **Memory:** each chain slot owns a 1 MB area of SDRAM, so a 2-second delay or a long reverb always fits in whichever slot it lands in.
+- **Storage:** the 64 presets, the selected preset and the global settings are saved to QSPI flash at offset 0x700000, 1.5 s after the last change. Writing takes a few hundred ms on the main loop: audio keeps playing, but a Bluetooth command sent during that window can time out and is retried (§2 of the protocol).
+- **Hardware controls:**
+  - **Up/down buttons:** step through the presets, wrapping 64 → 1. Unsaved edits are dropped.
+  - **Holding both buttons for 3 s:** sends `BT_PAIRING` to the ESP32.
+  - **The pot:** sets the master volume, with an audio taper.
+  - **Headphone amp:** unmuted only while the jack switch detects a plug.
+- **LED:** green = normal, amber = unsaved edits, blue = tuner, red flash = clipping. Brightness follows the LED global setting.
+
+### Measured cost per block (on a computer)
+Only the ratios between blocks are meaningful. On a Mac the amps take about 45–65 ns per sample, reverbs about 17–20 ns, and the other blocks 2–12 ns. Scaled to the Daisy's 480 MHz Cortex-M7, an amp is roughly 10–15 % of the CPU, so a full factory preset should use about 25–35 %. **Measure on the Daisy** with `CpuLoadMeter` (the app shows it in `STATUS.cpu_pct`) and put the real numbers in `catalog.cpp`. The chain refuses changes over the 90 % budget using those numbers.
+
+## What the ESP32 bridge must do
+The Daisy side is complete for everything below. This is implemented in the ESP32 firmware ([esp32-firmware.md](esp32-firmware.md)), which has to:
+1. **Advertise** the BLE service and characteristics in protocol §1.3 and accept MTU up to 247.
+2. **Phone → Daisy:** reassemble BLE fragments into a frame, then COBS-encode it with a trailing `0x00` and write it to UART2 (IO17 → Daisy RX) at 921600 baud. Frames are at most 1030 bytes; a preset save is the largest common one at 529 bytes.
+3. **Daisy → phone:** split the UART stream on `0x00`, COBS-decode each frame, then send it as notifications with the 1-byte fragment header. A burst can be 4 frames at once: the response plus events.
+4. **Not forward** `0xE0–0xEF`. Answer them itself (`BT_GET_INFO`, `BT_SET_NAME`, `BT_FORGET_ALL`, `ESP_FW_*`), and handle `BT_PAIRING` from the Daisy by opening pairing for 60 s.
+5. **Send `BT_INFO` as an event (`seq 0`)** to the Daisy at boot and whenever the Bluetooth state changes. Payload: `name[24] · a2dp · codec · rssi · fw[3]`, 30 bytes. The Daisy uses it for `STATUS.a2dp` and the ESP32 version in `HELLO_RESP`.
+6. **Never check CRCs or interpret frames.** The Daisy drops corrupt frames, and the app retries on timeout.
+
+Traffic to size the buffers: knob drags send up to 30 `SET_PARAM` frames per second (12 bytes each before encoding). Tuner data comes at 20 Hz and meters at 10 Hz, each under 20 bytes. Status comes every 5 s. Everything else is request/response.
+
+## Build and run on a computer (works now)
+```bash
+cd firmware/daisy/host && make test
+```
+```bash
+cd firmware/daisy/host && make render
+```
+`make render` writes `out/00_dry_input.wav` (a synthetic guitar riff) and one WAV per factory preset. Pass your own recording, a mono 48 kHz WAV of a guitar DI, with `make render INPUT=/path/to/di.wav`.
+
+## Build and flash the Daisy (once you have one)
+1. Install the toolchain. This computer uses Arm GNU Toolchain 13.3 (unpacked in `~/toolchains`, add its `bin` to `PATH`) and `dfu-util` from Homebrew. Electro-Smith's "Daisy Toolchain" installer also works.
+2. Get libDaisy next to the project and build it:
+   ```bash
+   mkdir -p firmware/third_party && cd firmware/third_party && git clone --recurse-submodules https://github.com/electro-smith/libDaisy && git clone https://github.com/electro-smith/DaisySP && make -C libDaisy && make -C DaisySP
+   ```
+3. Build the firmware:
+   ```bash
+   cd firmware/daisy && make
+   ```
+4. **Once per Daisy:** install the Electro-Smith bootloader. The firmware is too big for the H750's 128 KB of internal flash, so it is stored in QSPI and copied to RAM at boot. Hold BOOT, tap RESET, then:
+   ```bash
+   cd firmware/daisy && make program-boot
+   ```
+5. **Flash the firmware:** tap RESET (the bootloader LED pulses for a few seconds), then:
+   ```bash
+   cd firmware/daisy && make program-dfu
+   ```
+6. **First boot:** the QSPI holds no saved presets yet, so the factory bank loads. Plug in headphones, turn up the pot, and you should hear preset 01.
+
+## Factory presets
+| # | Name | Chain |
+|---|---|---|
+| 01 | Sunday clean | Squeeze → Ranchero 57 → Cab (1x12 open) → Spring |
+| 02 | Edge of breakup | Squeeze → Velvet ODS → Cab (2x12 alnico) → Plate |
+| 03 | Plexi crunch | Gate → Clean boost → Albion JTM → Cab (4x12) → Digital delay → Plate (off) |
+| 04 | Drop C rhythm | Gate → Ember OD (as a tight boost) → Obsidian HG (Tight) → Cab (4x12) → Delay (off) → Hall (off) |
+| 05 | Soaring lead | Gate → Obsidian HG (Lead) → Cab (4x12) → Digital delay → Hall |
+| 06 | Ambient swells | Ranchero 57 → Cab → Chorus → Tape echo → Hall |
+| 07–64 | Init | Ranchero 57 → Cab |
+
+## Block catalog
+This is what the app receives through `GET_CATALOG`. It was generated from [catalog.cpp](../firmware/daisy/core/catalog.cpp). Parameter indexes are what `SET_PARAM` uses. CPU figures are estimates until measured on the Daisy.
+
+| Type | Key | Name | Stereo | CPU (est.) | Parameters (index: name, range, default) |
+|---|---|---|---|---|---|
+| `0x0101` | `dyn.gate` | Gate | no | 0.5 % | 0: Threshold -90 to -20 dB, default -60<br>1: Release 5 to 500 ms, default 80 |
+| `0x0102` | `dyn.comp` | Squeeze | no | 1.0 % | 0: Sustain 0–10, default 5<br>1: Attack 1 to 50 ms, default 8<br>2: Level -12 to 12 dB, default 0<br>3: Blend 0 to 100 %, default 100 |
+| `0x0201` | `drv.boost` | Clean boost | no | 0.5 % | 0: Gain 0 to 20 dB, default 6<br>1: Tone 0–10, default 5 |
+| `0x0202` | `drv.ember` | Ember OD | no | 1.5 % | 0: Drive 0–10, default 5<br>1: Tone 0–10, default 5<br>2: Level -20 to 10 dB, default 0 |
+| `0x0301` | `amp.ranchero57` | Ranchero 57 | no | 12.0 % | 0: Volume 0–10, default 4<br>1: Tone 0–10, default 6<br>2: Sag 0–10, default 5<br>3: Master 0–10, default 6<br>4: Level -20 to 10 dB, default 0 *(hidden)* |
+| `0x0302` | `amp.albion` | Albion JTM | no | 14.0 % | 0: Presence 0–10, default 5<br>1: Bass 0–10, default 5<br>2: Middle 0–10, default 6<br>3: Treble 0–10, default 6<br>4: Drive 0–10, default 6<br>5: Master 0–10, default 5<br>6: Level -20 to 10 dB, default 0 *(hidden)* |
+| `0x0303` | `amp.obsidian` | Obsidian HG | no | 16.0 % | 0: Channel (Clean / Crunch / Lead / Tight, default Lead)<br>1: Gain 0–10, default 7<br>2: Low 0–10, default 5<br>3: Mid 0–10, default 4<br>4: High 0–10, default 6<br>5: Master 0–10, default 5<br>6: Level -20 to 10 dB, default 0 *(hidden)* |
+| `0x0304` | `amp.velvet` | Velvet ODS | no | 14.0 % | 0: Gain 0–10, default 5<br>1: Bass 0–10, default 5<br>2: Mid 0–10, default 6<br>3: Treble 0–10, default 5<br>4: Presence 0–10, default 5<br>5: Master 0–10, default 5<br>6: Level -20 to 10 dB, default 0 *(hidden)* |
+| `0x0401` | `cab.ir` | Cab | no | 4.0 % | 0: Cab (1x12 Open / 2x12 Alnico / 4x12 Closed / 4x10 Tweed, default 1x12 Open)<br>1: IR set (file ID, 0 = built-in) *(hidden)*<br>2: Mic A position 0 to 100 %, default 20<br>3: Mic A distance 0 to 100 %, default 10<br>4: Mic B position 0 to 100 %, default 60<br>5: Mic B distance 0 to 100 %, default 40<br>6: Mic blend 0 to 100 %, default 65<br>7: Low cut 20 to 300 Hz, default 70<br>8: High cut 3000 to 16000 Hz, default 9000 |
+| `0x0501` | `eq.5band` | 5-band EQ | no | 1.0 % | 0: 100 Hz -12 to 12 dB, default 0<br>1: 400 Hz -12 to 12 dB, default 0<br>2: 800 Hz -12 to 12 dB, default 0<br>3: 1.6 kHz -12 to 12 dB, default 0<br>4: 3.2 kHz -12 to 12 dB, default 0<br>5: Level -12 to 12 dB, default 0 |
+| `0x0601` | `mod.chorus` | Chorus | yes | 1.5 % | 0: Rate 0.1 to 5 Hz, default 0.8<br>1: Depth 0 to 100 %, default 50<br>2: Mix 0 to 100 %, default 50 |
+| `0x0603` | `mod.trem` | Tremolo | no | 0.5 % | 0: Rate 1 to 12 Hz, default 5<br>1: Depth 0 to 100 %, default 50<br>2: Shape 0 to 100 %, default 0 |
+| `0x0701` | `dly.digital` | Digital delay | yes | 1.5 % | 0: Time 20 to 2000 ms, default 380<br>1: Repeats 0 to 95 %, default 30<br>2: Mix 0 to 100 %, default 25<br>3: Tone 0–10, default 7 |
+| `0x0702` | `dly.tape` | Tape echo | yes | 2.5 % | 0: Time 50 to 1000 ms, default 420<br>1: Repeats 0 to 100 %, default 38<br>2: Mix 0 to 100 %, default 24<br>3: Wobble 0–10, default 4 |
+| `0x0801` | `rev.spring` | Spring | yes | 4.5 % | 0: Decay 0–10, default 5<br>1: Tone 0–10, default 5<br>2: Mix 0 to 100 %, default 25<br>3: Pre-delay 0 to 100 ms, default 0 |
+| `0x0802` | `rev.plate` | Plate | yes | 4.0 % | 0: Decay 0–10, default 5<br>1: Tone 0–10, default 6<br>2: Mix 0 to 100 %, default 25<br>3: Pre-delay 0 to 100 ms, default 10 |
+| `0x0803` | `rev.hall` | Hall | yes | 4.0 % | 0: Decay 0–10, default 6<br>1: Tone 0–10, default 5<br>2: Mix 0 to 100 %, default 25<br>3: Pre-delay 0 to 100 ms, default 30 |
+| `0x0901` | `utl.volume` | Volume | no | 0.1 % | 0: Level -40 to 12 dB, default 0 |

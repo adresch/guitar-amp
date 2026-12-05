@@ -1,0 +1,9500 @@
+(export
+	(version "E")
+	(design
+		(source "/Users/antoinedresch/Documents/Guitar amp/kicad/guitar_amp.kicad_sch")
+		(date "2026-11-12T19:39:16")
+		(tool "Eeschema 10.0.0")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "Pocket guitar amp - top")
+				(company "Pocket guitar amp - Proto 1 (simplified Daisy Seed carrier)")
+				(rev "P1")
+				(date "2026-11-05")
+				(source "guitar_amp.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "2")
+			(name "/Power: USB-C 5 V + 3.3 V LDO/")
+			(tstamps "/4dd34271-3b7e-5244-98fe-cda8d9222d1a/")
+			(title_block
+				(title "Power: USB-C 5 V + 3.3 V LDO")
+				(company "Pocket guitar amp - Proto 1 (simplified Daisy Seed carrier)")
+				(rev "P1")
+				(date "2026-11-05")
+				(source "power.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "3")
+			(name "/MCU: Daisy Seed + controls/")
+			(tstamps "/593e757e-d308-56f9-a398-6a3466811941/")
+			(title_block
+				(title "MCU: Daisy Seed + controls")
+				(company "Pocket guitar amp - Proto 1 (simplified Daisy Seed carrier)")
+				(rev "P1")
+				(date "2026-11-05")
+				(source "mcu.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "4")
+			(name "/Audio: guitar in, headphones/")
+			(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			(title_block
+				(title "Audio: guitar in, headphones")
+				(company "Pocket guitar amp - Proto 1 (simplified Daisy Seed carrier)")
+				(rev "P1")
+				(date "2026-11-05")
+				(source "audio.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "5")
+			(name "/Wireless: ESP32 BLE control/")
+			(tstamps "/58d5bca2-3a8c-54f1-9e6a-f69c49cce5bf/")
+			(title_block
+				(title "Wireless: ESP32 BLE control")
+				(company "Pocket guitar amp - Proto 1 (simplified Daisy Seed carrier)")
+				(rev "P1")
+				(date "2026-11-05")
+				(source "wireless.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "C1")
+			(value "10u")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(description "Capacitor 10u 35V X5R 0805")
+			(fields
+				(field
+					(name "MPN") "C2012X5R1V106K125AC")
+				(field
+					(name "LCSC Part #") "C2168250")
+				(field
+					(name "AliExpress search") "0805 capacitor 10u 35V X5R 100pcs")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Capacitor 10u 35V X5R 0805")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "C2012X5R1V106K125AC")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C2168250")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0805 capacitor 10u 35V X5R 100pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power: USB-C 5 V + 3.3 V LDO")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Power: USB-C 5 V + 3.3 V LDO/")
+				(tstamps "/4dd34271-3b7e-5244-98fe-cda8d9222d1a/")
+			)
+			(tstamps "32d7fec2-5096-5a4c-af62-a1c1201a368d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "22u")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(description "Capacitor 22u 10V X5R 0805")
+			(fields
+				(field
+					(name "MPN") "C0805C226M8PACTU")
+				(field
+					(name "LCSC Part #") "C22442507")
+				(field
+					(name "AliExpress search") "0805 capacitor 22u 10V X5R 100pcs")
+				(field
+					(name "Notes") "Daisy VIN bulk")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Capacitor 22u 10V X5R 0805")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "C0805C226M8PACTU")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C22442507")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0805 capacitor 22u 10V X5R 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "Daisy VIN bulk")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power: USB-C 5 V + 3.3 V LDO")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Power: USB-C 5 V + 3.3 V LDO/")
+				(tstamps "/4dd34271-3b7e-5244-98fe-cda8d9222d1a/")
+			)
+			(tstamps "d30b80e4-9f19-5b0a-963a-146b9fafa471")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(description "Capacitor 100n 50V X7R 0603")
+			(fields
+				(field
+					(name "MPN") "C0603C104K5RACTU")
+				(field
+					(name "LCSC Part #") "C127833")
+				(field
+					(name "AliExpress search") "0603 capacitor 100n 50V X7R 100pcs")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Capacitor 100n 50V X7R 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "C0603C104K5RACTU")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C127833")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 capacitor 100n 50V X7R 100pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power: USB-C 5 V + 3.3 V LDO")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Power: USB-C 5 V + 3.3 V LDO/")
+				(tstamps "/4dd34271-3b7e-5244-98fe-cda8d9222d1a/")
+			)
+			(tstamps "3a773d9f-77ee-5833-ac1d-b90c7d032339")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C4")
+			(value "10u")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(description "Capacitor 10u 35V X5R 0805")
+			(fields
+				(field
+					(name "MPN") "C2012X5R1V106K125AC")
+				(field
+					(name "LCSC Part #") "C2168250")
+				(field
+					(name "AliExpress search") "0805 capacitor 10u 35V X5R 100pcs")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Capacitor 10u 35V X5R 0805")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "C2012X5R1V106K125AC")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C2168250")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0805 capacitor 10u 35V X5R 100pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power: USB-C 5 V + 3.3 V LDO")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Power: USB-C 5 V + 3.3 V LDO/")
+				(tstamps "/4dd34271-3b7e-5244-98fe-cda8d9222d1a/")
+			)
+			(tstamps "6abf97f0-7658-566e-ad41-3fec1d0d92b9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1")
+			(value "SMAJ5.0CA")
+			(footprint "Diode_SMD:D_SMA")
+			(description "TVS diode 5 V bidirectional, SMA: VBUS surge/ESD clamp")
+			(fields
+				(field
+					(name "MPN") "SMAJ5.0CA")
+				(field
+					(name "LCSC Part #") "C83324")
+				(field
+					(name "AliExpress search") "SMAJ5.0CA TVS SMA")
+				(field
+					(name "Footprint") "Diode_SMD:D_SMA")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "TVS diode 5 V bidirectional, SMA: VBUS surge/ESD clamp")
+			)
+			(libsource
+				(lib "Device")
+				(part "D_TVS")
+				(description "Bidirectional transient-voltage-suppression diode")
+			)
+			(property
+				(name "MPN")
+				(value "SMAJ5.0CA")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C83324")
+			)
+			(property
+				(name "AliExpress search")
+				(value "SMAJ5.0CA TVS SMA")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power: USB-C 5 V + 3.3 V LDO")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode TVS thyrector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/Power: USB-C 5 V + 3.3 V LDO/")
+				(tstamps "/4dd34271-3b7e-5244-98fe-cda8d9222d1a/")
+			)
+			(tstamps "8e4f771a-7dd0-5b7d-b82c-38765b3dba79")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D2")
+			(value "SS14")
+			(footprint "Diode_SMD:D_SMA")
+			(description "Schottky 1 A 40 V, SMA: stops the board back-feeding the USB-C port (e.g. from the Daisy's own USB)")
+			(fields
+				(field
+					(name "MPN") "SS14")
+				(field
+					(name "LCSC Part #") "C83852")
+				(field
+					(name "AliExpress search") "SS14 SMA schottky 1A 40V")
+				(field
+					(name "Footprint") "Diode_SMD:D_SMA")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Schottky 1 A 40 V, SMA: stops the board back-feeding the USB-C port (e.g. from the Daisy's own USB)")
+			)
+			(libsource
+				(lib "Diode")
+				(part "SS14")
+				(description "40V 1A Schottky Diode, SMA")
+			)
+			(property
+				(name "MPN")
+				(value "SS14")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C83852")
+			)
+			(property
+				(name "AliExpress search")
+				(value "SS14 SMA schottky 1A 40V")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power: USB-C 5 V + 3.3 V LDO")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode Schottky")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "D*SMA*")
+			)
+			(sheetpath
+				(names "/Power: USB-C 5 V + 3.3 V LDO/")
+				(tstamps "/4dd34271-3b7e-5244-98fe-cda8d9222d1a/")
+			)
+			(tstamps "b54da5e3-618c-5fba-888f-dfc0c471fc94")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J1")
+			(value "USB-C")
+			(footprint "Connector_USB:USB_C_Receptacle_GCT_USB4135-GF-A_6P_TopMnt_Horizontal")
+			(description "USB-C receptacle, power only (6 contacts), 3 A, fully surface-mount incl. shell tabs")
+			(fields
+				(field
+					(name "MPN") "USB4135-GF-A")
+				(field
+					(name "LCSC Part #") "C5438410")
+				(field
+					(name "AliExpress search") "USB-C 6 pin power only SMD receptacle")
+				(field
+					(name "Footprint") "Connector_USB:USB_C_Receptacle_GCT_USB4135-GF-A_6P_TopMnt_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "USB-C receptacle, power only (6 contacts), 3 A, fully surface-mount incl. shell tabs")
+			)
+			(libsource
+				(lib "Connector")
+				(part "USB_C_Receptacle_PowerOnly_6P")
+				(description "USB Power-Only 6P Type-C Receptacle connector")
+			)
+			(property
+				(name "MPN")
+				(value "USB4135-GF-A")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C5438410")
+			)
+			(property
+				(name "AliExpress search")
+				(value "USB-C 6 pin power only SMD receptacle")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power: USB-C 5 V + 3.3 V LDO")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "usb universal serial bus type-C power-only charging-only 6P 6C")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "USB*C*Receptacle*")
+			)
+			(sheetpath
+				(names "/Power: USB-C 5 V + 3.3 V LDO/")
+				(tstamps "/4dd34271-3b7e-5244-98fe-cda8d9222d1a/")
+			)
+			(tstamps "5a32968c-6d8c-58dc-9635-4a65888c19b2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "SH")
+						)
+						(pin
+							(num "A12")
+						)
+						(pin
+							(num "B12")
+						)
+						(pin
+							(num "A9")
+						)
+						(pin
+							(num "B9")
+						)
+						(pin
+							(num "A5")
+						)
+						(pin
+							(num "B5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "5.1k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 5.1k 1% 0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-075K1L")
+				(field
+					(name "LCSC Part #") "C105580")
+				(field
+					(name "AliExpress search") "0603 resistor 5.1k 1% 100pcs")
+				(field
+					(name "Notes") "Rd: tells any USB-C charger to supply 5 V")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 5.1k 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-075K1L")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C105580")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 resistor 5.1k 1% 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "Rd: tells any USB-C charger to supply 5 V")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power: USB-C 5 V + 3.3 V LDO")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Power: USB-C 5 V + 3.3 V LDO/")
+				(tstamps "/4dd34271-3b7e-5244-98fe-cda8d9222d1a/")
+			)
+			(tstamps "3e597b3d-c54c-5d95-acda-ccc29a0e699d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "5.1k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 5.1k 1% 0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-075K1L")
+				(field
+					(name "LCSC Part #") "C105580")
+				(field
+					(name "AliExpress search") "0603 resistor 5.1k 1% 100pcs")
+				(field
+					(name "Notes") "Rd: tells any USB-C charger to supply 5 V")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 5.1k 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-075K1L")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C105580")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 resistor 5.1k 1% 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "Rd: tells any USB-C charger to supply 5 V")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power: USB-C 5 V + 3.3 V LDO")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Power: USB-C 5 V + 3.3 V LDO/")
+				(tstamps "/4dd34271-3b7e-5244-98fe-cda8d9222d1a/")
+			)
+			(tstamps "5182c39b-1a77-5669-8c3e-289b41573aac")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP1")
+			(value "GND")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
+			(description "Test point GND (bare pad, nothing to buy)")
+			(fields
+				(field
+					(name "MPN") "-")
+				(field
+					(name "LCSC Part #")
+				)
+				(field
+					(name "AliExpress search")
+				)
+				(field
+					(name "Notes") "PCB pad only")
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Test point GND (bare pad, nothing to buy)")
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "MPN")
+				(value "-")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "")
+			)
+			(property
+				(name "AliExpress search")
+				(value "")
+			)
+			(property
+				(name "Notes")
+				(value "PCB pad only")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power: USB-C 5 V + 3.3 V LDO")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/Power: USB-C 5 V + 3.3 V LDO/")
+				(tstamps "/4dd34271-3b7e-5244-98fe-cda8d9222d1a/")
+			)
+			(tstamps "087a9a4d-e2fd-5768-8824-657e610c6514")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP2")
+			(value "+5V")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
+			(description "Test point +5V (bare pad, nothing to buy)")
+			(fields
+				(field
+					(name "MPN") "-")
+				(field
+					(name "LCSC Part #")
+				)
+				(field
+					(name "AliExpress search")
+				)
+				(field
+					(name "Notes") "PCB pad only")
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Test point +5V (bare pad, nothing to buy)")
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "MPN")
+				(value "-")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "")
+			)
+			(property
+				(name "AliExpress search")
+				(value "")
+			)
+			(property
+				(name "Notes")
+				(value "PCB pad only")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power: USB-C 5 V + 3.3 V LDO")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/Power: USB-C 5 V + 3.3 V LDO/")
+				(tstamps "/4dd34271-3b7e-5244-98fe-cda8d9222d1a/")
+			)
+			(tstamps "ea30773c-0e5b-53de-9a4e-e465684ad302")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP3")
+			(value "+3V3")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
+			(description "Test point +3V3 (bare pad, nothing to buy)")
+			(fields
+				(field
+					(name "MPN") "-")
+				(field
+					(name "LCSC Part #")
+				)
+				(field
+					(name "AliExpress search")
+				)
+				(field
+					(name "Notes") "PCB pad only")
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Test point +3V3 (bare pad, nothing to buy)")
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "MPN")
+				(value "-")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "")
+			)
+			(property
+				(name "AliExpress search")
+				(value "")
+			)
+			(property
+				(name "Notes")
+				(value "PCB pad only")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power: USB-C 5 V + 3.3 V LDO")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/Power: USB-C 5 V + 3.3 V LDO/")
+				(tstamps "/4dd34271-3b7e-5244-98fe-cda8d9222d1a/")
+			)
+			(tstamps "32f4c36f-754c-5a67-9cfc-3721a74aeec1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U1")
+			(value "AP2112K-3.3")
+			(footprint "Package_TO_SOT_SMD:SOT-23-5")
+			(description "3.3 V 600 mA LDO for ESP32, headphone amp and pull-ups")
+			(fields
+				(field
+					(name "MPN") "AP2112K-3.3TRG1")
+				(field
+					(name "LCSC Part #") "C51118")
+				(field
+					(name "AliExpress search") "AP2112K-3.3 SOT-23-5")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "3.3 V 600 mA LDO for ESP32, headphone amp and pull-ups")
+			)
+			(libsource
+				(lib "Regulator_Linear")
+				(part "AP2112K-3.3")
+				(description "600mA low dropout linear regulator, with enable pin, 3.8V-6V input voltage range, 3.3V fixed positive output, SOT-23-5")
+			)
+			(property
+				(name "MPN")
+				(value "AP2112K-3.3TRG1")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C51118")
+			)
+			(property
+				(name "AliExpress search")
+				(value "AP2112K-3.3 SOT-23-5")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power: USB-C 5 V + 3.3 V LDO")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "linear regulator ldo fixed positive")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOT?23?5*")
+			)
+			(sheetpath
+				(names "/Power: USB-C 5 V + 3.3 V LDO/")
+				(tstamps "/4dd34271-3b7e-5244-98fe-cda8d9222d1a/")
+			)
+			(tstamps "8358c04c-b22c-5372-9395-06068d5c850f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "A1")
+			(value "Daisy Seed (rev7)")
+			(footprint "guitar_amp:DaisySeed_Socket")
+			(description "STM32H750 480 MHz, 64 MB SDRAM, 8 MB QSPI, 24-bit codec. Buy from electro-smith.com")
+			(fields
+				(field
+					(name "MPN") "Daisy Seed 65MB")
+				(field
+					(name "LCSC Part #")
+				)
+				(field
+					(name "AliExpress search")
+				)
+				(field
+					(name "Footprint") "guitar_amp:DaisySeed_Socket")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "STM32H750 480 MHz, 64 MB SDRAM, 8 MB QSPI, 24-bit codec. Buy from electro-smith.com")
+			)
+			(libsource
+				(lib "guitar_amp")
+				(part "DaisySeed")
+				(description "Electro-Smith Daisy Seed (STM32H750, PCM3060 codec, 64MB SDRAM, 8MB QSPI)")
+			)
+			(property
+				(name "MPN")
+				(value "Daisy Seed 65MB")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "")
+			)
+			(property
+				(name "AliExpress search")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "MCU: Daisy Seed + controls")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/MCU: Daisy Seed + controls/")
+				(tstamps "/593e757e-d308-56f9-a398-6a3466811941/")
+			)
+			(tstamps "21daed5e-e90a-56ec-88b6-4acb551c59bc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "40")
+						)
+						(pin
+							(num "39")
+						)
+						(pin
+							(num "38")
+						)
+						(pin
+							(num "37")
+						)
+						(pin
+							(num "36")
+						)
+						(pin
+							(num "35")
+						)
+						(pin
+							(num "34")
+						)
+						(pin
+							(num "33")
+						)
+						(pin
+							(num "32")
+						)
+						(pin
+							(num "31")
+						)
+						(pin
+							(num "30")
+						)
+						(pin
+							(num "29")
+						)
+						(pin
+							(num "28")
+						)
+						(pin
+							(num "27")
+						)
+						(pin
+							(num "26")
+						)
+						(pin
+							(num "25")
+						)
+						(pin
+							(num "24")
+						)
+						(pin
+							(num "23")
+						)
+						(pin
+							(num "22")
+						)
+						(pin
+							(num "21")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C5")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(description "Capacitor 100n 50V X7R 0603")
+			(fields
+				(field
+					(name "MPN") "C0603C104K5RACTU")
+				(field
+					(name "LCSC Part #") "C127833")
+				(field
+					(name "AliExpress search") "0603 capacitor 100n 50V X7R 100pcs")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Capacitor 100n 50V X7R 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "C0603C104K5RACTU")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C127833")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 capacitor 100n 50V X7R 100pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "MCU: Daisy Seed + controls")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/MCU: Daisy Seed + controls/")
+				(tstamps "/593e757e-d308-56f9-a398-6a3466811941/")
+			)
+			(tstamps "66378177-441d-5197-a5aa-4cc91043d5a6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C6")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(description "Capacitor 100n 50V X7R 0603")
+			(fields
+				(field
+					(name "MPN") "C0603C104K5RACTU")
+				(field
+					(name "LCSC Part #") "C127833")
+				(field
+					(name "AliExpress search") "0603 capacitor 100n 50V X7R 100pcs")
+				(field
+					(name "Notes") "debounce")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Capacitor 100n 50V X7R 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "C0603C104K5RACTU")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C127833")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 capacitor 100n 50V X7R 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "debounce")
+			)
+			(property
+				(name "Sheetname")
+				(value "MCU: Daisy Seed + controls")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/MCU: Daisy Seed + controls/")
+				(tstamps "/593e757e-d308-56f9-a398-6a3466811941/")
+			)
+			(tstamps "7e9f8e31-bada-504c-b6a7-cc6855b411f0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C7")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(description "Capacitor 100n 50V X7R 0603")
+			(fields
+				(field
+					(name "MPN") "C0603C104K5RACTU")
+				(field
+					(name "LCSC Part #") "C127833")
+				(field
+					(name "AliExpress search") "0603 capacitor 100n 50V X7R 100pcs")
+				(field
+					(name "Notes") "debounce")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Capacitor 100n 50V X7R 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "C0603C104K5RACTU")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C127833")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 capacitor 100n 50V X7R 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "debounce")
+			)
+			(property
+				(name "Sheetname")
+				(value "MCU: Daisy Seed + controls")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/MCU: Daisy Seed + controls/")
+				(tstamps "/593e757e-d308-56f9-a398-6a3466811941/")
+			)
+			(tstamps "04731185-f10a-56db-8e06-12c9475f3553")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D3")
+			(value "RGB CA")
+			(footprint "LED_THT:LED_D5.0mm-4_RGB_Staggered_Pins")
+			(description "RGB LED 5 mm common anode, diffused. Pin order 1 red / 2 anode / 3 blue / 4 green (Kingbright datasheet)")
+			(fields
+				(field
+					(name "MPN") "WP154A4SEJ3VBDZGW/CA")
+				(field
+					(name "LCSC Part #") "C7151795")
+				(field
+					(name "AliExpress search") "5mm RGB LED common anode diffused")
+				(field
+					(name "Footprint") "LED_THT:LED_D5.0mm-4_RGB_Staggered_Pins")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "RGB LED 5 mm common anode, diffused. Pin order 1 red / 2 anode / 3 blue / 4 green (Kingbright datasheet)")
+			)
+			(libsource
+				(lib "Device")
+				(part "LED_RABG")
+				(description "RGB LED, red/anode/blue/green")
+			)
+			(property
+				(name "MPN")
+				(value "WP154A4SEJ3VBDZGW/CA")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C7151795")
+			)
+			(property
+				(name "AliExpress search")
+				(value "5mm RGB LED common anode diffused")
+			)
+			(property
+				(name "Sheetname")
+				(value "MCU: Daisy Seed + controls")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "LED RGB diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "LED* LED_SMD:* LED_THT:*")
+			)
+			(sheetpath
+				(names "/MCU: Daisy Seed + controls/")
+				(tstamps "/593e757e-d308-56f9-a398-6a3466811941/")
+			)
+			(tstamps "93023231-2948-59f5-b75c-e0698e0f0d14")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "220")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 220 1% 0603")
+			(fields
+				(field
+					(name "MPN") "ERJ-3EKF2200V")
+				(field
+					(name "LCSC Part #") "C403073")
+				(field
+					(name "AliExpress search") "0603 resistor 220 1% 100pcs")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 220 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "ERJ-3EKF2200V")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C403073")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 resistor 220 1% 100pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "MCU: Daisy Seed + controls")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/MCU: Daisy Seed + controls/")
+				(tstamps "/593e757e-d308-56f9-a398-6a3466811941/")
+			)
+			(tstamps "862e6ba4-8bbf-5a17-aa9f-9f07dc0c8677")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "47")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 47 1% 0603")
+			(fields
+				(field
+					(name "MPN") "ERJ-3EKF47R0V")
+				(field
+					(name "LCSC Part #") "C403245")
+				(field
+					(name "AliExpress search") "0603 resistor 47 1% 100pcs")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 47 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "ERJ-3EKF47R0V")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C403245")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 resistor 47 1% 100pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "MCU: Daisy Seed + controls")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/MCU: Daisy Seed + controls/")
+				(tstamps "/593e757e-d308-56f9-a398-6a3466811941/")
+			)
+			(tstamps "4c1656af-b734-509e-b207-be5a0df1d700")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R5")
+			(value "100")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 100 1% 0603")
+			(fields
+				(field
+					(name "MPN") "ERJ-3EKF1000V")
+				(field
+					(name "LCSC Part #") "C193336")
+				(field
+					(name "AliExpress search") "0603 resistor 100 1% 100pcs")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 100 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "ERJ-3EKF1000V")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C193336")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 resistor 100 1% 100pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "MCU: Daisy Seed + controls")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/MCU: Daisy Seed + controls/")
+				(tstamps "/593e757e-d308-56f9-a398-6a3466811941/")
+			)
+			(tstamps "46bba2c8-cdeb-55a9-a820-e2ae92d3327b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R6")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 10k 1% 0603")
+			(fields
+				(field
+					(name "MPN") "ERJ-3EKF1002V")
+				(field
+					(name "LCSC Part #") "C191124")
+				(field
+					(name "AliExpress search") "0603 resistor 10k 1% 100pcs")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 10k 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "ERJ-3EKF1002V")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C191124")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 resistor 10k 1% 100pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "MCU: Daisy Seed + controls")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/MCU: Daisy Seed + controls/")
+				(tstamps "/593e757e-d308-56f9-a398-6a3466811941/")
+			)
+			(tstamps "30fdd19f-cd09-50f2-900f-d3b12cdc881b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R7")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 10k 1% 0603")
+			(fields
+				(field
+					(name "MPN") "ERJ-3EKF1002V")
+				(field
+					(name "LCSC Part #") "C191124")
+				(field
+					(name "AliExpress search") "0603 resistor 10k 1% 100pcs")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 10k 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "ERJ-3EKF1002V")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C191124")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 resistor 10k 1% 100pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "MCU: Daisy Seed + controls")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/MCU: Daisy Seed + controls/")
+				(tstamps "/593e757e-d308-56f9-a398-6a3466811941/")
+			)
+			(tstamps "24de24e5-f000-59df-9188-6cd562d8b71b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "RV1")
+			(value "10k lin")
+			(footprint "guitar_amp:Potentiometer_Alps_RK09K_Single_Vertical")
+			(description "Potentiometer 10k linear, 9 mm, vertical: master volume -> ADC (check the suffix is the vertical-shaft type)")
+			(fields
+				(field
+					(name "MPN") "RK09K1130A5R")
+				(field
+					(name "LCSC Part #") "C209779")
+				(field
+					(name "AliExpress search") "RK09 9mm potentiometer B10K vertical")
+				(field
+					(name "Footprint") "guitar_amp:Potentiometer_Alps_RK09K_Single_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Potentiometer 10k linear, 9 mm, vertical: master volume -> ADC (check the suffix is the vertical-shaft type)")
+			)
+			(libsource
+				(lib "Device")
+				(part "R_Potentiometer_MountingPin")
+				(description "Potentiometer with a mounting pin")
+			)
+			(property
+				(name "MPN")
+				(value "RK09K1130A5R")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C209779")
+			)
+			(property
+				(name "AliExpress search")
+				(value "RK09 9mm potentiometer B10K vertical")
+			)
+			(property
+				(name "Sheetname")
+				(value "MCU: Daisy Seed + controls")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "resistor variable")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Potentiometer*")
+			)
+			(sheetpath
+				(names "/MCU: Daisy Seed + controls/")
+				(tstamps "/593e757e-d308-56f9-a398-6a3466811941/")
+			)
+			(tstamps "0c22f53f-3243-59ef-8f38-9f415a2fcf38")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "MP")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW1")
+			(value "PRESET UP")
+			(footprint "Button_Switch_THT:SW_PUSH_6mm")
+			(description "Tactile switch 6x6 mm THT: preset up")
+			(fields
+				(field
+					(name "MPN") "B3F-1000")
+				(field
+					(name "LCSC Part #") "C93157")
+				(field
+					(name "AliExpress search") "6x6x5 tactile switch THT")
+				(field
+					(name "Footprint") "Button_Switch_THT:SW_PUSH_6mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Tactile switch 6x6 mm THT: preset up")
+			)
+			(libsource
+				(lib "Switch")
+				(part "SW_Push")
+				(description "Push button switch, generic, two pins")
+			)
+			(property
+				(name "MPN")
+				(value "B3F-1000")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C93157")
+			)
+			(property
+				(name "AliExpress search")
+				(value "6x6x5 tactile switch THT")
+			)
+			(property
+				(name "Sheetname")
+				(value "MCU: Daisy Seed + controls")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "switch normally-open pushbutton push-button")
+			)
+			(sheetpath
+				(names "/MCU: Daisy Seed + controls/")
+				(tstamps "/593e757e-d308-56f9-a398-6a3466811941/")
+			)
+			(tstamps "852c14e0-49a2-553a-90a7-62db3b1970c4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW2")
+			(value "PRESET DOWN")
+			(footprint "Button_Switch_THT:SW_PUSH_6mm")
+			(description "Tactile switch 6x6 mm THT: preset down")
+			(fields
+				(field
+					(name "MPN") "B3F-1000")
+				(field
+					(name "LCSC Part #") "C93157")
+				(field
+					(name "AliExpress search") "6x6x5 tactile switch THT")
+				(field
+					(name "Footprint") "Button_Switch_THT:SW_PUSH_6mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Tactile switch 6x6 mm THT: preset down")
+			)
+			(libsource
+				(lib "Switch")
+				(part "SW_Push")
+				(description "Push button switch, generic, two pins")
+			)
+			(property
+				(name "MPN")
+				(value "B3F-1000")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C93157")
+			)
+			(property
+				(name "AliExpress search")
+				(value "6x6x5 tactile switch THT")
+			)
+			(property
+				(name "Sheetname")
+				(value "MCU: Daisy Seed + controls")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "switch normally-open pushbutton push-button")
+			)
+			(sheetpath
+				(names "/MCU: Daisy Seed + controls/")
+				(tstamps "/593e757e-d308-56f9-a398-6a3466811941/")
+			)
+			(tstamps "534ad5d0-ff70-56f9-a32e-936ba39171dc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C8")
+			(value "100p")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(description "Capacitor 100p 50V C0G 0603")
+			(fields
+				(field
+					(name "MPN") "CL10C101JB8NNNC")
+				(field
+					(name "LCSC Part #") "C14858")
+				(field
+					(name "AliExpress search") "0603 capacitor 100p 50V C0G 100pcs")
+				(field
+					(name "Notes") "RF filter")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Capacitor 100p 50V C0G 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "CL10C101JB8NNNC")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C14858")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 capacitor 100p 50V C0G 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "RF filter")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "83374867-dcd3-511f-a277-90ddeacd9812")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C9")
+			(value "22n")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(description "Capacitor 22n 50V C0G 0805")
+			(fields
+				(field
+					(name "MPN") "C0805C223J5GACTU")
+				(field
+					(name "LCSC Part #") "C2167719")
+				(field
+					(name "AliExpress search") "0805 capacitor 22n 50V C0G 100pcs")
+				(field
+					(name "Notes") "DC block, C0G = no microphonics")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Capacitor 22n 50V C0G 0805")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "C0805C223J5GACTU")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C2167719")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0805 capacitor 22n 50V C0G 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "DC block, C0G = no microphonics")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "413f8de5-6433-5682-820f-eb4570cd0b16")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C10")
+			(value "10u")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(description "Capacitor 10u 35V X5R 0805")
+			(fields
+				(field
+					(name "MPN") "C2012X5R1V106K125AC")
+				(field
+					(name "LCSC Part #") "C2168250")
+				(field
+					(name "AliExpress search") "0805 capacitor 10u 35V X5R 100pcs")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Capacitor 10u 35V X5R 0805")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "C2012X5R1V106K125AC")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C2168250")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0805 capacitor 10u 35V X5R 100pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "e422b16e-c590-524a-ba39-b8fec9950aa4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C11")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(description "Capacitor 100n 50V X7R 0603")
+			(fields
+				(field
+					(name "MPN") "C0603C104K5RACTU")
+				(field
+					(name "LCSC Part #") "C127833")
+				(field
+					(name "AliExpress search") "0603 capacitor 100n 50V X7R 100pcs")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Capacitor 100n 50V X7R 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "C0603C104K5RACTU")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C127833")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 capacitor 100n 50V X7R 100pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "72cbe0bd-df89-5103-9239-16d1ce5c47fb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C12")
+			(value "10u")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(description "Capacitor 10u 35V X5R 0805")
+			(fields
+				(field
+					(name "MPN") "C2012X5R1V106K125AC")
+				(field
+					(name "LCSC Part #") "C2168250")
+				(field
+					(name "AliExpress search") "0805 capacitor 10u 35V X5R 100pcs")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Capacitor 10u 35V X5R 0805")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "C2012X5R1V106K125AC")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C2168250")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0805 capacitor 10u 35V X5R 100pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "dc994910-aa53-517d-862d-10244ad753c1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C13")
+			(value "10u")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(description "Capacitor 10u 35V X5R 0805")
+			(fields
+				(field
+					(name "MPN") "C2012X5R1V106K125AC")
+				(field
+					(name "LCSC Part #") "C2168250")
+				(field
+					(name "AliExpress search") "0805 capacitor 10u 35V X5R 100pcs")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Capacitor 10u 35V X5R 0805")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "C2012X5R1V106K125AC")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C2168250")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0805 capacitor 10u 35V X5R 100pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "d742faa1-266b-5e85-9a83-7850a9f78659")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C14")
+			(value "2.2u")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(description "Capacitor 2.2u 25V X7R 0805")
+			(fields
+				(field
+					(name "MPN") "CL21B225KAFNNNE")
+				(field
+					(name "LCSC Part #") "C19110")
+				(field
+					(name "AliExpress search") "0805 capacitor 2.2u 25V X7R 100pcs")
+				(field
+					(name "Notes") "input DC block (7 Hz with 10k)")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Capacitor 2.2u 25V X7R 0805")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "CL21B225KAFNNNE")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C19110")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0805 capacitor 2.2u 25V X7R 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "input DC block (7 Hz with 10k)")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "1b87a1d7-eef4-58a4-91f8-94955c1ce1f1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C15")
+			(value "100p")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(description "Capacitor 100p 50V C0G 0603")
+			(fields
+				(field
+					(name "MPN") "CL10C101JB8NNNC")
+				(field
+					(name "LCSC Part #") "C14858")
+				(field
+					(name "AliExpress search") "0603 capacitor 100p 50V C0G 100pcs")
+				(field
+					(name "Notes") "Cfb: 160 kHz roll-off")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Capacitor 100p 50V C0G 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "CL10C101JB8NNNC")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C14858")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 capacitor 100p 50V C0G 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "Cfb: 160 kHz roll-off")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "8a6cf348-f769-568a-9980-851bf11ea8e6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C16")
+			(value "2.2u")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(description "Capacitor 2.2u 25V X7R 0805")
+			(fields
+				(field
+					(name "MPN") "CL21B225KAFNNNE")
+				(field
+					(name "LCSC Part #") "C19110")
+				(field
+					(name "AliExpress search") "0805 capacitor 2.2u 25V X7R 100pcs")
+				(field
+					(name "Notes") "input DC block (7 Hz with 10k)")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Capacitor 2.2u 25V X7R 0805")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "CL21B225KAFNNNE")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C19110")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0805 capacitor 2.2u 25V X7R 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "input DC block (7 Hz with 10k)")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "6ae49da2-494b-5c0b-877f-023e6d489f1b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C17")
+			(value "100p")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(description "Capacitor 100p 50V C0G 0603")
+			(fields
+				(field
+					(name "MPN") "CL10C101JB8NNNC")
+				(field
+					(name "LCSC Part #") "C14858")
+				(field
+					(name "AliExpress search") "0603 capacitor 100p 50V C0G 100pcs")
+				(field
+					(name "Notes") "Cfb: 160 kHz roll-off")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Capacitor 100p 50V C0G 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "CL10C101JB8NNNC")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C14858")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 capacitor 100p 50V C0G 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "Cfb: 160 kHz roll-off")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "806ad989-9b55-5f74-864f-b088b8534339")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C18")
+			(value "1u")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(description "Capacitor 1u 25V X5R 0603")
+			(fields
+				(field
+					(name "MPN") "GRM188R61E105KAADD")
+				(field
+					(name "LCSC Part #") "C3902541")
+				(field
+					(name "AliExpress search") "0603 capacitor 1u 25V X5R 100pcs")
+				(field
+					(name "Notes") "charge-pump flying cap")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Capacitor 1u 25V X5R 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "GRM188R61E105KAADD")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C3902541")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 capacitor 1u 25V X5R 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "charge-pump flying cap")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "c31a1c95-820f-554a-8b41-6626edb3f6cc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C19")
+			(value "2.2u")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(description "Capacitor 2.2u 16V X5R 0603")
+			(fields
+				(field
+					(name "MPN") "CL10A225KO8NNNC")
+				(field
+					(name "LCSC Part #") "C23630")
+				(field
+					(name "AliExpress search") "0603 capacitor 2.2u 16V X5R 100pcs")
+				(field
+					(name "Notes") "negative rail, must be >= flying cap")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Capacitor 2.2u 16V X5R 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "CL10A225KO8NNNC")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C23630")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 capacitor 2.2u 16V X5R 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "negative rail, must be >= flying cap")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "53e945b4-256a-5c56-aab9-7372498483d2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C20")
+			(value "2.2u")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(description "Capacitor 2.2u 16V X5R 0603")
+			(fields
+				(field
+					(name "MPN") "CL10A225KO8NNNC")
+				(field
+					(name "LCSC Part #") "C23630")
+				(field
+					(name "AliExpress search") "0603 capacitor 2.2u 16V X5R 100pcs")
+				(field
+					(name "Notes") "within 5 mm of VDD (TI)")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Capacitor 2.2u 16V X5R 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "CL10A225KO8NNNC")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C23630")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 capacitor 2.2u 16V X5R 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "within 5 mm of VDD (TI)")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "f8999eec-dba4-5121-97ec-abd647c04c96")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C21")
+			(value "10u")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(description "Capacitor 10u 35V X5R 0805")
+			(fields
+				(field
+					(name "MPN") "C2012X5R1V106K125AC")
+				(field
+					(name "LCSC Part #") "C2168250")
+				(field
+					(name "AliExpress search") "0805 capacitor 10u 35V X5R 100pcs")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Capacitor 10u 35V X5R 0805")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "C2012X5R1V106K125AC")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C2168250")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0805 capacitor 10u 35V X5R 100pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "b0f969e3-abbe-5deb-a114-8e8d814e6505")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D4")
+			(value "BAV99")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(description "Dual switching diode SOT-23, input clamp (pin1=anode->GND, pin2=cathode->+5VA, pin3=common)")
+			(fields
+				(field
+					(name "MPN") "BAV99LT1G")
+				(field
+					(name "LCSC Part #") "C82480")
+				(field
+					(name "AliExpress search") "BAV99 SOT-23")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Dual switching diode SOT-23, input clamp (pin1=anode->GND, pin2=cathode->+5VA, pin3=common)")
+			)
+			(libsource
+				(lib "Diode")
+				(part "BAV99")
+				(description "BAV99 High-speed switching diodes, SOT-23")
+			)
+			(property
+				(name "MPN")
+				(value "BAV99LT1G")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C82480")
+			)
+			(property
+				(name "AliExpress search")
+				(value "BAV99 SOT-23")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOT?23*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "fa4c3cb2-6303-5d57-93f5-7fe7d2ce11fa")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "FB1")
+			(value "600R@100M")
+			(footprint "Inductor_SMD:L_0603_1608Metric")
+			(description "Ferrite bead 600 ohm @ 100 MHz 1.3 A 0603: analog 5 V filter")
+			(fields
+				(field
+					(name "MPN") "BLM18KG601SN1D")
+				(field
+					(name "LCSC Part #") "C85833")
+				(field
+					(name "AliExpress search") "0603 ferrite bead 600R")
+				(field
+					(name "Footprint") "Inductor_SMD:L_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Ferrite bead 600 ohm @ 100 MHz 1.3 A 0603: analog 5 V filter")
+			)
+			(libsource
+				(lib "Device")
+				(part "FerriteBead")
+				(description "Ferrite bead")
+			)
+			(property
+				(name "MPN")
+				(value "BLM18KG601SN1D")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C85833")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 ferrite bead 600R")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "L ferrite bead inductor filter")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Inductor_* L_* *Ferrite*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "916bd9a9-83e5-5297-aa04-389e851ddacb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "FB2")
+			(value "600R@100M")
+			(footprint "Inductor_SMD:L_0603_1608Metric")
+			(description "Ferrite bead 600 ohm @ 100 MHz 1.3 A 0603: keeps ESP32 radio noise off the headphone amp")
+			(fields
+				(field
+					(name "MPN") "BLM18KG601SN1D")
+				(field
+					(name "LCSC Part #") "C85833")
+				(field
+					(name "AliExpress search") "0603 ferrite bead 600R")
+				(field
+					(name "Footprint") "Inductor_SMD:L_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Ferrite bead 600 ohm @ 100 MHz 1.3 A 0603: keeps ESP32 radio noise off the headphone amp")
+			)
+			(libsource
+				(lib "Device")
+				(part "FerriteBead")
+				(description "Ferrite bead")
+			)
+			(property
+				(name "MPN")
+				(value "BLM18KG601SN1D")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C85833")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 ferrite bead 600R")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "L ferrite bead inductor filter")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Inductor_* L_* *Ferrite*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "162ce48f-fd0f-5c64-8450-a0bdb3f7c673")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J2")
+			(value "GUITAR IN")
+			(footprint "guitar_amp:Jack_6.35mm_Neutrik_NMJ4HCD2_Horizontal")
+			(description "6.35 mm mono switched jack. Tip shorted to GND when unplugged (silent). Footprint = Neutrik NMJ4HCD2, adapt to your jack")
+			(fields
+				(field
+					(name "MPN") "NMJ4HCD2")
+				(field
+					(name "LCSC Part #")
+				)
+				(field
+					(name "AliExpress search") "6.35mm mono jack PCB switched")
+				(field
+					(name "Footprint") "guitar_amp:Jack_6.35mm_Neutrik_NMJ4HCD2_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "6.35 mm mono switched jack. Tip shorted to GND when unplugged (silent). Footprint = Neutrik NMJ4HCD2, adapt to your jack")
+			)
+			(libsource
+				(lib "Connector_Audio")
+				(part "AudioJack2_SwitchT")
+				(description "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)")
+			)
+			(property
+				(name "MPN")
+				(value "NMJ4HCD2")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "")
+			)
+			(property
+				(name "AliExpress search")
+				(value "6.35mm mono jack PCB switched")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "audio jack receptacle mono headphones phone TS connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Jack*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "eabe8e50-d650-5d52-aaae-1277d6fb6d45")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "S")
+						)
+						(pin
+							(num "T")
+						)
+						(pin
+							(num "TN")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J3")
+			(value "PHONES")
+			(footprint "guitar_amp:Jack_3.5mm_CUI_SJ1-3525N_Horizontal")
+			(description "3.5 mm stereo jack, switched: headphones / line out; TN switch = plug detect")
+			(fields
+				(field
+					(name "MPN") "SJ1-3525N")
+				(field
+					(name "LCSC Part #") "C20182915")
+				(field
+					(name "AliExpress search") "3.5mm stereo jack 5 pin switched PJ-307")
+				(field
+					(name "Footprint") "guitar_amp:Jack_3.5mm_CUI_SJ1-3525N_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "3.5 mm stereo jack, switched: headphones / line out; TN switch = plug detect")
+			)
+			(libsource
+				(lib "Connector_Audio")
+				(part "AudioJack3_SwitchTR")
+				(description "Audio Jack, 3 Poles (Stereo / TRS), Switched TR Poles (Normalling)")
+			)
+			(property
+				(name "MPN")
+				(value "SJ1-3525N")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C20182915")
+			)
+			(property
+				(name "AliExpress search")
+				(value "3.5mm stereo jack 5 pin switched PJ-307")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "audio jack receptacle stereo headphones phones TRS connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Jack*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "890c65db-4081-57f8-b2ef-52b735e5aa06")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "S")
+						)
+						(pin
+							(num "R")
+						)
+						(pin
+							(num "RN")
+						)
+						(pin
+							(num "T")
+						)
+						(pin
+							(num "TN")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R8")
+			(value "2.2M")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 2.2M 1% 0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-072M2L")
+				(field
+					(name "LCSC Part #") "C137747")
+				(field
+					(name "AliExpress search") "0603 resistor 2.2M 1% 100pcs")
+				(field
+					(name "Notes") "pop-free plug-in")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 2.2M 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-072M2L")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C137747")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 resistor 2.2M 1% 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "pop-free plug-in")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "24938a66-da51-5107-9db8-b985a7b312ba")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R9")
+			(value "2.2M")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 2.2M 1% 0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-072M2L")
+				(field
+					(name "LCSC Part #") "C137747")
+				(field
+					(name "AliExpress search") "0603 resistor 2.2M 1% 100pcs")
+				(field
+					(name "Notes") "Zin ~ 2.2M || 2.2M = 1.1 MOhm")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 2.2M 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-072M2L")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C137747")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 resistor 2.2M 1% 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "Zin ~ 2.2M || 2.2M = 1.1 MOhm")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "07c75035-ac1d-53f3-a43d-0d6fd67296ed")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R10")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 1k 1% 0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-071KL")
+				(field
+					(name "LCSC Part #") "C22548")
+				(field
+					(name "AliExpress search") "0603 resistor 1k 1% 100pcs")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 1k 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-071KL")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C22548")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 resistor 1k 1% 100pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "f8da0192-2a68-5d06-96ff-2e24f348f6b0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R11")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 10k 1% 0603")
+			(fields
+				(field
+					(name "MPN") "ERJ-3EKF1002V")
+				(field
+					(name "LCSC Part #") "C191124")
+				(field
+					(name "AliExpress search") "0603 resistor 10k 1% 100pcs")
+				(field
+					(name "Notes") "unity gain by default")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 10k 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "ERJ-3EKF1002V")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C191124")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 resistor 10k 1% 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "unity gain by default")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "f0215dce-f1c6-534b-bce8-df9e51b3e82a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R12")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 10k 1% 0603")
+			(fields
+				(field
+					(name "MPN") "ERJ-3EKF1002V")
+				(field
+					(name "LCSC Part #") "C191124")
+				(field
+					(name "AliExpress search") "0603 resistor 10k 1% 100pcs")
+				(field
+					(name "Notes") "fit for x2 (+6 dB) input gain")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 10k 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "ERJ-3EKF1002V")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C191124")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 resistor 10k 1% 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "fit for x2 (+6 dB) input gain")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "36511507-3854-597d-bb67-1b6d1799d6bf")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R13")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 100k 1% 0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-07100KL")
+				(field
+					(name "LCSC Part #") "C14675")
+				(field
+					(name "AliExpress search") "0603 resistor 100k 1% 100pcs")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 100k 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-07100KL")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C14675")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 resistor 100k 1% 100pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "c1d81efd-6a9a-5321-aa6a-4bf5df1687b8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R14")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 100k 1% 0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-07100KL")
+				(field
+					(name "LCSC Part #") "C14675")
+				(field
+					(name "AliExpress search") "0603 resistor 100k 1% 100pcs")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 100k 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-07100KL")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C14675")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 resistor 100k 1% 100pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "03db9ff0-9992-5b71-b7a1-fa7429ca6945")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R15")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 100k 1% 0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-07100KL")
+				(field
+					(name "LCSC Part #") "C14675")
+				(field
+					(name "AliExpress search") "0603 resistor 100k 1% 100pcs")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 100k 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-07100KL")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C14675")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 resistor 100k 1% 100pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "5b601e0d-181b-5f77-94ef-5f255071cb31")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R16")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 1k 1% 0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-071KL")
+				(field
+					(name "LCSC Part #") "C22548")
+				(field
+					(name "AliExpress search") "0603 resistor 1k 1% 100pcs")
+				(field
+					(name "Notes") "limits current into the Daisy input if a hot or active pickup exceeds its +-1.8 V rating")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 1k 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-071KL")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C22548")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 resistor 1k 1% 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "limits current into the Daisy input if a hot or active pickup exceeds its +-1.8 V rating")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "e4e1bbc5-0801-5391-b7b9-6e78137ae858")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R17")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 10k 1% 0603")
+			(fields
+				(field
+					(name "MPN") "ERJ-3EKF1002V")
+				(field
+					(name "LCSC Part #") "C191124")
+				(field
+					(name "AliExpress search") "0603 resistor 10k 1% 100pcs")
+				(field
+					(name "Notes") "Rin")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 10k 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "ERJ-3EKF1002V")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C191124")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 resistor 10k 1% 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "Rin")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "8b2f04a2-d98f-5ef4-b1a5-52af1b594f44")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R18")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 10k 1% 0603")
+			(fields
+				(field
+					(name "MPN") "ERJ-3EKF1002V")
+				(field
+					(name "LCSC Part #") "C191124")
+				(field
+					(name "AliExpress search") "0603 resistor 10k 1% 100pcs")
+				(field
+					(name "Notes") "Rfb")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 10k 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "ERJ-3EKF1002V")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C191124")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 resistor 10k 1% 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "Rfb")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "cee38865-6be6-5c69-b112-bdf35fc6f7ed")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R19")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 10k 1% 0603")
+			(fields
+				(field
+					(name "MPN") "ERJ-3EKF1002V")
+				(field
+					(name "LCSC Part #") "C191124")
+				(field
+					(name "AliExpress search") "0603 resistor 10k 1% 100pcs")
+				(field
+					(name "Notes") "Rin")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 10k 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "ERJ-3EKF1002V")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C191124")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 resistor 10k 1% 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "Rin")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "1345aab9-49d6-5132-ba3d-aca47b90ad93")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R20")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 10k 1% 0603")
+			(fields
+				(field
+					(name "MPN") "ERJ-3EKF1002V")
+				(field
+					(name "LCSC Part #") "C191124")
+				(field
+					(name "AliExpress search") "0603 resistor 10k 1% 100pcs")
+				(field
+					(name "Notes") "Rfb")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 10k 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "ERJ-3EKF1002V")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C191124")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 resistor 10k 1% 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "Rfb")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "61484ba2-c6ca-5b47-974f-c87a0336629d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R21")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 100k 1% 0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-07100KL")
+				(field
+					(name "LCSC Part #") "C14675")
+				(field
+					(name "AliExpress search") "0603 resistor 100k 1% 100pcs")
+				(field
+					(name "Notes") "amp muted until the MCU enables it (pop-free)")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 100k 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-07100KL")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C14675")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 resistor 100k 1% 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "amp muted until the MCU enables it (pop-free)")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "da95c034-b6f1-5cdd-8137-4068d1bc9637")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R22")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 10k 1% 0603")
+			(fields
+				(field
+					(name "MPN") "ERJ-3EKF1002V")
+				(field
+					(name "LCSC Part #") "C191124")
+				(field
+					(name "AliExpress search") "0603 resistor 10k 1% 100pcs")
+				(field
+					(name "Notes") "pulls HP_DET low when unplugged")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 10k 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "ERJ-3EKF1002V")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C191124")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 resistor 10k 1% 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "pulls HP_DET low when unplugged")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "2facbcb4-14fc-591f-be30-897edd01d862")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R23")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 10k 1% 0603")
+			(fields
+				(field
+					(name "MPN") "ERJ-3EKF1002V")
+				(field
+					(name "LCSC Part #") "C191124")
+				(field
+					(name "AliExpress search") "0603 resistor 10k 1% 100pcs")
+				(field
+					(name "Notes") "limits current from audio swing into GPIO")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 10k 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "ERJ-3EKF1002V")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C191124")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 resistor 10k 1% 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "limits current from audio swing into GPIO")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "1ee7ee4b-7dab-5e3c-aa15-71cb226d887f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R24")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 100k 1% 0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-07100KL")
+				(field
+					(name "LCSC Part #") "C14675")
+				(field
+					(name "AliExpress search") "0603 resistor 100k 1% 100pcs")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 100k 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-07100KL")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C14675")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 resistor 100k 1% 100pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "90c952e6-83fc-564c-bf9a-5bb294627400")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP4")
+			(value "+5VA")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
+			(description "Test point +5VA (bare pad, nothing to buy)")
+			(fields
+				(field
+					(name "MPN") "-")
+				(field
+					(name "LCSC Part #")
+				)
+				(field
+					(name "AliExpress search")
+				)
+				(field
+					(name "Notes") "PCB pad only")
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Test point +5VA (bare pad, nothing to buy)")
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "MPN")
+				(value "-")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "")
+			)
+			(property
+				(name "AliExpress search")
+				(value "")
+			)
+			(property
+				(name "Notes")
+				(value "PCB pad only")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "7a3f4190-aaf9-5167-8939-a53ffb37140c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP5")
+			(value "BUF_OUT")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
+			(description "Test point BUF_OUT (bare pad, nothing to buy)")
+			(fields
+				(field
+					(name "MPN") "-")
+				(field
+					(name "LCSC Part #")
+				)
+				(field
+					(name "AliExpress search")
+				)
+				(field
+					(name "Notes") "PCB pad only")
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Test point BUF_OUT (bare pad, nothing to buy)")
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "MPN")
+				(value "-")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "")
+			)
+			(property
+				(name "AliExpress search")
+				(value "")
+			)
+			(property
+				(name "Notes")
+				(value "PCB pad only")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "38ef372e-63f4-57b5-a20b-dda732dfbe27")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP6")
+			(value "GND")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
+			(description "Test point GND (bare pad, nothing to buy)")
+			(fields
+				(field
+					(name "MPN") "-")
+				(field
+					(name "LCSC Part #")
+				)
+				(field
+					(name "AliExpress search")
+				)
+				(field
+					(name "Notes") "PCB pad only")
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Test point GND (bare pad, nothing to buy)")
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "MPN")
+				(value "-")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "")
+			)
+			(property
+				(name "AliExpress search")
+				(value "")
+			)
+			(property
+				(name "Notes")
+				(value "PCB pad only")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "38cde293-7d63-58e6-b623-7680a6ebec14")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U2")
+			(value "MCP6022")
+			(footprint "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
+			(description "Dual CMOS RRIO op-amp, 8.7 nV/rtHz, pA bias -> ideal for 1 MOhm input")
+			(fields
+				(field
+					(name "MPN") "MCP6022-I/SN")
+				(field
+					(name "LCSC Part #") "C34047")
+				(field
+					(name "AliExpress search") "MCP6022 SOIC-8")
+				(field
+					(name "Footprint") "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Dual CMOS RRIO op-amp, 8.7 nV/rtHz, pA bias -> ideal for 1 MOhm input")
+			)
+			(libsource
+				(lib "Amplifier_Operational")
+				(part "MCP6022")
+				(description "Dual Operational Amplifiers, Rail-to-Rail Input/Output, DIP-8/SOIC-8/TSSOP-8")
+			)
+			(property
+				(name "MPN")
+				(value "MCP6022-I/SN")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C34047")
+			)
+			(property
+				(name "AliExpress search")
+				(value "MCP6022 SOIC-8")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "dual opamp rail-to-rail")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* TO*99* OnSemi*Micro8* TSSOP*3x3mm*P0.65mm* TSSOP*4.4x3mm*P0.65mm* MSOP*3x3mm*P0.65mm* SSOP*3.9x4.9mm*P0.635mm* LFCSP*2x2mm*P0.5mm* *SIP* SOIC*5.3x6.2mm*P1.27mm*")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "fefd7013-d6a9-50a4-b27c-b4a8344316e7" "8aa5f3e1-8f42-52b6-a75b-7a9ff4cb078f"
+				"7a0af781-a851-5f88-8efe-11e871ea27d5"
+			)
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+				(unit
+					(name "B")
+					(pins
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+				(unit
+					(name "C")
+					(pins
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U3")
+			(value "TPA6138A2")
+			(footprint "Package_SO:TSSOP-14_4.4x5mm_P0.65mm")
+			(description "25 mW ground-referenced headphone amp, no output caps; gain -1; UVP pin left open (internal pull-up)")
+			(fields
+				(field
+					(name "MPN") "TPA6138A2PWR")
+				(field
+					(name "LCSC Part #") "C183097")
+				(field
+					(name "AliExpress search") "TPA6138A2 TSSOP-14")
+				(field
+					(name "Footprint") "Package_SO:TSSOP-14_4.4x5mm_P0.65mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "25 mW ground-referenced headphone amp, no output caps; gain -1; UVP pin left open (internal pull-up)")
+			)
+			(libsource
+				(lib "guitar_amp")
+				(part "TPA6138A2")
+				(description "DirectPath stereo headphone driver, adjustable gain, TSSOP-14")
+			)
+			(property
+				(name "MPN")
+				(value "TPA6138A2PWR")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C183097")
+			)
+			(property
+				(name "AliExpress search")
+				(value "TPA6138A2 TSSOP-14")
+			)
+			(property
+				(name "Sheetname")
+				(value "Audio: guitar in, headphones")
+			)
+			(property
+				(name "Sheetfile")
+				(value "audio.kicad_sch")
+			)
+			(sheetpath
+				(names "/Audio: guitar in, headphones/")
+				(tstamps "/38baf974-cf87-5f52-847a-5b0345d26a7f/")
+			)
+			(tstamps "b2b2c3c7-6d5f-55b9-af5f-6ab741fa461f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "10")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C22")
+			(value "1u")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(description "Capacitor 1u 25V X5R 0603")
+			(fields
+				(field
+					(name "MPN") "GRM188R61E105KAADD")
+				(field
+					(name "LCSC Part #") "C3902541")
+				(field
+					(name "AliExpress search") "0603 capacitor 1u 25V X5R 100pcs")
+				(field
+					(name "Notes") "EN power-on delay")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Capacitor 1u 25V X5R 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "GRM188R61E105KAADD")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C3902541")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 capacitor 1u 25V X5R 100pcs")
+			)
+			(property
+				(name "Notes")
+				(value "EN power-on delay")
+			)
+			(property
+				(name "Sheetname")
+				(value "Wireless: ESP32 BLE control")
+			)
+			(property
+				(name "Sheetfile")
+				(value "wireless.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Wireless: ESP32 BLE control/")
+				(tstamps "/58d5bca2-3a8c-54f1-9e6a-f69c49cce5bf/")
+			)
+			(tstamps "94b603ea-553f-55a5-9eb1-4e2d840f1ece")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C23")
+			(value "22u")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(description "Capacitor 22u 10V X5R 0805")
+			(fields
+				(field
+					(name "MPN") "C0805C226M8PACTU")
+				(field
+					(name "LCSC Part #") "C22442507")
+				(field
+					(name "AliExpress search") "0805 capacitor 22u 10V X5R 100pcs")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Capacitor 22u 10V X5R 0805")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "C0805C226M8PACTU")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C22442507")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0805 capacitor 22u 10V X5R 100pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "Wireless: ESP32 BLE control")
+			)
+			(property
+				(name "Sheetfile")
+				(value "wireless.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Wireless: ESP32 BLE control/")
+				(tstamps "/58d5bca2-3a8c-54f1-9e6a-f69c49cce5bf/")
+			)
+			(tstamps "dbad4eb8-0361-513c-bd86-31896595cf4e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C24")
+			(value "10u")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(description "Capacitor 10u 35V X5R 0805")
+			(fields
+				(field
+					(name "MPN") "C2012X5R1V106K125AC")
+				(field
+					(name "LCSC Part #") "C2168250")
+				(field
+					(name "AliExpress search") "0805 capacitor 10u 35V X5R 100pcs")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Capacitor 10u 35V X5R 0805")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "C2012X5R1V106K125AC")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C2168250")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0805 capacitor 10u 35V X5R 100pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "Wireless: ESP32 BLE control")
+			)
+			(property
+				(name "Sheetfile")
+				(value "wireless.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Wireless: ESP32 BLE control/")
+				(tstamps "/58d5bca2-3a8c-54f1-9e6a-f69c49cce5bf/")
+			)
+			(tstamps "9007deda-97bf-5606-8a0e-617007453de3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C25")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(description "Capacitor 100n 50V X7R 0603")
+			(fields
+				(field
+					(name "MPN") "C0603C104K5RACTU")
+				(field
+					(name "LCSC Part #") "C127833")
+				(field
+					(name "AliExpress search") "0603 capacitor 100n 50V X7R 100pcs")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Capacitor 100n 50V X7R 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "C0603C104K5RACTU")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C127833")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 capacitor 100n 50V X7R 100pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "Wireless: ESP32 BLE control")
+			)
+			(property
+				(name "Sheetfile")
+				(value "wireless.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Wireless: ESP32 BLE control/")
+				(tstamps "/58d5bca2-3a8c-54f1-9e6a-f69c49cce5bf/")
+			)
+			(tstamps "b0d43a92-e65a-5590-98fa-239715ba9b7f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J4")
+			(value "ESP PROG")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical")
+			(description "Pin header 1x5 2.54 mm: ESP32 UART flashing: GND, TX, RX, EN, IO0 (no 3V3: board powers itself)")
+			(fields
+				(field
+					(name "MPN") "61300511121")
+				(field
+					(name "LCSC Part #")
+				)
+				(field
+					(name "AliExpress search") "2.54mm pin header 1x40 breakable")
+				(field
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Pin header 1x5 2.54 mm: ESP32 UART flashing: GND, TX, RX, EN, IO0 (no 3V3: board powers itself)")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x05")
+				(description "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "MPN")
+				(value "61300511121")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "")
+			)
+			(property
+				(name "AliExpress search")
+				(value "2.54mm pin header 1x40 breakable")
+			)
+			(property
+				(name "Sheetname")
+				(value "Wireless: ESP32 BLE control")
+			)
+			(property
+				(name "Sheetfile")
+				(value "wireless.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/Wireless: ESP32 BLE control/")
+				(tstamps "/58d5bca2-3a8c-54f1-9e6a-f69c49cce5bf/")
+			)
+			(tstamps "6fb088bc-42c2-5d46-b8da-a9f6e59e74c0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R25")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 10k 1% 0603")
+			(fields
+				(field
+					(name "MPN") "ERJ-3EKF1002V")
+				(field
+					(name "LCSC Part #") "C191124")
+				(field
+					(name "AliExpress search") "0603 resistor 10k 1% 100pcs")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 10k 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "ERJ-3EKF1002V")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C191124")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 resistor 10k 1% 100pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "Wireless: ESP32 BLE control")
+			)
+			(property
+				(name "Sheetfile")
+				(value "wireless.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Wireless: ESP32 BLE control/")
+				(tstamps "/58d5bca2-3a8c-54f1-9e6a-f69c49cce5bf/")
+			)
+			(tstamps "29571788-5595-509c-9539-d38c86aaace9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R26")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 10k 1% 0603")
+			(fields
+				(field
+					(name "MPN") "ERJ-3EKF1002V")
+				(field
+					(name "LCSC Part #") "C191124")
+				(field
+					(name "AliExpress search") "0603 resistor 10k 1% 100pcs")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 10k 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "ERJ-3EKF1002V")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C191124")
+			)
+			(property
+				(name "AliExpress search")
+				(value "0603 resistor 10k 1% 100pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "Wireless: ESP32 BLE control")
+			)
+			(property
+				(name "Sheetfile")
+				(value "wireless.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Wireless: ESP32 BLE control/")
+				(tstamps "/58d5bca2-3a8c-54f1-9e6a-f69c49cce5bf/")
+			)
+			(tstamps "a273dac0-18fa-505f-bb08-9cfac4bec3cc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW3")
+			(value "BOOT")
+			(footprint "Button_Switch_SMD:SW_SPST_TL3342")
+			(description "Tactile switch SMD: ESP32 boot")
+			(fields
+				(field
+					(name "MPN") "TL3342F160QG/TR")
+				(field
+					(name "LCSC Part #") "C2918453")
+				(field
+					(name "AliExpress search") "4x4x1.5 SMD tactile switch")
+				(field
+					(name "Footprint") "Button_Switch_SMD:SW_SPST_TL3342")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Tactile switch SMD: ESP32 boot")
+			)
+			(libsource
+				(lib "Switch")
+				(part "SW_Push")
+				(description "Push button switch, generic, two pins")
+			)
+			(property
+				(name "MPN")
+				(value "TL3342F160QG/TR")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C2918453")
+			)
+			(property
+				(name "AliExpress search")
+				(value "4x4x1.5 SMD tactile switch")
+			)
+			(property
+				(name "Sheetname")
+				(value "Wireless: ESP32 BLE control")
+			)
+			(property
+				(name "Sheetfile")
+				(value "wireless.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "switch normally-open pushbutton push-button")
+			)
+			(sheetpath
+				(names "/Wireless: ESP32 BLE control/")
+				(tstamps "/58d5bca2-3a8c-54f1-9e6a-f69c49cce5bf/")
+			)
+			(tstamps "d426b99e-ef31-5146-b59e-0a385eb9eef5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW4")
+			(value "RESET")
+			(footprint "Button_Switch_SMD:SW_SPST_TL3342")
+			(description "Tactile switch SMD: ESP32 reset")
+			(fields
+				(field
+					(name "MPN") "TL3342F160QG/TR")
+				(field
+					(name "LCSC Part #") "C2918453")
+				(field
+					(name "AliExpress search") "4x4x1.5 SMD tactile switch")
+				(field
+					(name "Footprint") "Button_Switch_SMD:SW_SPST_TL3342")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Tactile switch SMD: ESP32 reset")
+			)
+			(libsource
+				(lib "Switch")
+				(part "SW_Push")
+				(description "Push button switch, generic, two pins")
+			)
+			(property
+				(name "MPN")
+				(value "TL3342F160QG/TR")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C2918453")
+			)
+			(property
+				(name "AliExpress search")
+				(value "4x4x1.5 SMD tactile switch")
+			)
+			(property
+				(name "Sheetname")
+				(value "Wireless: ESP32 BLE control")
+			)
+			(property
+				(name "Sheetfile")
+				(value "wireless.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "switch normally-open pushbutton push-button")
+			)
+			(sheetpath
+				(names "/Wireless: ESP32 BLE control/")
+				(tstamps "/58d5bca2-3a8c-54f1-9e6a-f69c49cce5bf/")
+			)
+			(tstamps "b143ef2e-0c7b-5c06-8f62-099782efbfeb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U4")
+			(value "ESP32-WROOM-32E")
+			(footprint "guitar_amp:ESP32-WROOM-32E_NoVias")
+			(description "ESP32 module 4 MB flash: BLE control link (UART IO16/IO17 to the Daisy). I2S BCK=IO26 WS=IO25 DOUT=IO22 wired for later A2DP")
+			(fields
+				(field
+					(name "MPN") "ESP32-WROOM-32E-N4")
+				(field
+					(name "LCSC Part #") "C701341")
+				(field
+					(name "AliExpress search") "ESP32-WROOM-32E N4 module")
+				(field
+					(name "Footprint") "guitar_amp:ESP32-WROOM-32E_NoVias")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "ESP32 module 4 MB flash: BLE control link (UART IO16/IO17 to the Daisy). I2S BCK=IO26 WS=IO25 DOUT=IO22 wired for later A2DP")
+			)
+			(libsource
+				(lib "RF_Module")
+				(part "ESP32-WROOM-32E")
+				(description "RF Module, ESP32-D0WD-V3 SoC, without PSRAM, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 2.7-3.6V, onboard antenna, SMD")
+			)
+			(property
+				(name "MPN")
+				(value "ESP32-WROOM-32E-N4")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "C701341")
+			)
+			(property
+				(name "AliExpress search")
+				(value "ESP32-WROOM-32E N4 module")
+			)
+			(property
+				(name "Sheetname")
+				(value "Wireless: ESP32 BLE control")
+			)
+			(property
+				(name "Sheetfile")
+				(value "wireless.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "RF Radio BT ESP ESP32 Espressif onboard PCB antenna")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "ESP32?WROOM?32D*")
+			)
+			(sheetpath
+				(names "/Wireless: ESP32 BLE control/")
+				(tstamps "/58d5bca2-3a8c-54f1-9e6a-f69c49cce5bf/")
+			)
+			(tstamps "4fdcfbec-4787-57be-9b9c-974c38a2510e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "21")
+						)
+						(pin
+							(num "22")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "32")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "38")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "39")
+						)
+						(pin
+							(num "25")
+						)
+						(pin
+							(num "35")
+						)
+						(pin
+							(num "24")
+						)
+						(pin
+							(num "34")
+						)
+						(pin
+							(num "26")
+						)
+						(pin
+							(num "29")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "23")
+						)
+						(pin
+							(num "27")
+						)
+						(pin
+							(num "28")
+						)
+						(pin
+							(num "30")
+						)
+						(pin
+							(num "31")
+						)
+						(pin
+							(num "33")
+						)
+						(pin
+							(num "36")
+						)
+						(pin
+							(num "37")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "Amplifier_Operational")
+			(part "MCP6022")
+			(description "Dual Operational Amplifiers, Rail-to-Rail Input/Output, DIP-8/SOIC-8/TSSOP-8")
+			(docs "http://ww1.microchip.com/downloads/en/devicedoc/20001685e.pdf")
+			(footprints
+				(fp "SOIC*3.9x4.9mm*P1.27mm*")
+				(fp "DIP*W7.62mm*")
+				(fp "TO*99*")
+				(fp "OnSemi*Micro8*")
+				(fp "TSSOP*3x3mm*P0.65mm*")
+				(fp "TSSOP*4.4x3mm*P0.65mm*")
+				(fp "MSOP*3x3mm*P0.65mm*")
+				(fp "SSOP*3.9x4.9mm*P0.635mm*")
+				(fp "LFCSP*2x2mm*P0.5mm*")
+				(fp "*SIP*")
+				(fp "SOIC*5.3x6.2mm*P1.27mm*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "MCP6022")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet") "http://ww1.microchip.com/downloads/en/devicedoc/20001685e.pdf")
+				(field
+					(name "Description") "Dual Operational Amplifiers, Rail-to-Rail Input/Output, DIP-8/SOIC-8/TSSOP-8")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "2")
+					(name "-")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "+")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "V-")
+					(type "power_in")
+				)
+				(pin
+					(num "5")
+					(name "+")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "-")
+					(type "input")
+				)
+				(pin
+					(num "7")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "8")
+					(name "V+")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector")
+			(part "TestPoint")
+			(description "test point")
+			(footprints
+				(fp "Pin*")
+				(fp "Test*")
+			)
+			(fields
+				(field
+					(name "Reference") "TP")
+				(field
+					(name "Value") "TestPoint")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "test point")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector")
+			(part "USB_C_Receptacle_PowerOnly_6P")
+			(description "USB Power-Only 6P Type-C Receptacle connector")
+			(docs "https://www.usb.org/sites/default/files/documents/usb_type-c.zip")
+			(footprints
+				(fp "USB*C*Receptacle*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "USB_C_Receptacle_PowerOnly_6P")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet") "https://www.usb.org/sites/default/files/documents/usb_type-c.zip")
+				(field
+					(name "Description") "USB Power-Only 6P Type-C Receptacle connector")
+			)
+			(pins
+				(pin
+					(num "A5")
+					(name "CC1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "A9")
+					(name "VBUS")
+					(type "passive")
+				)
+				(pin
+					(num "A12")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "B5")
+					(name "CC2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B9")
+					(name "VBUS")
+					(type "passive")
+				)
+				(pin
+					(num "B12")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "SH")
+					(name "SHIELD")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector_Audio")
+			(part "AudioJack2_SwitchT")
+			(description "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)")
+			(footprints
+				(fp "Jack*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "AudioJack2_SwitchT")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)")
+			)
+			(pins
+				(pin
+					(num "S")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "T")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "TN")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector_Audio")
+			(part "AudioJack3_SwitchTR")
+			(description "Audio Jack, 3 Poles (Stereo / TRS), Switched TR Poles (Normalling)")
+			(footprints
+				(fp "Jack*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "AudioJack3_SwitchTR")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Audio Jack, 3 Poles (Stereo / TRS), Switched TR Poles (Normalling)")
+			)
+			(pins
+				(pin
+					(num "R")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "RN")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "S")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "T")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "TN")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_01x05")
+			(description "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x05")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "Pin_4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "Pin_5")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "C")
+			(description "Unpolarized capacitor")
+			(footprints
+				(fp "C_*")
+			)
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "D_TVS")
+			(description "Bidirectional transient-voltage-suppression diode")
+			(footprints
+				(fp "TO-???*")
+				(fp "*_Diode_*")
+				(fp "*SingleDiode*")
+				(fp "D_*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "D_TVS")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Bidirectional transient-voltage-suppression diode")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "FerriteBead")
+			(description "Ferrite bead")
+			(footprints
+				(fp "Inductor_*")
+				(fp "L_*")
+				(fp "*Ferrite*")
+			)
+			(fields
+				(field
+					(name "Reference") "FB")
+				(field
+					(name "Value") "FerriteBead")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Ferrite bead")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "LED_RABG")
+			(description "RGB LED, red/anode/blue/green")
+			(footprints
+				(fp "LED*")
+				(fp "LED_SMD:*")
+				(fp "LED_THT:*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "LED_RABG")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "RGB LED, red/anode/blue/green")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "RK")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "BK")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "GK")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "R")
+			(description "Resistor")
+			(footprints
+				(fp "R_*")
+			)
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "R_Potentiometer_MountingPin")
+			(description "Potentiometer with a mounting pin")
+			(footprints
+				(fp "Potentiometer*")
+			)
+			(fields
+				(field
+					(name "Reference") "RV")
+				(field
+					(name "Value") "R_Potentiometer_MountingPin")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Potentiometer with a mounting pin")
+				(field
+					(name "Sim.Device") "R")
+				(field
+					(name "Sim.Type") "POT")
+				(field
+					(name "Sim.Pins") "1=r0 2=wiper 3=r1")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "3")
+					(type "passive")
+				)
+				(pin
+					(num "MP")
+					(name "MountPin")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Diode")
+			(part "BAV99")
+			(description "BAV99 High-speed switching diodes, SOT-23")
+			(docs "https://assets.nexperia.com/documents/data-sheet/BAV99_SER.pdf")
+			(footprints
+				(fp "SOT?23*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "BAV99")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet") "https://assets.nexperia.com/documents/data-sheet/BAV99_SER.pdf")
+				(field
+					(name "Description") "BAV99 High-speed switching diodes, SOT-23")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "K")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Diode")
+			(part "SS14")
+			(description "40V 1A Schottky Diode, SMA")
+			(docs "https://www.vishay.com/docs/88746/ss12.pdf")
+			(footprints
+				(fp "D*SMA*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "SS14")
+				(field
+					(name "Footprint") "Diode_SMD:D_SMA")
+				(field
+					(name "Datasheet") "https://www.vishay.com/docs/88746/ss12.pdf")
+				(field
+					(name "Description") "40V 1A Schottky Diode, SMA")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "RF_Module")
+			(part "ESP32-WROOM-32E")
+			(description "RF Module, ESP32-D0WD-V3 SoC, without PSRAM, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 2.7-3.6V, onboard antenna, SMD")
+			(docs "https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf")
+			(footprints
+				(fp "ESP32?WROOM?32D*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "ESP32-WROOM-32E")
+				(field
+					(name "Footprint") "RF_Module:ESP32-WROOM-32D")
+				(field
+					(name "Datasheet") "https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf")
+				(field
+					(name "Description") "RF Module, ESP32-D0WD-V3 SoC, without PSRAM, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 2.7-3.6V, onboard antenna, SMD")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "VDD")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "EN")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "SENSOR_VP")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "SENSOR_VN")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "IO34")
+					(type "input")
+				)
+				(pin
+					(num "7")
+					(name "IO35")
+					(type "input")
+				)
+				(pin
+					(num "8")
+					(name "IO32")
+					(type "bidirectional")
+				)
+				(pin
+					(num "9")
+					(name "IO33")
+					(type "bidirectional")
+				)
+				(pin
+					(num "10")
+					(name "IO25")
+					(type "bidirectional")
+				)
+				(pin
+					(num "11")
+					(name "IO26")
+					(type "bidirectional")
+				)
+				(pin
+					(num "12")
+					(name "IO27")
+					(type "bidirectional")
+				)
+				(pin
+					(num "13")
+					(name "IO14")
+					(type "bidirectional")
+				)
+				(pin
+					(num "14")
+					(name "IO12")
+					(type "bidirectional")
+				)
+				(pin
+					(num "15")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "16")
+					(name "IO13")
+					(type "bidirectional")
+				)
+				(pin
+					(num "17")
+					(name "NC")
+					(type "no_connect")
+				)
+				(pin
+					(num "18")
+					(name "NC")
+					(type "no_connect")
+				)
+				(pin
+					(num "19")
+					(name "NC")
+					(type "no_connect")
+				)
+				(pin
+					(num "20")
+					(name "NC")
+					(type "no_connect")
+				)
+				(pin
+					(num "21")
+					(name "NC")
+					(type "no_connect")
+				)
+				(pin
+					(num "22")
+					(name "NC")
+					(type "no_connect")
+				)
+				(pin
+					(num "23")
+					(name "IO15")
+					(type "bidirectional")
+				)
+				(pin
+					(num "24")
+					(name "IO2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "25")
+					(name "IO0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "26")
+					(name "IO4")
+					(type "bidirectional")
+				)
+				(pin
+					(num "27")
+					(name "IO16")
+					(type "bidirectional")
+				)
+				(pin
+					(num "28")
+					(name "IO17")
+					(type "bidirectional")
+				)
+				(pin
+					(num "29")
+					(name "IO5")
+					(type "bidirectional")
+				)
+				(pin
+					(num "30")
+					(name "IO18")
+					(type "bidirectional")
+				)
+				(pin
+					(num "31")
+					(name "IO19")
+					(type "bidirectional")
+				)
+				(pin
+					(num "32")
+					(name "NC")
+					(type "no_connect")
+				)
+				(pin
+					(num "33")
+					(name "IO21")
+					(type "bidirectional")
+				)
+				(pin
+					(num "34")
+					(name "RXD0/IO3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "35")
+					(name "TXD0/IO1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "36")
+					(name "IO22")
+					(type "bidirectional")
+				)
+				(pin
+					(num "37")
+					(name "IO23")
+					(type "bidirectional")
+				)
+				(pin
+					(num "38")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "39")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Regulator_Linear")
+			(part "AP2112K-3.3")
+			(description "600mA low dropout linear regulator, with enable pin, 3.8V-6V input voltage range, 3.3V fixed positive output, SOT-23-5")
+			(docs "https://www.diodes.com/assets/Datasheets/AP2112.pdf")
+			(footprints
+				(fp "SOT?23?5*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "AP2112K-3.3")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
+				(field
+					(name "Datasheet") "https://www.diodes.com/assets/Datasheets/AP2112.pdf")
+				(field
+					(name "Description") "600mA low dropout linear regulator, with enable pin, 3.8V-6V input voltage range, 3.3V fixed positive output, SOT-23-5")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VIN")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "EN")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "NC")
+					(type "no_connect")
+				)
+				(pin
+					(num "5")
+					(name "VOUT")
+					(type "power_out")
+				)
+			)
+		)
+		(libpart
+			(lib "Switch")
+			(part "SW_Push")
+			(description "Push button switch, generic, two pins")
+			(fields
+				(field
+					(name "Reference") "SW")
+				(field
+					(name "Value") "SW_Push")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Push button switch, generic, two pins")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "guitar_amp")
+			(part "DaisySeed")
+			(description "Electro-Smith Daisy Seed (STM32H750, PCM3060 codec, 64MB SDRAM, 8MB QSPI)")
+			(docs "https://daisy.audio/hardware/Seed/")
+			(fields
+				(field
+					(name "Reference") "A")
+				(field
+					(name "Value") "DaisySeed")
+				(field
+					(name "Footprint") "guitar_amp:DaisySeed_Socket")
+				(field
+					(name "Datasheet") "https://daisy.audio/hardware/Seed/")
+				(field
+					(name "Description") "Electro-Smith Daisy Seed (STM32H750, PCM3060 codec, 64MB SDRAM, 8MB QSPI)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "D0/PB12")
+					(type "bidirectional")
+				)
+				(pin
+					(num "2")
+					(name "D1/SD_D3/PC11")
+					(type "bidirectional")
+				)
+				(pin
+					(num "3")
+					(name "D2/SD_D2/PC10")
+					(type "bidirectional")
+				)
+				(pin
+					(num "4")
+					(name "D3/SD_D1/PC9")
+					(type "bidirectional")
+				)
+				(pin
+					(num "5")
+					(name "D4/SD_D0/PC8")
+					(type "bidirectional")
+				)
+				(pin
+					(num "6")
+					(name "D5/SD_CMD/PD2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "7")
+					(name "D6/SD_CK/PC12")
+					(type "bidirectional")
+				)
+				(pin
+					(num "8")
+					(name "D7/PG10")
+					(type "bidirectional")
+				)
+				(pin
+					(num "9")
+					(name "D8/PG11")
+					(type "bidirectional")
+				)
+				(pin
+					(num "10")
+					(name "D9/PB4")
+					(type "bidirectional")
+				)
+				(pin
+					(num "11")
+					(name "D10/PB5")
+					(type "bidirectional")
+				)
+				(pin
+					(num "12")
+					(name "D11/I2C1_SCL/PB8")
+					(type "bidirectional")
+				)
+				(pin
+					(num "13")
+					(name "D12/I2C1_SDA/PB9")
+					(type "bidirectional")
+				)
+				(pin
+					(num "14")
+					(name "D13/USART1_TX/PB6")
+					(type "bidirectional")
+				)
+				(pin
+					(num "15")
+					(name "D14/USART1_RX/PB7")
+					(type "bidirectional")
+				)
+				(pin
+					(num "16")
+					(name "AUDIO_IN_L")
+					(type "passive")
+				)
+				(pin
+					(num "17")
+					(name "AUDIO_IN_R")
+					(type "passive")
+				)
+				(pin
+					(num "18")
+					(name "AUDIO_OUT_L")
+					(type "passive")
+				)
+				(pin
+					(num "19")
+					(name "AUDIO_OUT_R")
+					(type "passive")
+				)
+				(pin
+					(num "20")
+					(name "AGND")
+					(type "power_in")
+				)
+				(pin
+					(num "21")
+					(name "3V3A")
+					(type "power_out")
+				)
+				(pin
+					(num "22")
+					(name "A0/D15/PC0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "23")
+					(name "A1/D16/PA3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "24")
+					(name "A2/D17/PB1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "25")
+					(name "A3/D18/PA7")
+					(type "bidirectional")
+				)
+				(pin
+					(num "26")
+					(name "A4/D19/PA6")
+					(type "bidirectional")
+				)
+				(pin
+					(num "27")
+					(name "A5/D20/PC1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "28")
+					(name "A6/D21/PC4")
+					(type "bidirectional")
+				)
+				(pin
+					(num "29")
+					(name "A7/D22/PA5")
+					(type "bidirectional")
+				)
+				(pin
+					(num "30")
+					(name "A8/D23/PA4")
+					(type "bidirectional")
+				)
+				(pin
+					(num "31")
+					(name "A9/D24/PA1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "32")
+					(name "A10/D25/SAI2_SD_B/PA0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "33")
+					(name "D26/SAI2_SD_A/PD11")
+					(type "bidirectional")
+				)
+				(pin
+					(num "34")
+					(name "D27/SAI2_FS_B/PG9")
+					(type "bidirectional")
+				)
+				(pin
+					(num "35")
+					(name "A11/D28/SAI2_SCK_B/PA2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "36")
+					(name "D29/USB_HS_D-/PB14")
+					(type "bidirectional")
+				)
+				(pin
+					(num "37")
+					(name "D30/USB_HS_D+/PB15")
+					(type "bidirectional")
+				)
+				(pin
+					(num "38")
+					(name "3V3D")
+					(type "power_out")
+				)
+				(pin
+					(num "39")
+					(name "VIN")
+					(type "power_in")
+				)
+				(pin
+					(num "40")
+					(name "DGND")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "guitar_amp")
+			(part "TPA6138A2")
+			(description "DirectPath stereo headphone driver, adjustable gain, TSSOP-14")
+			(docs "https://www.ti.com/lit/ds/symlink/tpa6138a2.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "TPA6138A2")
+				(field
+					(name "Footprint") "Package_SO:TSSOP-14_4.4x5mm_P0.65mm")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tpa6138a2.pdf")
+				(field
+					(name "Description") "DirectPath stereo headphone driver, adjustable gain, TSSOP-14")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "+INR")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "-INR")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "OUTR")
+					(type "output")
+				)
+				(pin
+					(num "4")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "5")
+					(name "~{MUTE}")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "VSS")
+					(type "power_out")
+				)
+				(pin
+					(num "7")
+					(name "CN")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "CP")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "VDD")
+					(type "power_in")
+				)
+				(pin
+					(num "10")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "11")
+					(name "UVP")
+					(type "input")
+				)
+				(pin
+					(num "12")
+					(name "OUTL")
+					(type "output")
+				)
+				(pin
+					(num "13")
+					(name "-INL")
+					(type "input")
+				)
+				(pin
+					(num "14")
+					(name "+INL")
+					(type "input")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "Amplifier_Operational")
+			(uri "${KICAD9_SYMBOL_DIR}/Amplifier_Operational.kicad_sym")
+		)
+		(library
+			(logical "Connector")
+			(uri "${KICAD9_SYMBOL_DIR}/Connector.kicad_sym")
+		)
+		(library
+			(logical "Connector_Audio")
+			(uri "${KICAD9_SYMBOL_DIR}/Connector_Audio.kicad_sym")
+		)
+		(library
+			(logical "Connector_Generic")
+			(uri "${KICAD9_SYMBOL_DIR}/Connector_Generic.kicad_sym")
+		)
+		(library
+			(logical "Device")
+			(uri "${KICAD9_SYMBOL_DIR}/Device.kicad_sym")
+		)
+		(library
+			(logical "Diode")
+			(uri "${KICAD9_SYMBOL_DIR}/Diode.kicad_sym")
+		)
+		(library
+			(logical "RF_Module")
+			(uri "${KICAD9_SYMBOL_DIR}/RF_Module.kicad_sym")
+		)
+		(library
+			(logical "Regulator_Linear")
+			(uri "${KICAD9_SYMBOL_DIR}/Regulator_Linear.kicad_sym")
+		)
+		(library
+			(logical "Switch")
+			(uri "${KICAD9_SYMBOL_DIR}/Switch.kicad_sym")
+		)
+		(library
+			(logical "guitar_amp")
+			(uri "${KIPRJMOD}/guitar_amp.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "+3V3")
+			(class "Default")
+			(node
+				(ref "C23")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C24")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C25")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D3")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "FB2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R24")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R25")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R26")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP3")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "5")
+				(pinfunction "VOUT_5")
+				(pintype "power_out")
+			)
+			(node
+				(ref "U4")
+				(pin "2")
+				(pinfunction "VDD_2")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "2")
+			(name "+3V3A")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "21")
+				(pinfunction "3V3A_21")
+				(pintype "power_out")
+			)
+			(node
+				(ref "RV1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "+5V")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "39")
+				(pinfunction "VIN_39")
+				(pintype "power_in")
+			)
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D2")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "FB1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "1")
+				(pinfunction "VIN_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "3")
+				(pinfunction "EN_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "4")
+			(name "+5VA")
+			(class "Default")
+			(node
+				(ref "C11")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C12")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D4")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "FB1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R13")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP4")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "8")
+				(pinfunction "V+_8")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "5")
+			(name "/Audio: guitar in, headphones/+3V3_HP")
+			(class "Default")
+			(node
+				(ref "C20")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C21")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "FB2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "9")
+				(pinfunction "VDD_9")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "6")
+			(name "/Audio: guitar in, headphones/BUF_AC")
+			(class "Default")
+			(node
+				(ref "C13")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R15")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R16")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
+			(name "/Audio: guitar in, headphones/BUF_OUT")
+			(class "Default")
+			(node
+				(ref "C13")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP5")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "1")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "8")
+			(name "/Audio: guitar in, headphones/CPN")
+			(class "Default")
+			(node
+				(ref "C18")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "7")
+				(pinfunction "CN_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "/Audio: guitar in, headphones/CPP")
+			(class "Default")
+			(node
+				(ref "C18")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "8")
+				(pinfunction "CP_8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "10")
+			(name "/Audio: guitar in, headphones/GTR_AC")
+			(class "Default")
+			(node
+				(ref "C9")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D4")
+				(pin "3")
+				(pinfunction "K_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R10")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R9")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
+			(name "/Audio: guitar in, headphones/GTR_TIP")
+			(class "Default")
+			(node
+				(ref "C8")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C9")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "T")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "12")
+			(name "/Audio: guitar in, headphones/HPVSS")
+			(class "Default")
+			(node
+				(ref "C19")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "6")
+				(pinfunction "VSS_6")
+				(pintype "power_out")
+			)
+		)
+		(net
+			(code "13")
+			(name "/Audio: guitar in, headphones/HP_DET_SW")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "TN")
+				(pintype "passive")
+			)
+			(node
+				(ref "R23")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "14")
+			(name "/Audio: guitar in, headphones/HP_INL_AC")
+			(class "Default")
+			(node
+				(ref "C14")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R17")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "15")
+			(name "/Audio: guitar in, headphones/HP_INL_N")
+			(class "Default")
+			(node
+				(ref "C15")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R17")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R18")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "13")
+				(pinfunction "-INL_13")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "16")
+			(name "/Audio: guitar in, headphones/HP_INR_AC")
+			(class "Default")
+			(node
+				(ref "C16")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R19")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
+			(name "/Audio: guitar in, headphones/HP_INR_N")
+			(class "Default")
+			(node
+				(ref "C17")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R19")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R20")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "2")
+				(pinfunction "-INR_2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "18")
+			(name "/Audio: guitar in, headphones/HP_L")
+			(class "Default")
+			(node
+				(ref "C15")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "T")
+				(pintype "passive")
+			)
+			(node
+				(ref "R18")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R22")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "12")
+				(pinfunction "OUTL_12")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "19")
+			(name "/Audio: guitar in, headphones/HP_R")
+			(class "Default")
+			(node
+				(ref "C17")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "R")
+				(pintype "passive")
+			)
+			(node
+				(ref "R20")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "3")
+				(pinfunction "OUTR_3")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "20")
+			(name "/Audio: guitar in, headphones/OPA_FB")
+			(class "Default")
+			(node
+				(ref "R11")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R12")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "2")
+				(pinfunction "-_2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "21")
+			(name "/Audio: guitar in, headphones/OPA_INP")
+			(class "Default")
+			(node
+				(ref "R10")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "3")
+				(pinfunction "+_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "22")
+			(name "/Audio: guitar in, headphones/VREF")
+			(class "Default")
+			(node
+				(ref "C10")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R13")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R14")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R9")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "5")
+				(pinfunction "+_5")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "23")
+			(name "/Audio: guitar in, headphones/VREF_BUF")
+			(class "Default")
+			(node
+				(ref "R12")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "6")
+				(pinfunction "-_6")
+				(pintype "input")
+			)
+			(node
+				(ref "U2")
+				(pin "7")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "24")
+			(name "/MCU: Daisy Seed + controls/BTN_DN")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "9")
+				(pinfunction "D8/PG11_9")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "C7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "25")
+			(name "/MCU: Daisy Seed + controls/BTN_UP")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "8")
+				(pinfunction "D7/PG10_8")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "C6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "26")
+			(name "/MCU: Daisy Seed + controls/LED_B")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "25")
+				(pinfunction "A3/D18/PA7_25")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R4")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "27")
+			(name "/MCU: Daisy Seed + controls/LED_B_K")
+			(class "Default")
+			(node
+				(ref "D3")
+				(pin "3")
+				(pinfunction "BK_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "28")
+			(name "/MCU: Daisy Seed + controls/LED_G")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "26")
+				(pinfunction "A4/D19/PA6_26")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R5")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "29")
+			(name "/MCU: Daisy Seed + controls/LED_G_K")
+			(class "Default")
+			(node
+				(ref "D3")
+				(pin "4")
+				(pinfunction "GK_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "30")
+			(name "/MCU: Daisy Seed + controls/LED_R")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "24")
+				(pinfunction "A2/D17/PB1_24")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "31")
+			(name "/MCU: Daisy Seed + controls/LED_R_K")
+			(class "Default")
+			(node
+				(ref "D3")
+				(pin "1")
+				(pinfunction "RK_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "32")
+			(name "/MCU: Daisy Seed + controls/VOL_POT")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "22")
+				(pinfunction "A0/D15/PC0_22")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "C5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RV1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "33")
+			(name "/Power: USB-C 5 V + 3.3 V LDO/CC1")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "A5")
+				(pinfunction "CC1_A5")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "34")
+			(name "/Power: USB-C 5 V + 3.3 V LDO/CC2")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "B5")
+				(pinfunction "CC2_B5")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "35")
+			(name "/Wireless: ESP32 BLE control/ESP_RXD0")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "34")
+				(pinfunction "RXD0/IO3_34")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "36")
+			(name "/Wireless: ESP32 BLE control/ESP_TXD0")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "35")
+				(pinfunction "TXD0/IO1_35")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "37")
+			(name "AUDIO_IN_L")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "16")
+				(pinfunction "AUDIO_IN_L_16")
+				(pintype "passive")
+			)
+			(node
+				(ref "R16")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "38")
+			(name "AUDIO_OUT_L")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "18")
+				(pinfunction "AUDIO_OUT_L_18")
+				(pintype "passive")
+			)
+			(node
+				(ref "C14")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "39")
+			(name "AUDIO_OUT_R")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "19")
+				(pinfunction "AUDIO_OUT_R_19")
+				(pintype "passive")
+			)
+			(node
+				(ref "C16")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "40")
+			(name "ESP_EN")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "29")
+				(pinfunction "A7/D22/PA5_29")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "C22")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R25")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW4")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "3")
+				(pinfunction "EN_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "41")
+			(name "ESP_IO0")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "30")
+				(pinfunction "A8/D23/PA4_30")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J4")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "R26")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW3")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "25")
+				(pinfunction "IO0_25")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "42")
+			(name "GND")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "20")
+				(pinfunction "AGND_20")
+				(pintype "power_in")
+			)
+			(node
+				(ref "A1")
+				(pin "40")
+				(pinfunction "DGND_40")
+				(pintype "power_in")
+			)
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C10")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C11")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C12")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C19")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C20")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C21")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C22")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C23")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C24")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C25")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C8")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "2")
+				(pinfunction "A2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D4")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "A12")
+				(pinfunction "GND_A12")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "B12")
+				(pinfunction "GND_B12")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "SH")
+				(pinfunction "SHIELD_SH")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "S")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "TN")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "S")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R14")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R15")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R21")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R22")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "RV1")
+				(pin "3")
+				(pinfunction "3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "RV1")
+				(pin "MP")
+				(pinfunction "MountPin_MP")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW2")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW3")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW4")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP6")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U2")
+				(pin "4")
+				(pinfunction "V-_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U3")
+				(pin "1")
+				(pinfunction "+INR_1")
+				(pintype "input")
+			)
+			(node
+				(ref "U3")
+				(pin "10")
+				(pinfunction "GND_10")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U3")
+				(pin "14")
+				(pinfunction "+INL_14")
+				(pintype "input")
+			)
+			(node
+				(ref "U3")
+				(pin "4")
+				(pinfunction "GND_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "15")
+				(pinfunction "GND_15")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "38")
+				(pinfunction "GND_38")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "39")
+				(pinfunction "GND_39")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "43")
+			(name "H7_RX")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "15")
+				(pinfunction "D14/USART1_RX/PB7_15")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U4")
+				(pin "28")
+				(pinfunction "IO17_28")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "44")
+			(name "H7_TX")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "14")
+				(pinfunction "D13/USART1_TX/PB6_14")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U4")
+				(pin "27")
+				(pinfunction "IO16_27")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "45")
+			(name "HP_DET")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "10")
+				(pinfunction "D9/PB4_10")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R23")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R24")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "46")
+			(name "HP_EN")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "11")
+				(pinfunction "D10/PB5_11")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R21")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "5")
+				(pinfunction "~{MUTE}_5")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "47")
+			(name "I2S_BCLK")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "35")
+				(pinfunction "A11/D28/SAI2_SCK_B/PA2_35")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U4")
+				(pin "11")
+				(pinfunction "IO26_11")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "48")
+			(name "I2S_DIN_ESP")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "33")
+				(pinfunction "D26/SAI2_SD_A/PD11_33")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U4")
+				(pin "7")
+				(pinfunction "IO35_7")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "49")
+			(name "I2S_DOUT_ESP")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "32")
+				(pinfunction "A10/D25/SAI2_SD_B/PA0_32")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U4")
+				(pin "36")
+				(pinfunction "IO22_36")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "50")
+			(name "I2S_WS")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "34")
+				(pinfunction "D27/SAI2_FS_B/PG9_34")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U4")
+				(pin "10")
+				(pinfunction "IO25_10")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "51")
+			(name "VBUS")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "1")
+				(pinfunction "A1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D2")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "A9")
+				(pinfunction "VBUS_A9")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "B9")
+				(pinfunction "VBUS_B9")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "52")
+			(name "unconnected-(A1-3V3D-Pad38)")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "38")
+				(pinfunction "3V3D_38")
+				(pintype "power_out+no_connect")
+			)
+		)
+		(net
+			(code "53")
+			(name "unconnected-(A1-A1{slash}D16{slash}PA3-Pad23)")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "23")
+				(pinfunction "A1/D16/PA3_23")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "54")
+			(name "unconnected-(A1-A5{slash}D20{slash}PC1-Pad27)")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "27")
+				(pinfunction "A5/D20/PC1_27")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "55")
+			(name "unconnected-(A1-A6{slash}D21{slash}PC4-Pad28)")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "28")
+				(pinfunction "A6/D21/PC4_28")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "56")
+			(name "unconnected-(A1-A9{slash}D24{slash}PA1-Pad31)")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "31")
+				(pinfunction "A9/D24/PA1_31")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "57")
+			(name "unconnected-(A1-AUDIO_IN_R-Pad17)")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "17")
+				(pinfunction "AUDIO_IN_R_17")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "58")
+			(name "unconnected-(A1-D0{slash}PB12-Pad1)")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "1")
+				(pinfunction "D0/PB12_1")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "59")
+			(name "unconnected-(A1-D1{slash}SD_D3{slash}PC11-Pad2)")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "2")
+				(pinfunction "D1/SD_D3/PC11_2")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "60")
+			(name "unconnected-(A1-D2{slash}SD_D2{slash}PC10-Pad3)")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "3")
+				(pinfunction "D2/SD_D2/PC10_3")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "61")
+			(name "unconnected-(A1-D3{slash}SD_D1{slash}PC9-Pad4)")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "4")
+				(pinfunction "D3/SD_D1/PC9_4")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "62")
+			(name "unconnected-(A1-D4{slash}SD_D0{slash}PC8-Pad5)")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "5")
+				(pinfunction "D4/SD_D0/PC8_5")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "63")
+			(name "unconnected-(A1-D5{slash}SD_CMD{slash}PD2-Pad6)")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "6")
+				(pinfunction "D5/SD_CMD/PD2_6")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "64")
+			(name "unconnected-(A1-D6{slash}SD_CK{slash}PC12-Pad7)")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "7")
+				(pinfunction "D6/SD_CK/PC12_7")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "65")
+			(name "unconnected-(A1-D11{slash}I2C1_SCL{slash}PB8-Pad12)")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "12")
+				(pinfunction "D11/I2C1_SCL/PB8_12")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "66")
+			(name "unconnected-(A1-D12{slash}I2C1_SDA{slash}PB9-Pad13)")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "13")
+				(pinfunction "D12/I2C1_SDA/PB9_13")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "67")
+			(name "unconnected-(A1-D29{slash}USB_HS_D-{slash}PB14-Pad36)")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "36")
+				(pinfunction "D29/USB_HS_D-/PB14_36")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "68")
+			(name "unconnected-(A1-D30{slash}USB_HS_D+{slash}PB15-Pad37)")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "37")
+				(pinfunction "D30/USB_HS_D+/PB15_37")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "69")
+			(name "unconnected-(J3-PadRN)")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "RN")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "70")
+			(name "unconnected-(U1-NC-Pad4)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "4")
+				(pinfunction "NC_4")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "71")
+			(name "unconnected-(U3-UVP-Pad11)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "11")
+				(pinfunction "UVP_11")
+				(pintype "input+no_connect")
+			)
+		)
+		(net
+			(code "72")
+			(name "unconnected-(U4-IO2-Pad24)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "24")
+				(pinfunction "IO2_24")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "73")
+			(name "unconnected-(U4-IO4-Pad26)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "26")
+				(pinfunction "IO4_26")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "74")
+			(name "unconnected-(U4-IO5-Pad29)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "29")
+				(pinfunction "IO5_29")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "75")
+			(name "unconnected-(U4-IO12-Pad14)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "14")
+				(pinfunction "IO12_14")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "76")
+			(name "unconnected-(U4-IO13-Pad16)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "16")
+				(pinfunction "IO13_16")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "77")
+			(name "unconnected-(U4-IO14-Pad13)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "13")
+				(pinfunction "IO14_13")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "78")
+			(name "unconnected-(U4-IO15-Pad23)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "23")
+				(pinfunction "IO15_23")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "79")
+			(name "unconnected-(U4-IO18-Pad30)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "30")
+				(pinfunction "IO18_30")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "80")
+			(name "unconnected-(U4-IO19-Pad31)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "31")
+				(pinfunction "IO19_31")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "81")
+			(name "unconnected-(U4-IO21-Pad33)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "33")
+				(pinfunction "IO21_33")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "82")
+			(name "unconnected-(U4-IO23-Pad37)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "37")
+				(pinfunction "IO23_37")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "83")
+			(name "unconnected-(U4-IO27-Pad12)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "12")
+				(pinfunction "IO27_12")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "84")
+			(name "unconnected-(U4-IO32-Pad8)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "8")
+				(pinfunction "IO32_8")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "85")
+			(name "unconnected-(U4-IO33-Pad9)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "9")
+				(pinfunction "IO33_9")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "86")
+			(name "unconnected-(U4-IO34-Pad6)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "6")
+				(pinfunction "IO34_6")
+				(pintype "input+no_connect")
+			)
+		)
+		(net
+			(code "87")
+			(name "unconnected-(U4-NC-Pad17)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "17")
+				(pinfunction "NC_17")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "88")
+			(name "unconnected-(U4-NC-Pad18)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "18")
+				(pinfunction "NC_18")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "89")
+			(name "unconnected-(U4-NC-Pad19)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "19")
+				(pinfunction "NC_19")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "90")
+			(name "unconnected-(U4-NC-Pad20)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "20")
+				(pinfunction "NC_20")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "91")
+			(name "unconnected-(U4-NC-Pad21)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "21")
+				(pinfunction "NC_21")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "92")
+			(name "unconnected-(U4-NC-Pad22)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "22")
+				(pinfunction "NC_22")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "93")
+			(name "unconnected-(U4-NC-Pad32)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "32")
+				(pinfunction "NC_32")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "94")
+			(name "unconnected-(U4-SENSOR_VN-Pad5)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "5")
+				(pinfunction "SENSOR_VN_5")
+				(pintype "input+no_connect")
+			)
+		)
+		(net
+			(code "95")
+			(name "unconnected-(U4-SENSOR_VP-Pad4)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "4")
+				(pinfunction "SENSOR_VP_4")
+				(pintype "input+no_connect")
+			)
+		)
+	)
+)

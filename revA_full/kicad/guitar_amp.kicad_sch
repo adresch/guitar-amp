@@ -1,0 +1,284 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "46bc165c-7bb3-5966-bdf0-7efe050649f7")
+	(paper "A4")
+	(title_block
+		(title "Pocket guitar amp - top")
+		(date "2026-11-05")
+		(rev "A")
+		(company "Pocket guitar amp - Daisy Seed prototype carrier")
+	)
+	(lib_symbols)
+	(sheet
+		(at 30 40)
+		(size 60.96 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "4dd34271-3b7e-5244-98fe-cda8d9222d1a")
+		(property "Sheetname" "Power: charger + regulators"
+			(at 30 39.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 30 66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "guitar_amp"
+				(path "/46bc165c-7bb3-5966-bdf0-7efe050649f7"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 110 40)
+		(size 60.96 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "ea0ab8b8-dc84-58c4-b6aa-4126f795d017")
+		(property "Sheetname" "USB-C"
+			(at 110 39.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "usb.kicad_sch"
+			(at 110 66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "guitar_amp"
+				(path "/46bc165c-7bb3-5966-bdf0-7efe050649f7"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 190 40)
+		(size 60.96 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "593e757e-d308-56f9-a398-6a3466811941")
+		(property "Sheetname" "MCU: Daisy Seed + controls"
+			(at 190 39.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 190 66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "guitar_amp"
+				(path "/46bc165c-7bb3-5966-bdf0-7efe050649f7"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30 90)
+		(size 60.96 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "38baf974-cf87-5f52-847a-5b0345d26a7f")
+		(property "Sheetname" "Audio: guitar in, phones, line out"
+			(at 30 89.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "audio.kicad_sch"
+			(at 30 116 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "guitar_amp"
+				(path "/46bc165c-7bb3-5966-bdf0-7efe050649f7"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 110 90)
+		(size 60.96 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "58d5bca2-3a8c-54f1-9e6a-f69c49cce5bf")
+		(property "Sheetname" "Wireless: ESP32"
+			(at 110 89.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "wireless.kicad_sch"
+			(at 110 116 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "guitar_amp"
+				(path "/46bc165c-7bb3-5966-bdf0-7efe050649f7"
+					(page "6")
+				)
+			)
+		)
+	)
+	(text "POCKET GUITAR HEADPHONE AMP / MODELER - Rev A (Daisy Seed carrier prototype)"
+		(exclude_from_sim no)
+		(at 30 150 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "4ab60542-fcef-5f5c-9fd3-4093fe5b3f19")
+	)
+	(text "Guitar 1/4in -> 1 MOhm buffer -> Daisy Seed (STM32H750 + codec) -> TPA6132A2 phones + line out"
+		(exclude_from_sim no)
+		(at 30 156 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "45d1705d-a262-56ad-9a13-5d72029831ea")
+	)
+	(text "ESP32-WROOM-32E: A2DP sink -> I2S -> H7 SAI2 ; BLE for app ; UART control"
+		(exclude_from_sim no)
+		(at 30 162 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "7c4385fc-595b-5366-a749-bcc5f1520597")
+	)
+	(text "USB-C: charging (BQ24074 power path) + USB audio device (Daisy USB HS pins) ; FUSB302B for phase-2 host/accessory modes"
+		(exclude_from_sim no)
+		(at 30 168 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "c4c452b3-827c-5ab0-8382-3716db5272fa")
+	)
+	(text "1S Li-ion, TPS63001 3.3 V buck-boost + TPS61092 5 V boost, slide switch drives regulator enables"
+		(exclude_from_sim no)
+		(at 30 174 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "5478a9c2-89e9-5576-bd47-faf921ffaf36")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

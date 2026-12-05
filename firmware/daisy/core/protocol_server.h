@@ -1,0 +1,55 @@
+// Daisy side of docs/protocol.md: decodes frames, drives the Engine, sends responses and events.
+// Transport-agnostic: the UART/BLE link and (later) USB register a send function.
+#pragma once
+#include "../../common/pa_protocol.h"
+#include "engine.h"
+
+namespace pa {
+
+struct DeviceInfo {
+    uint8_t fwDaisy[3] = {0, 1, 0};
+    uint8_t hwRev = 1;               // Proto 1
+    char serial[12] = {};
+};
+
+class ProtocolServer {
+public:
+    using SendFn = void (*)(void* ctx, const uint8_t* frame, size_t len);
+    static constexpr int kMaxTransports = 2;
+
+    void Init(Engine* engine, const DeviceInfo& info);
+    int AddTransport(SendFn fn, void* ctx);                     // returns its id
+    void OnFrame(int transport, const uint8_t* buf, size_t len);
+    void Poll(uint32_t nowMs);                                  // periodic events
+
+    // hardware-originated changes
+    void PresetChangedByHardware();
+    void RequestBtPairing(int transport);                       // both buttons held
+
+    // status inputs from the board
+    void SetHardwareStatus(bool hpPlugged, bool usbAudio, uint8_t cpuPct);
+
+private:
+    void Send(int t, uint8_t type, uint8_t seq, const void* payload, uint16_t len);
+    void Broadcast(uint8_t type, const void* payload, uint16_t len, int except = -1);
+    void Ack(int t, uint8_t seq, pa_status_t st, uint16_t detail = 0);
+    void SendPresetData(int t, uint8_t seq, uint8_t type, int index, int except = -1);
+    void SendCatalogEntry(int t, uint8_t seq, uint16_t index);
+    void SendPresetChanged();
+    void SendStatus();
+
+    Engine* e_ = nullptr;
+    DeviceInfo info_;
+    struct Tx { SendFn fn; void* ctx; } tx_[kMaxTransports] = {};
+    int txCount_ = 0;
+    uint8_t frame_[PA_MAX_FRAME];
+    uint8_t payload_[PA_MAX_PAYLOAD];
+
+    pa_status_msg_t status_ = {}, lastSent_ = {};
+    uint8_t espFw_[3] = {0, 0, 0};
+    uint32_t lastStatusMs_ = 0, lastTunerMs_ = 0, lastMeterMs_ = 0, nowMs_ = 0;
+    uint8_t mySeq_ = 0;
+    bool meterOn_ = false;   // LEVEL_METER stream, switched with SET_GLOBAL key 100 (not persisted)
+};
+
+} // namespace pa
