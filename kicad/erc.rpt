@@ -1,0 +1,20 @@
+ERC report (2026-11-12T19:39:52, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+
+***** Sheet /Power: USB-C 5 V + 3.3 V LDO/
+
+***** Sheet /MCU: Daisy Seed + controls/
+
+***** Sheet /Audio: guitar in, headphones/
+
+***** Sheet /Wireless: ESP32 BLE control/
+
+ ** ERC messages: 0  Errors 0  Warnings 0
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

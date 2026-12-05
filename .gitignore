@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Python
+__pycache__/
+*.pyc
+
+# KiCad: lock files, autosaves, local backups and history
+*.lck
+_autosave-*
+*-backups/
+kicad/.history/
+fp-info-cache
+*.kicad_prl
+
+# Firmware build output
+firmware/daisy/build/
+firmware/esp32/build/
+firmware/esp32/sdkconfig.old
+firmware/daisy/host/out/
+
+# Tool output
+tools/build/
+
+# Claude Code local settings
+.claude/settings.local.json

@@ -1,0 +1,69 @@
+# ESP32 Bluetooth bridge firmware 0.1 (Proto 1)
+
+The ESP32 connects the phone app to the Daisy. It is a Bluetooth Low Energy (BLE) peripheral that passes [protocol](protocol.md) frames between the phone and the Daisy's UART, and it handles the few messages that concern itself: name, pairing, forgetting phones, and its own firmware update.
+
+| Where | What |
+|---|---|
+| [firmware/esp32/core/pa_bridge.c](../firmware/esp32/core/pa_bridge.c) | All bridge logic: BLE fragment reassembly and splitting, COBS on the UART, routing, ESP32-local messages, update bookkeeping. Plain C with no ESP-IDF dependency. |
+| [firmware/esp32/main/main.c](../firmware/esp32/main/main.c) | ESP-IDF glue: GATT server, advertising, pairing window, UART2, NVS (device name), OTA, rollback |
+| [firmware/esp32/host/](../firmware/esp32/host/) | Computer tests: the bridge alone, and phone ↔ bridge ↔ the real Daisy firmware core end to end |
+| [firmware/esp32/partitions.csv](../firmware/esp32/partitions.csv), [sdkconfig.defaults](../firmware/esp32/sdkconfig.defaults) | 4 MB flash with two 1.9 MB app slots for updates; Bluedroid in dual mode |
+
+## Status
+| | |
+|---|---|
+| **Tested on a computer** | 91 bridge checks: MTU 23, 185 and 247; frames up to 529 bytes; bursts; a lost BLE fragment; UART garbage and overflow; every local message; the update flow, including a retried chunk, a gap and a bad hash. 17 end-to-end checks run the app's full connect sequence through the bridge into the real Daisy code (`HELLO`, whole catalog, all 64 preset names, edit buffer, a 30-step knob drag, preset load), plus a pairing request from the Daisy's buttons. |
+| **Compiled, not run** | Builds with ESP-IDF 5.3.2 with no warnings from this code: a 1.02 MB app (47 % of each update slot free), 52 % of DRAM used. It has never run on an ESP32, so pairing and notification flow control are still to be checked with a real phone. |
+| **Not implemented** | Receiving Bluetooth music (A2DP sink → I2S to the Daisy). The controller already runs in dual mode and the I2S lines are wired, so this can be added later without touching the BLE part. Until then `BT_INFO.a2dp` is always 0. |
+
+## How it works
+```
+ phone ──BLE write (RX char)──► Bluedroid task ──queue──► bridge task ──COBS + 0x00──► UART2 TX (IO17) ─► Daisy
+ phone ◄─BLE notify (TX char)── bridge task ◄──────────────────────── UART2 RX (IO16) ◄─ Daisy
+```
+- **One task owns the bridge.** Bluedroid callbacks only copy incoming packets into a queue. The bridge task drains that queue, reads the UART every 2 ms, and sends notifications, retrying for up to 200 ms while the BLE link is congested.
+- **The bridge reads only the type byte** of each frame. Types `0xE0–0xEF` are handled locally, and everything else is forwarded unchanged. CRCs are checked by the Daisy and the app; the ESP32 checks them only on frames it handles itself.
+- **Frames from the Daisy are dropped** while no phone is connected with notifications on. Nothing is queued, because the app re-reads the state when it connects.
+- **`BT_INFO` goes to the Daisy** at boot, on every phone connection (before the app's `HELLO` arrives), and every 10 s in case the Daisy restarted. That's how the Daisy reports the ESP32 firmware version in `HELLO_RESP`.
+
+### Pairing and security
+- **"Just works" pairing:** the amp has no screen, so there's no PIN to show. LE Secure Connections with bonding are used, and the characteristics require encryption.
+- **New phones can only pair** during the 60 s after both preset buttons are held for 3 s. The Daisy sends `BT_PAIRING`, the ESP32 opens the window, and a phone that's already bonded reconnects at any time.
+- **During development**, switch this off in `idf.py menuconfig` → Pocket amp → "Only accept new phones while pairing mode is open". Any phone can then connect without pairing, which also makes testing with generic BLE apps easier.
+- **`BT_FORGET_ALL`** removes every bonded phone.
+
+### Name
+The device advertises as `PocketAmp-XXXX`, where the last 4 hex digits come from the Bluetooth MAC address. `BT_SET_NAME` stores a new name in NVS, and it's used from the next reboot.
+
+### Firmware update over Bluetooth
+1. The app sends `ESP_FW_BEGIN` with the size and SHA-256 of the image.
+2. The app sends `ESP_FW_CHUNK`s in order, waiting for an `ACK` every 8 chunks. A repeated chunk is ignored, so retries are safe.
+3. The app sends `ESP_FW_END`. The ESP32 checks the SHA-256, lets ESP-IDF validate the image, switches to the new slot and reboots 0.5 s later.
+
+If the new firmware doesn't reach the end of start-up, the bootloader rolls back to the previous one automatically (`CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE`). Progress is reported with `ESP_FW_PROGRESS` events.
+
+## Run the tests on a computer (works now)
+```bash
+cd firmware/esp32/host && make test && make e2e
+```
+
+## Build and flash the ESP32 (needs ESP-IDF 5.x)
+1. ESP-IDF 5.3.2 is installed on this computer in `~/esp/esp-idf`. Load it in each new terminal with `. ~/esp/esp-idf/export.sh`. On another computer, follow Espressif's "Get started" guide.
+2. Build:
+   ```bash
+   cd firmware/esp32 && idf.py set-target esp32 && idf.py build
+   ```
+3. **First flash, through J4:**
+   - Wire a 3.3 V USB-serial adapter to J4 as described in the README, and power the board from USB-C.
+   - Hold BOOT (SW3), tap RESET (SW4), release BOOT.
+   - Then run (replace the port with your adapter's):
+     ```bash
+     cd firmware/esp32 && idf.py -p /dev/cu.usbserial-0001 flash monitor
+     ```
+   - The log shows `PocketAmp-XXXX ready`.
+4. **Later updates** can go over Bluetooth from the app (`ESP_FW_*`), or again through J4.
+
+## Testing without the app
+- **Turn off the pairing window** in menuconfig (see above).
+- **Connect** with a generic BLE app such as nRF Connect. Find `PocketAmp-XXXX`, enable notifications on `6E400003-…`, and write to `6E400002-…`.
+- **Example:** writing `C0 03 01 00 00 2C 28` sends a `PING` with seq 1 (header byte `C0` = first and last fragment, counter 0). The Daisy answers with an `ACK` notification. Use the CRC helper in `pa_protocol.h` to build other frames.

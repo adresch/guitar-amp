@@ -1,0 +1,8 @@
+menu "Pocket amp"
+    config PA_REQUIRE_PAIRING_WINDOW
+        bool "Only accept new phones while pairing mode is open"
+        default y
+        help
+            New phones can pair only during the 60 s after both preset buttons are held
+            for 3 s. Turn this off during development to connect without pairing.
+endmenu

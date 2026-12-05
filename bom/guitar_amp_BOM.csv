@@ -1,0 +1,43 @@
+Refs,Qty/board,Value,MPN,LCSC Part #,Footprint,Description,AliExpress search,Source,Fitted,Notes
+A1,1,Daisy Seed (rev7),Daisy Seed 65MB,,DaisySeed_Socket,"STM32H750 480 MHz, 64 MB SDRAM, 8 MB QSPI, 24-bit codec. Buy from electro-smith.com",,Electro-Smith (electro-smith.com),yes,
+U1,1,AP2112K-3.3,AP2112K-3.3TRG1,C51118,SOT-23-5,"3.3 V 600 mA LDO for ESP32, headphone amp and pull-ups",AP2112K-3.3 SOT-23-5,AliExpress,yes,
+U2,1,MCP6022,MCP6022-I/SN,C34047,SOIC-8_3.9x4.9mm_P1.27mm,"Dual CMOS RRIO op-amp, 8.7 nV/rtHz, pA bias -> ideal for 1 MOhm input",MCP6022 SOIC-8,AliExpress,yes,
+U3,1,TPA6138A2,TPA6138A2PWR,C183097,TSSOP-14_4.4x5mm_P0.65mm,"25 mW ground-referenced headphone amp, no output caps; gain -1; UVP pin left open (internal pull-up)",TPA6138A2 TSSOP-14,AliExpress,yes,
+U4,1,ESP32-WROOM-32E,ESP32-WROOM-32E-N4,C701341,ESP32-WROOM-32E_NoVias,ESP32 module 4 MB flash: BLE control link (UART IO16/IO17 to the Daisy). I2S BCK=IO26 WS=IO25 DOUT=IO22 wired for later A2DP,ESP32-WROOM-32E N4 module,AliExpress,yes,
+"R1, R2",2,5.1k,RC0603FR-075K1L,C105580,R_0603_1608Metric,Resistor 5.1k 1% 0603,0603 resistor 5.1k 1% 100pcs,AliExpress,yes,Rd: tells any USB-C charger to supply 5 V
+"R10, R16",2,1k,RC0603FR-071KL,C22548,R_0603_1608Metric,Resistor 1k 1% 0603,0603 resistor 1k 1% 100pcs,AliExpress,yes,
+"R13, R14, R15, R21, R24",5,100k,RC0603FR-07100KL,C14675,R_0603_1608Metric,Resistor 100k 1% 0603,0603 resistor 100k 1% 100pcs,AliExpress,yes,
+R3,1,220,ERJ-3EKF2200V,C403073,R_0603_1608Metric,Resistor 220 1% 0603,0603 resistor 220 1% 100pcs,AliExpress,yes,
+R4,1,47,ERJ-3EKF47R0V,C403245,R_0603_1608Metric,Resistor 47 1% 0603,0603 resistor 47 1% 100pcs,AliExpress,yes,
+R5,1,100,ERJ-3EKF1000V,C193336,R_0603_1608Metric,Resistor 100 1% 0603,0603 resistor 100 1% 100pcs,AliExpress,yes,
+"R6, R7, R11, R17, R18, R19, R20, R22, R23, R25, R26",11,10k,ERJ-3EKF1002V,C191124,R_0603_1608Metric,Resistor 10k 1% 0603,0603 resistor 10k 1% 100pcs,AliExpress,yes,
+"R8, R9",2,2.2M,RC0603FR-072M2L,C137747,R_0603_1608Metric,Resistor 2.2M 1% 0603,0603 resistor 2.2M 1% 100pcs,AliExpress,yes,pop-free plug-in
+"C1, C4, C10, C12, C13, C21, C24",7,10u,C2012X5R1V106K125AC,C2168250,C_0805_2012Metric,Capacitor 10u 35V X5R 0805,0805 capacitor 10u 35V X5R 100pcs,AliExpress,yes,
+"C14, C16",2,2.2u,CL21B225KAFNNNE,C19110,C_0805_2012Metric,Capacitor 2.2u 25V X7R 0805,0805 capacitor 2.2u 25V X7R 100pcs,AliExpress,yes,input DC block (7 Hz with 10k)
+"C18, C22",2,1u,GRM188R61E105KAADD,C3902541,C_0603_1608Metric,Capacitor 1u 25V X5R 0603,0603 capacitor 1u 25V X5R 100pcs,AliExpress,yes,charge-pump flying cap
+"C19, C20",2,2.2u,CL10A225KO8NNNC,C23630,C_0603_1608Metric,Capacitor 2.2u 16V X5R 0603,0603 capacitor 2.2u 16V X5R 100pcs,AliExpress,yes,"negative rail, must be >= flying cap"
+"C2, C23",2,22u,C0805C226M8PACTU,C22442507,C_0805_2012Metric,Capacitor 22u 10V X5R 0805,0805 capacitor 22u 10V X5R 100pcs,AliExpress,yes,Daisy VIN bulk
+"C3, C5, C6, C7, C11, C25",6,100n,C0603C104K5RACTU,C127833,C_0603_1608Metric,Capacitor 100n 50V X7R 0603,0603 capacitor 100n 50V X7R 100pcs,AliExpress,yes,
+"C8, C15, C17",3,100p,CL10C101JB8NNNC,C14858,C_0603_1608Metric,Capacitor 100p 50V C0G 0603,0603 capacitor 100p 50V C0G 100pcs,AliExpress,yes,RF filter
+C9,1,22n,C0805C223J5GACTU,C2167719,C_0805_2012Metric,Capacitor 22n 50V C0G 0805,0805 capacitor 22n 50V C0G 100pcs,AliExpress,yes,"DC block, C0G = no microphonics"
+D1,1,SMAJ5.0CA,SMAJ5.0CA,C83324,D_SMA,"TVS diode 5 V bidirectional, SMA: VBUS surge/ESD clamp",SMAJ5.0CA TVS SMA,AliExpress,yes,
+D2,1,SS14,SS14,C83852,D_SMA,"Schottky 1 A 40 V, SMA: stops the board back-feeding the USB-C port (e.g. from the Daisy's own USB)",SS14 SMA schottky 1A 40V,AliExpress,yes,
+D3,1,RGB CA,WP154A4SEJ3VBDZGW/CA,C7151795,LED_D5.0mm-4_RGB_Staggered_Pins,"RGB LED 5 mm common anode, diffused. Pin order 1 red / 2 anode / 3 blue / 4 green (Kingbright datasheet)",5mm RGB LED common anode diffused,AliExpress,yes,
+D4,1,BAV99,BAV99LT1G,C82480,SOT-23,"Dual switching diode SOT-23, input clamp (pin1=anode->GND, pin2=cathode->+5VA, pin3=common)",BAV99 SOT-23,AliExpress,yes,
+"FB1, FB2",2,600R@100M,BLM18KG601SN1D,C85833,L_0603_1608Metric,Ferrite bead 600 ohm @ 100 MHz 1.3 A 0603: analog 5 V filter,0603 ferrite bead 600R,AliExpress,yes,
+J1,1,USB-C,USB4135-GF-A,C5438410,USB_C_Receptacle_GCT_USB4135-GF-A_6P_TopMnt_Horizontal,"USB-C receptacle, power only (6 contacts), 3 A, fully surface-mount incl. shell tabs",USB-C 6 pin power only SMD receptacle,AliExpress,yes,
+J2,1,GUITAR IN,NMJ4HCD2,,Jack_6.35mm_Neutrik_NMJ4HCD2_Horizontal,"6.35 mm mono switched jack. Tip shorted to GND when unplugged (silent). Footprint = Neutrik NMJ4HCD2, adapt to your jack",6.35mm mono jack PCB switched,AliExpress,yes,
+J3,1,PHONES,SJ1-3525N,C20182915,Jack_3.5mm_CUI_SJ1-3525N_Horizontal,"3.5 mm stereo jack, switched: headphones / line out; TN switch = plug detect",3.5mm stereo jack 5 pin switched PJ-307,AliExpress,yes,
+J4,1,ESP PROG,61300511121,,PinHeader_1x05_P2.54mm_Vertical,"Pin header 1x5 2.54 mm: ESP32 UART flashing: GND, TX, RX, EN, IO0 (no 3V3: board powers itself)",2.54mm pin header 1x40 breakable,AliExpress,yes,
+RV1,1,10k lin,RK09K1130A5R,C209779,Potentiometer_Alps_RK09K_Single_Vertical,"Potentiometer 10k linear, 9 mm, vertical: master volume -> ADC (check the suffix is the vertical-shaft type)",RK09 9mm potentiometer B10K vertical,AliExpress,yes,
+"SW1, SW2",2,PRESET UP,B3F-1000,C93157,SW_PUSH_6mm,Tactile switch 6x6 mm THT: preset up,6x6x5 tactile switch THT,AliExpress,yes,
+"SW3, SW4",2,BOOT,TL3342F160QG/TR,C2918453,SW_SPST_TL3342,Tactile switch SMD: ESP32 boot,4x4x1.5 SMD tactile switch,AliExpress,yes,
+"TP1, TP2, TP3, TP4, TP5, TP6",6,GND,-,,TestPoint_Pad_D1.5mm,"Test point GND (bare pad, nothing to buy)",,AliExpress,yes,PCB pad only
+R12,1,10k,ERJ-3EKF1002V,C191124,R_0603_1608Metric,Resistor 10k 1% 0603,0603 resistor 10k 1% 100pcs,AliExpress,DNP,DNP / optional - fit for x2 (+6 dB) input gain
+A1 socket,2,1x20 female header,2.54 mm female header 1x20,,,Sockets for Daisy Seed (15.24 mm apart),2.54mm female header 1x20 single row,AliExpress,off-board,
+RV1,1,Knob,6 mm D-shaft knob,,,Knob for RK09 pot,6mm D shaft knob small aluminium,AliExpress,off-board,
+J1,1,USB-C cable + 5 V supply,any USB-C charger or computer port,,,Powers the board (no battery on Proto 1),,-,off-board,
+-,1,USB-UART 3.3 V,CP2102 / CH340 USB-TTL,,,Flash ESP32 through J4 (set to 3.3 V),CP2102 USB TTL 3.3V module,AliExpress,off-board,
+-,1,ESP32 dev board,ESP32-WROOM-32E DevKitC,,,Optional: start the BLE firmware on a breadboard before the PCB arrives,ESP32 DevKitC WROOM-32E,AliExpress,off-board,
+-,1,Solder + flux,"0.5 mm solder wire, flux pen; paste optional",,,No QFN on Proto 1: everything can be done with an iron (TSSOP needs flux + drag soldering),flux pen + 0.5mm solder wire,AliExpress,off-board,
+-,1,PCB,"4-layer 1.6 mm, 5 pcs",,,"Order from JLCPCB / PCBWay, not AliExpress",-,JLCPCB / PCBWay,off-board,
