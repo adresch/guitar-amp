@@ -1,5 +1,5 @@
 /*
- * Pocket amp — ESP32 Bluetooth bridge (ESP-IDF 5.x, Bluedroid).
+ * Pocket amp — ESP32 Bluetooth bridge (ESP-IDF 6.1, Bluedroid).
  * BLE GATT server (Nordic UART UUIDs) <-> UART2 at 921600 to the Daisy.
  * All protocol logic is in ../core/pa_bridge.c (tested on a computer); this file is platform glue.
  *
@@ -23,7 +23,7 @@
 #include "esp_ota_ops.h"
 #include "esp_system.h"
 #include "esp_timer.h"
-#include "mbedtls/sha256.h"
+#include "psa/crypto.h"
 #include "nvs.h"
 #include "nvs_flash.h"
 #include "sdkconfig.h"
@@ -174,23 +174,23 @@ static int8_t hook_rssi(void *ctx) { (void)ctx; return 0; }
 /* OTA */
 static esp_ota_handle_t otaHandle;
 static const esp_partition_t *otaPart;
-static mbedtls_sha256_context sha;
+static psa_hash_operation_t sha;   /* SHA-256 of the incoming image (PSA Crypto, ESP-IDF 6 / Mbed TLS 4) */
 
 static bool hook_ota_begin(void *ctx, uint32_t size)
 {
     (void)ctx;
     otaPart = esp_ota_get_next_update_partition(NULL);
     if (!otaPart || size > otaPart->size) return false;
-    if (esp_ota_begin(otaPart, size, &otaHandle) != ESP_OK) return false;
-    mbedtls_sha256_init(&sha);
-    mbedtls_sha256_starts(&sha, 0);
+    sha = psa_hash_operation_init();
+    if (psa_hash_setup(&sha, PSA_ALG_SHA_256) != PSA_SUCCESS) return false;
+    if (esp_ota_begin(otaPart, size, &otaHandle) != ESP_OK) { psa_hash_abort(&sha); return false; }
     return true;
 }
 
 static bool hook_ota_write(void *ctx, const uint8_t *d, size_t n)
 {
     (void)ctx;
-    mbedtls_sha256_update(&sha, d, n);
+    if (psa_hash_update(&sha, d, n) != PSA_SUCCESS) return false;
     return esp_ota_write(otaHandle, d, n) == ESP_OK;
 }
 
@@ -198,15 +198,19 @@ static void hook_ota_abort(void *ctx)
 {
     (void)ctx;
     esp_ota_abort(otaHandle);
-    mbedtls_sha256_free(&sha);
+    psa_hash_abort(&sha);
 }
 
 static bool hook_ota_finish(void *ctx, const uint8_t expected[32])
 {
     (void)ctx;
     uint8_t got[32];
-    mbedtls_sha256_finish(&sha, got);
-    mbedtls_sha256_free(&sha);
+    size_t gotLen = 0;
+    if (psa_hash_finish(&sha, got, sizeof got, &gotLen) != PSA_SUCCESS || gotLen != 32) {
+        psa_hash_abort(&sha);
+        esp_ota_abort(otaHandle);
+        return false;
+    }
     if (memcmp(got, expected, 32) != 0) { esp_ota_abort(otaHandle); return false; }
     if (esp_ota_end(otaHandle) != ESP_OK) return false;          /* also validates the image */
     return esp_ota_set_boot_partition(otaPart) == ESP_OK;
@@ -356,6 +360,7 @@ void app_main(void)
         err = nvs_flash_init();
     }
     ESP_ERROR_CHECK(err);
+    if (psa_crypto_init() != PSA_SUCCESS) ESP_LOGE(TAG, "PSA crypto init failed: Bluetooth updates won't work");
     load_name();
 
     const esp_timer_create_args_t pt = {.callback = pairing_closed, .name = "pairing"};
