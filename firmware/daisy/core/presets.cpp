@@ -64,7 +64,7 @@ void MakeInitPreset(pa_preset_t& p)
     SetSlotBlock(p, 1, kCab);
 }
 
-// Factory presets: the six shown in the app mockups, the rest Init.
+// Factory presets: the six shown in the app mockups, two for "Boulevard", the rest Init.
 void MakeFactoryBank(pa_preset_t bank[PA_PRESET_COUNT])
 {
     for (unsigned i = 0; i < PA_PRESET_COUNT; i++) MakeInitPreset(bank[i]);
@@ -111,6 +111,29 @@ void MakeFactoryBank(pa_preset_t bank[PA_PRESET_COUNT])
     SetSlotBlock(*p, 2, kChorus); SetSlotParam(*p, 2, "mix", 35);
     SetSlotBlock(*p, 3, kTapeEcho); SetSlotParam(*p, 3, "mix", 30); SetSlotParam(*p, 3, "repeats", 50);
     SetSlotBlock(*p, 4, kHall); SetSlotParam(*p, 4, "decay", 8); SetSlotParam(*p, 4, "mix", 40);
+
+    // Mid-gain British crunch for pop-punk power chords. No reverb on purpose (dry and tight).
+    p = &bank[6]; Header(*p, "Boulevard");
+    SetSlotBlock(*p, 0, kGate); SetSlotParam(*p, 0, "threshold", -62); SetSlotParam(*p, 0, "release", 80);
+    SetSlotBlock(*p, 1, kBoost); SetSlotParam(*p, 1, "gain", 5); SetSlotParam(*p, 1, "tone", 6);
+    SetSlotBlock(*p, 2, kAlbion);
+    SetSlotParam(*p, 2, "drive", 6.5f); SetSlotParam(*p, 2, "bass", 4.5f); SetSlotParam(*p, 2, "middle", 7);
+    SetSlotParam(*p, 2, "treble", 6); SetSlotParam(*p, 2, "presence", 6); SetSlotParam(*p, 2, "master", 6);
+    SetSlotBlock(*p, 3, kCab); SetSlotParam(*p, 3, "cab", 2); SetSlotParam(*p, 3, "blend", 70);
+    SetSlotParam(*p, 3, "low_cut", 90); SetSlotParam(*p, 3, "high_cut", 7500);
+
+    // Same rig band-limited to a thin "radio" sound for the intro, with a gentle tremolo.
+    p = &bank[7]; bank[7] = bank[6]; SetName(*p, "Boulevard intro");
+    SetSlotParam(*p, 3, "low_cut", 300); SetSlotParam(*p, 3, "high_cut", 3000);
+    SetSlotBlock(*p, 4, kTremolo); SetSlotParam(*p, 4, "rate", 4); SetSlotParam(*p, 4, "depth", 30);
+}
+
+bool IsInitPreset(const pa_preset_t& p)
+{
+    pa_preset_t init;
+    MakeInitPreset(init);
+    SanitizePreset(init);
+    return memcmp(&init, &p, sizeof p) == 0;
 }
 
 void SanitizePreset(pa_preset_t& p)

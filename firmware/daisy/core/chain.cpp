@@ -64,9 +64,14 @@ void Chain::SnapBypass()
     for (auto& sl : slots_) sl.mix = sl.enabled ? 1.f : 0.f;
 }
 
+uint16_t Chain::TypeAt(int s) const
+{
+    return (s >= 0 && s < kSlots && slots_[s].desc) ? slots_[s].desc->typeId : 0;
+}
+
 void Chain::Process(float* l, float* r, size_t n)
 {
-    bool stereo = false;
+    bool stereo = false, blewUp = false;
     for (auto& sl : slots_) {
         if (!sl.block) continue;
         const float target = sl.enabled ? 1.f : 0.f;
@@ -86,6 +91,11 @@ void Chain::Process(float* l, float* r, size_t n)
             for (size_t i = 0; i < n; i++) { dryL_[i] = l[i]; dryR_[i] = r[i]; }
         }
         sl.block->Process(l, stereo ? r : nullptr, n);
+        if (!blewUp) {
+            float sum = 0.f;
+            for (size_t i = 0; i < n; i++) sum += fabsf(l[i]) + (stereo ? fabsf(r[i]) : 0.f);
+            if (!(sum < 1e6f)) { blowups_[&sl - slots_]++; blewUp = true; }
+        }
         if (fading) {
             float m = sl.mix;
             for (size_t i = 0; i < n; i++) {

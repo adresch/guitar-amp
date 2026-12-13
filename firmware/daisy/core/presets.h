@@ -14,6 +14,7 @@ void SetName(pa_preset_t& p, const char* name);
 
 void MakeInitPreset(pa_preset_t& p);
 void MakeFactoryBank(pa_preset_t bank[PA_PRESET_COUNT]);
+bool IsInitPreset(const pa_preset_t& p);   // untouched Init slot (as saved: sanitized)
 
 // Clamps every value to its range, empties unknown block types and fixes the header.
 void SanitizePreset(pa_preset_t& p);

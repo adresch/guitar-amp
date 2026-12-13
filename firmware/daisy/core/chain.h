@@ -23,6 +23,10 @@ public:
     // mono input in l; stereo result in l and r. n <= kMaxBlockSize
     void Process(float* l, float* r, size_t n);
 
+    // Debug: which block's output went inf/NaN (or absurdly large) first in a processing pass.
+    uint32_t Blowups(int slot) const { return (slot >= 0 && slot < kSlots) ? blowups_[slot] : 0; }
+    uint16_t TypeAt(int slot) const;
+
 private:
     struct Slot {
         const BlockDesc* desc = nullptr;
@@ -34,6 +38,7 @@ private:
     Slot slots_[kSlots];
     float sr_ = 48000.f, fadeStep_ = 0.f;
     float dryL_[kMaxBlockSize], dryR_[kMaxBlockSize];
+    volatile uint32_t blowups_[kSlots] = {};
 };
 
 } // namespace pa

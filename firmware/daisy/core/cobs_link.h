@@ -8,6 +8,8 @@ namespace pa {
 class CobsLink {
 public:
     using WriteFn = void (*)(void* ctx, const uint8_t* data, size_t len);
+    // Optional: sees every decoded frame (rx = from the ESP32) and every frame sent, for logging.
+    using TapFn = void (*)(void* ctx, bool rx, const uint8_t* frame, size_t len);
 
     void Init(ProtocolServer* server, WriteFn write, void* ctx)
     {
@@ -28,18 +30,28 @@ public:
             }
             if (n_ && !overflow_) {
                 size_t fl = pa_cobs_decode(rx_, n_, frame_, sizeof frame_);
-                if (fl) server_->OnFrame(transport_, frame_, fl);
+                if (fl) {
+                    if (tap_) tap_(tapCtx_, true, frame_, fl);
+                    server_->OnFrame(transport_, frame_, fl);
+                } else {
+                    bad_++;
+                }
+            } else if (overflow_) {
+                bad_++;
             }
             n_ = 0;
             overflow_ = false;
         }
     }
     int Transport() const { return transport_; }
+    void SetTap(TapFn tap, void* ctx) { tap_ = tap; tapCtx_ = ctx; }
+    uint32_t BadFrames() const { return bad_; }   // COBS decode failures and overlong frames
 
 private:
     static void SendFrame(void* ctx, const uint8_t* frame, size_t len)
     {
         CobsLink* self = static_cast<CobsLink*>(ctx);
+        if (self->tap_) self->tap_(self->tapCtx_, false, frame, len);
         size_t n = pa_cobs_encode(frame, len, self->tx_, sizeof self->tx_);
         if (n) self->write_(self->ctx_, self->tx_, n);
     }
@@ -51,6 +63,9 @@ private:
     uint8_t rx_[PA_COBS_MAX(PA_MAX_FRAME)];
     size_t n_ = 0;
     bool overflow_ = false;
+    TapFn tap_ = nullptr;
+    void* tapCtx_ = nullptr;
+    uint32_t bad_ = 0;
     uint8_t frame_[PA_MAX_FRAME];
     uint8_t tx_[PA_COBS_MAX(PA_MAX_FRAME)];
 };
