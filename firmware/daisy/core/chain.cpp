@@ -2,6 +2,11 @@
 
 namespace pa {
 
+void Chain::SetFastArenas(void* const mem[kSlots], size_t bytes)
+{
+    for (int s = 0; s < kSlots; s++) slots_[s].arena.InitFast(mem[s], bytes);
+}
+
 void Chain::Init(float sr, void* const arenaMem[kSlots], size_t arenaBytes)
 {
     sr_ = sr;
@@ -90,11 +95,26 @@ void Chain::Process(float* l, float* r, size_t n)
         if (fading) {
             for (size_t i = 0; i < n; i++) { dryL_[i] = l[i]; dryR_[i] = r[i]; }
         }
+        const uint32_t c0 = cycles_ ? cycles_() : 0;
         sl.block->Process(l, stereo ? r : nullptr, n);
+        if (cycles_) lastCyc_[&sl - slots_] = cycles_() - c0;
         if (!blewUp) {
-            float sum = 0.f;
-            for (size_t i = 0; i < n; i++) sum += fabsf(l[i]) + (stereo ? fabsf(r[i]) : 0.f);
-            if (!(sum < 1e6f)) { blowups_[&sl - slots_]++; blewUp = true; }
+            float sum = 0.f, dc = 0.f, sq = 0.f, pk = 0.f;
+            for (size_t i = 0; i < n; i++) {
+                float a = fabsf(l[i]);
+                sum += a + (stereo ? fabsf(r[i]) : 0.f);
+                dc += l[i];
+                sq += l[i] * l[i];
+                pk = a > pk ? a : pk;
+            }
+            const int s = int(&sl - slots_);
+            if (!(sum < 1e6f)) { blowups_[s]++; blewUp = true; }
+            else {   // debug level after this block (left channel), read by TakeSlotStats
+                stDc_[s] += dc;
+                stSq_[s] += sq;
+                if (pk > stPk_[s]) stPk_[s] = pk;
+                stN_[s] += uint32_t(n);
+            }
         }
         if (fading) {
             float m = sl.mix;

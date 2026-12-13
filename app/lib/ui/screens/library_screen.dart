@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../common.dart';
+import '../ir_upload.dart';
 import '../skins.dart';
 
 class LibraryScreen extends StatelessWidget {
@@ -17,11 +18,9 @@ class LibraryScreen extends StatelessWidget {
         const Text('Library', style: TextStyle(fontSize: 30, fontWeight: FontWeight.w600)),
         const Spacer(),
         IconButton.filled(
-          tooltip: 'Import a capture or IR',
+          tooltip: 'Upload a cab IR (WAV)',
           style: IconButton.styleFrom(backgroundColor: c.accent, foregroundColor: Colors.black),
-          onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text('Uploading neural captures and IR files needs amp firmware 0.2 (file transfer isn\'t built yet).'),
-          )),
+          onPressed: () => pickAndUploadIr(context, c),
           icon: const Icon(Icons.upload),
         ),
       ]),
@@ -73,6 +72,33 @@ class LibraryScreen extends StatelessWidget {
           color: Palette.card,
           child: ListTile(leading: const Icon(Icons.speaker), title: Text(n), subtitle: const Text('Built-in cab model with two mics')),
         ),
+      for (final f in c.irs)
+        Card(
+          color: Palette.card,
+          child: ListTile(
+            leading: const Icon(Icons.graphic_eq),
+            title: Text(f.name),
+            subtitle: Text('Impulse response · ${formatIrSize(f)}'),
+            trailing: IconButton(
+              tooltip: 'Delete from the amp',
+              icon: const Icon(Icons.delete_outline),
+              onPressed: () async {
+                final ok = await showDialog<bool>(
+                  context: context,
+                  builder: (ctx) => AlertDialog(
+                    title: Text('Delete "${f.name}"?'),
+                    content: const Text('Presets that use it fall back to the built-in cab model.'),
+                    actions: [
+                      TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+                      TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Delete')),
+                    ],
+                  ),
+                );
+                if (ok == true) await c.deleteFile(f.id);
+              },
+            ),
+          ),
+        ),
       const SizedBox(height: 22),
       Container(
         padding: const EdgeInsets.all(14),
@@ -82,7 +108,9 @@ class LibraryScreen extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: Text(
-              c.status.storageFreeMb > 0 ? '${c.status.storageFreeMb} MB free on the amp for captures and IRs' : 'Storage for captures and IRs arrives with file transfer',
+              !c.filesSupported
+                  ? 'Update the amp firmware to upload cab IRs'
+                  : '${c.irs.length} IR${c.irs.length == 1 ? '' : 's'} on the amp · ${c.status.storageFreeMb} MB free',
               style: const TextStyle(color: Palette.muted),
             ),
           ),

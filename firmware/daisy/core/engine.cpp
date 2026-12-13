@@ -16,6 +16,7 @@ void Engine::Init(const Config& cfg)
     void* arenas[kSlots];
     for (int s = 0; s < kSlots; s++) arenas[s] = cfg.arenas[s];
     chain_.Init(cfg.sampleRate, arenas, cfg.arenaBytes);
+    if (cfg.fastArenas) chain_.SetFastArenas(cfg.fastArenas, cfg.fastArenaBytes);
     tuner_.Init(cfg.sampleRate);
     fadeStep_ = 1.f / (0.005f * cfg.sampleRate);
     smoothA_ = 1.f - expf(-1.f / (0.02f * cfg.sampleRate));
@@ -89,7 +90,7 @@ void Engine::ProcessAudio(const float* in, float* outL, float* outR, size_t n, c
         for (size_t i = 0; i < n; i++) { outL[i] += auxL[i] * g; outR[i] += auxR[i] * g; }
     }
 
-    float op = outPeak_;
+    float op = outPeak_, lop = logOutPeak_;
     const float target = tunerOn_ ? 0.f : masterGain_;
     for (size_t i = 0; i < n; i++) {
         masterSmooth_ += smoothA_ * (target - masterSmooth_);
@@ -106,9 +107,10 @@ void Engine::ProcessAudio(const float* in, float* outL, float* outR, size_t n, c
         outR[i] = r;
         float a = fabsf(l) > fabsf(r) ? fabsf(l) : fabsf(r);
         if (a > op) op = a;
+        if (a > lop) lop = a;
     }
     outPeak_ = op;
-    if (op > logOutPeak_) logOutPeak_ = op;
+    logOutPeak_ = lop;
     if (op > 0.97f) clip_ = clipLed_ = true;
     if (st == FADE_OUT && fade_ <= 0.f) state_.store(PAUSED, std::memory_order_release);
     else if (st == FADE_IN && fade_ >= 1.f) state_.store(RUN, std::memory_order_release);

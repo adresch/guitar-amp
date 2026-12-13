@@ -15,6 +15,7 @@ struct Writer {
     }
     void U8(uint8_t v) { Bytes(&v, 1); }
     void U16(uint16_t v) { uint8_t b[2] = {uint8_t(v), uint8_t(v >> 8)}; Bytes(b, 2); }
+    void U32(uint32_t v) { Bytes(&v, 4); }
     void F32(float v) { Bytes(&v, 4); }    // Cortex-M7 and every host we target are little-endian
     void Str(const char* s, size_t field)
     {
@@ -33,6 +34,97 @@ void ProtocolServer::Init(Engine* engine, const DeviceInfo& info)
     info_ = info;
     status_.battery_pct = engine->Caps().battery ? 0 : PA_BATTERY_NONE;
     status_.minutes_left = engine->Caps().battery ? 0 : PA_MINUTES_NONE;
+}
+
+static uint32_t U32At(const uint8_t* p) { uint32_t v; memcpy(&v, p, 4); return v; }
+
+void ProtocolServer::SetFiles(FileStore* files, FileFn onChange, void* ctx)
+{
+    files_ = files;
+    fileFn_ = onChange;
+    fileCtx_ = ctx;
+    UpdateStorageStatus();
+}
+
+void ProtocolServer::UpdateStorageStatus()
+{
+    if (!files_) return;
+    const uint32_t b = files_->FreeBytes();
+    status_.storage_free_mb = b ? (b + (1u << 20) - 1) >> 20 : 0;   // rounded up: 0 only when full
+}
+
+void ProtocolServer::HandleFile(int t, uint8_t type, uint8_t seq, const uint8_t* p, uint16_t n)
+{
+    if (!files_) { Ack(t, seq, PA_ERR_UNKNOWN_TYPE, type); return; }
+    switch (type) {
+    case PA_FILE_LIST: {
+        if (n < 3) { Ack(t, seq, PA_ERR_BAD_ARG); return; }
+        const uint8_t kind = p[0];
+        const uint16_t first = uint16_t(p[1] | (p[2] << 8));
+        const int total = files_->Count(kind);
+        Writer w(payload_, sizeof payload_);
+        w.U8(kind); w.U16(uint16_t(total)); w.U16(first); w.U8(0);
+        uint8_t count = 0;
+        for (int i = first; i < total && count < 16; i++, count++) {
+            const FileStore::Entry* e = files_->At(kind, i);
+            w.U32(e->id); w.U32(e->size); w.Str(e->name, 32);
+        }
+        payload_[5] = count;
+        Send(t, PA_FILE_LIST_RESP, seq, payload_, uint16_t(w.n));
+        return;
+    }
+    case PA_FILE_BEGIN: {
+        if (n < 41) { Ack(t, seq, PA_ERR_BAD_ARG); return; }
+        if (files_->Uploading() && uploadT_ != t) { Ack(t, seq, PA_ERR_BUSY); return; }
+        char name[32];
+        memcpy(name, p + 9, 32);
+        uint16_t chunk = 0;
+        const pa_status_t st = files_->Begin(p[0], U32At(p + 1), U32At(p + 5), name, &chunk);
+        uploadT_ = st == PA_OK ? t : -1;
+        chunks_ = 0;
+        Ack(t, seq, st, chunk);
+        return;
+    }
+    case PA_FILE_CHUNK: {
+        if (n < 5) { Ack(t, seq, PA_ERR_BAD_ARG); return; }
+        if (uploadT_ != t) { Ack(t, seq, PA_ERR_WRONG_STATE); return; }
+        // ACK by position, not by count, so a resent window can't shift it: the chunk that ends
+        // each 8-chunk window, the file's last chunk, and any chunk that fails.
+        const uint32_t off = U32At(p);
+        const pa_status_t st = files_->Chunk(off, p + 4, n - 4u);
+        const bool windowEnd = ((off / FileStore::kMaxChunk) & 7u) == 7u || off + (n - 4u) >= files_->UploadSize();
+        chunks_++;
+        if (st != PA_OK || windowEnd) Ack(t, seq, st, uint16_t(chunks_));
+        return;
+    }
+    case PA_FILE_END: {
+        if (uploadT_ != t) { Ack(t, seq, PA_ERR_WRONG_STATE); return; }
+        uint32_t id = 0;
+        const pa_status_t st = files_->End(&id);
+        uploadT_ = -1;
+        Ack(t, seq, st);
+        if (st != PA_OK) return;
+        const FileStore::Entry* e = files_->Find(id);
+        if (!e) return;
+        if (fileFn_) fileFn_(fileCtx_, *e, true);
+        Writer w(payload_, sizeof payload_);
+        w.U8(e->kind); w.U32(e->id); w.Str(e->name, 32);
+        Broadcast(PA_FILE_ADDED, payload_, uint16_t(w.n));
+        UpdateStorageStatus();
+        return;
+    }
+    case PA_FILE_DELETE: {
+        if (n < 4) { Ack(t, seq, PA_ERR_BAD_ARG); return; }
+        const FileStore::Entry* e = files_->Find(U32At(p));
+        if (!e) { Ack(t, seq, PA_ERR_NOT_FOUND); return; }
+        const FileStore::Entry copy = *e;
+        const pa_status_t st = files_->Delete(copy.id);
+        if (st == PA_OK && fileFn_) fileFn_(fileCtx_, copy, false);
+        Ack(t, seq, st);
+        UpdateStorageStatus();
+        return;
+    }
+    }
 }
 
 int ProtocolServer::AddTransport(SendFn fn, void* ctx)
@@ -319,11 +411,16 @@ void ProtocolServer::OnFrame(int t, const uint8_t* buf, size_t len)
 
     case PA_BT_INFO:   // event from the ESP32: name[24], a2dp, codec, rssi, fw[3]
         if (n >= 30) { status_.a2dp = p[24]; memcpy(espFw_, p + 27, 3); }
+        btPairing_ = n >= 31 && p[30] != 0;   // older ESP32 firmware sends 30 bytes
         return;
     case PA_ACK:       // answer to a request we sent (BT_PAIRING); nothing to do
         return;
 
-    // Not implemented yet in this firmware version: file transfer and firmware update.
+    case PA_FILE_LIST: case PA_FILE_BEGIN: case PA_FILE_CHUNK: case PA_FILE_END: case PA_FILE_DELETE:
+        HandleFile(t, f.type, seq, p, n);
+        return;
+
+    // Not implemented yet in this firmware version: firmware update.
     default:
         if (seq != 0) Ack(t, seq, PA_ERR_UNKNOWN_TYPE, f.type);
         return;

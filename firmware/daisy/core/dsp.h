@@ -90,12 +90,26 @@ struct Biquad {
     }
 };
 
-// Bump allocator over a fixed memory region (one per chain slot, in SDRAM on the Daisy).
+// Bump allocator over a fixed memory region (one per chain slot, in SDRAM on the Daisy), plus an
+// optional small fast region (internal SRAM on the Daisy) for buffers read many times per sample.
 struct Arena {
     uint8_t* base = nullptr;
     size_t cap = 0, used = 0;
+    uint8_t* fast = nullptr;
+    size_t fastCap = 0, fastUsed = 0;
     void Init(void* mem, size_t bytes) { base = static_cast<uint8_t*>(mem); cap = bytes; used = 0; }
-    void Reset() { used = 0; }
+    void InitFast(void* mem, size_t bytes) { fast = static_cast<uint8_t*>(mem); fastCap = bytes; fastUsed = 0; }
+    void Reset() { used = 0; fastUsed = 0; }
+    // Zeroed floats from the fast region, or from the normal one when the fast region is full.
+    float* FastFloats(size_t n)
+    {
+        const size_t start = (fastUsed + 15u) & ~size_t(15), bytes = n * sizeof(float);
+        if (!fast || start + bytes > fastCap) return Floats(n);
+        fastUsed = start + bytes;
+        float* p = reinterpret_cast<float*>(fast + start);
+        memset(p, 0, bytes);
+        return p;
+    }
     void* Alloc(size_t n)
     {
         size_t start = (used + 15u) & ~size_t(15);

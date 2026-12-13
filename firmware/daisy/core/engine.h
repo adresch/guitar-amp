@@ -44,6 +44,8 @@ public:
         float sampleRate = 48000.f;
         void* const* arenas = nullptr;       // kSlots regions (SDRAM on the Daisy)
         size_t arenaBytes = 0;
+        void* const* fastArenas = nullptr;   // optional kSlots small fast regions (internal SRAM)
+        size_t fastArenaBytes = 0;
         Storage* storage = nullptr;          // may be null (nothing persisted)
         void (*sleepMs)(uint32_t) = nullptr; // used while waiting for audio to pause
         BoardCaps caps;
@@ -93,6 +95,7 @@ public:
     void TakeLogMeters(float& inPeak, float& outPeak) { inPeak = logInPeak_; outPeak = logOutPeak_; logInPeak_ = logOutPeak_ = 0.f; }
     uint32_t ChainFaults() const { return chainFaults_; }   // times the chain blew up and was rebuilt
     const Chain& GetChain() const { return chain_; }
+    Chain& DebugChain() { return chain_; }
     bool TakeClipForLed() { bool c = clipLed_; clipLed_ = false; return c; }   // independent of TakeMeters
 
 private:

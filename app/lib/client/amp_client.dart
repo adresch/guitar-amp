@@ -1,8 +1,10 @@
 // App-side state and protocol logic. Screens read from it and call its actions.
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 
+import '../protocol/ir_file.dart';
 import '../protocol/protocol.dart';
 import '../transport/transport.dart';
 
@@ -38,6 +40,11 @@ class AmpClient extends ChangeNotifier {
   TunerReading? tuner;
   bool tunerOn = false;
   int meterIn = -120, meterOut = -120;
+
+  /// Cab IRs on the amp (empty on firmware without file transfer).
+  List<AmpFile> irs = [];
+  bool filesSupported = false;
+  String irName(int id) => irs.where((f) => f.id == id).firstOrNull?.name ?? 'Missing IR ${id.toRadixString(16)}';
 
   /// The knob currently under a finger: echoes from the amp don't move it.
   (int, int)? grabbed;
@@ -95,6 +102,7 @@ class AmpClient extends ChangeNotifier {
       connectProgress = 0.9;
       await refreshEdit();
       await refreshGlobals();
+      await refreshFiles();
       connectProgress = 1;
       state = LinkState.ready;
     } catch (e) {
@@ -176,6 +184,8 @@ class AmpClient extends ChangeNotifier {
         _applyPresetData(r);
       case Msg.tunerData:
         tuner = TunerReading(r.u8(), r.i8(), r.i8(), r.f32());
+      case Msg.fileAdded:
+        unawaited(refreshFiles());
       case Msg.levelMeter:
         meterIn = r.i8();
         meterOut = r.i8();
@@ -343,6 +353,94 @@ class AmpClient extends ChangeNotifier {
       await request(Msg.setGlobal, [GlobalKeys.meterOn, ...(ByteWriter()..f32(on ? 1 : 0)).take()]);
     } catch (_) {}
   }
+
+  // ---------------------------------------------------------------- files
+  /// Best effort: older amp firmware answers "not supported" and the list stays empty.
+  Future<void> refreshFiles() async {
+    try {
+      final list = <AmpFile>[];
+      var first = 0, total = 1;
+      while (first < total) {
+        final f = await request(Msg.fileList, [FileKind.ir, first & 0xFF, first >> 8]);
+        if (f.type != Msg.fileListResp) break;
+        final r = f.reader;
+        r.u8();
+        total = r.u16();
+        r.u16();
+        final n = r.u8();
+        for (var i = 0; i < n; i++) {
+          list.add(AmpFile(r.u32(), r.u32(), r.str(32)));
+        }
+        if (n == 0) break;
+        first += n;
+      }
+      irs = list;
+      filesSupported = true;
+    } catch (_) {
+      filesSupported = false;
+    }
+    notifyListeners();
+  }
+
+  /// Uploads a file (FILE_BEGIN, FILE_CHUNKs 8 at a time, FILE_END). Returns its file ID.
+  Future<int> uploadFile(int kind, String name, Uint8List data, {void Function(double)? onProgress}) async {
+    final t = _t;
+    if (t == null) throw StateError('Not connected');
+    final begin = await request(
+        Msg.fileBegin, (ByteWriter()..u8(kind)..u32(data.length)..u32(crc32(data))..str(name, 32)).take(),
+        timeout: const Duration(seconds: 3));
+    var chunk = ByteData.sublistView(begin.payload).getUint16(1, Endian.little);
+    if (chunk == 0) chunk = 128;
+    final offsets = [for (var o = 0; o < data.length; o += chunk) o];
+    for (var w = 0; w < offsets.length; w += 8) {
+      final window = offsets.sublist(w, math.min(w + 8, offsets.length));
+      for (var attempt = 0;; attempt++) {
+        final waits = <Completer<Frame>>[];
+        final seqs = <int>[];
+        for (final o in window) {
+          _seq = _seq % 255 + 1;
+          final c = Completer<Frame>();
+          _pending[_seq] = c;
+          waits.add(c);
+          seqs.add(_seq);
+          final w8 = ByteWriter()
+            ..u32(o)
+            ..bytes(data.sublist(o, math.min(o + chunk, data.length)));
+          await t.send(Frame(Msg.fileChunk, _seq, w8.take()).encode());
+        }
+        // The amp ACKs the chunk that ends each 8-chunk window (and the file's last chunk), plus
+        // any chunk that fails.
+        try {
+          await waits.last.future.timeout(const Duration(seconds: 3));
+        } on TimeoutException {
+          if (attempt >= 3) rethrow;
+          continue;
+        } finally {
+          for (final s in seqs) {
+            _pending.remove(s);
+          }
+        }
+        for (final c in waits.where((c) => c.isCompleted)) {
+          final f = await c.future;
+          if (f.type == Msg.ack && f.payload.isNotEmpty && f.payload[0] != Status.ok) throw AmpError(f.payload[0]);
+        }
+        break;
+      }
+      onProgress?.call(math.min(1.0, (w + window.length) * chunk / data.length));
+    }
+    await request(Msg.fileEnd, [], timeout: const Duration(seconds: 5));
+    await refreshFiles();
+    return fileId(data);
+  }
+
+  /// Converts a WAV (or .pair) file and uploads it as a cab IR. Returns its file ID.
+  Future<int> uploadIr(String name, Uint8List file, {void Function(double)? onProgress}) =>
+      uploadFile(FileKind.ir, name, irFromFile(file), onProgress: onProgress);
+
+  Future<void> deleteFile(int id) => _guard(() async {
+        await request(Msg.fileDelete, (ByteWriter()..u32(id)).take(), timeout: const Duration(seconds: 3));
+        await refreshFiles();
+      });
 
   void clearError() {
     error = null;

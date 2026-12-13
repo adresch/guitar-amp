@@ -13,8 +13,21 @@ class Msg {
   static const getGlobals = 0x40, globals = 0x41, setGlobal = 0x42;
   static const tuner = 0x50, tunerData = 0x51;
   static const status = 0x60, presetChanged = 0x61, levelMeter = 0x62;
+  static const fileList = 0x70, fileListResp = 0x71, fileBegin = 0x72, fileChunk = 0x73;
+  static const fileEnd = 0x74, fileDelete = 0x75, fileAdded = 0x76;
   static const ack = 0x7F;
   static const btGetInfo = 0xE0, btInfo = 0xE1, btSetName = 0xE2, btForgetAll = 0xE3;
+}
+
+/// A file stored on the amp (§3.6). kind 1 capture, 2 cab IR, 3 backup.
+class AmpFile {
+  const AmpFile(this.id, this.size, this.name);
+  final int id, size;
+  final String name;
+}
+
+class FileKind {
+  static const capture = 1, ir = 2, backup = 3;
 }
 
 class Status {

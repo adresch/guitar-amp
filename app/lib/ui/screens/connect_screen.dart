@@ -8,6 +8,7 @@ import '../../client/amp_client.dart';
 import '../../transport/ble_transport.dart';
 import '../../transport/simulated_amp.dart';
 import '../../transport/transport.dart';
+import '../../transport/usb_transport.dart';
 import '../common.dart';
 
 class ConnectScreen extends StatefulWidget {
@@ -49,6 +50,12 @@ class _ConnectScreenState extends State<ConnectScreen> {
     await BleTransport.stopScan().catchError((Object _) {});
     if (!mounted) return;
     await AmpScope.of(context).connect(t);
+  }
+
+  /// The browser's port picker must open straight from the tap, before anything else is awaited.
+  Future<void> _usb() async {
+    final t = await UsbTransport.pick();
+    if (t != null) await _open(t);
   }
 
   Future<void> _demo() async {
@@ -115,6 +122,15 @@ class _ConnectScreenState extends State<ConnectScreen> {
               icon: scanning ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.bluetooth_searching),
               label: Text(scanning ? 'Looking for amps…' : 'Find my amp'),
             ),
+            if (UsbTransport.supported) ...[
+              const SizedBox(height: 10),
+              OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
+                onPressed: busy ? null : _usb,
+                icon: const Icon(Icons.usb),
+                label: const Text('Connect over USB'),
+              ),
+            ],
             const SizedBox(height: 10),
             OutlinedButton(
               style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),

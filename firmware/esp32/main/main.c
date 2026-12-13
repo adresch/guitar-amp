@@ -166,11 +166,14 @@ static void hook_forget_all(void *ctx)
 }
 
 
+static void post(uint8_t type, const uint8_t *data, uint16_t len);
+
 static void pairing_closed(void *arg)
 {
     (void)arg;
     pairingOpen = false;
     bt_audio_set_pairing(false);
+    post(EV_BT_INFO, NULL, 0);   /* the Daisy's LED stops blinking */
     ESP_LOGI(TAG, "pairing window closed");
 }
 
@@ -181,9 +184,11 @@ static void hook_open_pairing(void *ctx, uint32_t seconds)
     pairingOpen = seconds > 0;
     bt_audio_set_pairing(pairingOpen);   /* discoverable for music pairing too */
     if (seconds) esp_timer_start_once(pairingTimer, (uint64_t)seconds * 1000000ull);
+    post(EV_BT_INFO, NULL, 0);   /* the Daisy blinks its LED red/blue while the window is open */
     ESP_LOGI(TAG, "pairing window %s", seconds ? "open" : "closed");
 }
 
+static bool hook_pairing_open(void *ctx) { (void)ctx; return pairingOpen; }
 static uint8_t hook_a2dp(void *ctx) { (void)ctx; return bt_audio_state(); }
 static uint8_t hook_a2dp_codec(void *ctx) { (void)ctx; return bt_audio_codec(); }
 static int8_t hook_rssi(void *ctx) { (void)ctx; return 0; }
@@ -478,7 +483,7 @@ void app_main(void)
     const pa_bridge_hooks_t hooks = {
         .ctx = NULL, .ble_notify = hook_notify, .uart_write = hook_uart_write, .ble_connected = hook_connected,
         .get_name = hook_get_name, .set_name = hook_set_name, .forget_all = hook_forget_all,
-        .open_pairing = hook_open_pairing, .a2dp_state = hook_a2dp, .a2dp_codec = hook_a2dp_codec, .rssi = hook_rssi,
+        .open_pairing = hook_open_pairing, .pairing_open = hook_pairing_open, .a2dp_state = hook_a2dp, .a2dp_codec = hook_a2dp_codec, .rssi = hook_rssi,
         .ota_begin = hook_ota_begin, .ota_write = hook_ota_write, .ota_finish = hook_ota_finish,
         .ota_abort = hook_ota_abort, .reboot_later = hook_reboot_later,
     };
