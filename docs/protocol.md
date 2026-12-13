@@ -131,10 +131,12 @@ Each slot is 60 bytes. Any `values` beyond the block's parameter count are 0.
 | `kind` | Folder | Content |
 |---|---|---|
 | 1 | `/captures` | Neural amp captures (`.nam`-style JSON or compact binary, ≤ 64 KB) |
-| 2 | `/irs` | Cab IR sets: one file per cab holding up to 16 mic positions × 2 mic types, 48 kHz, 2048 samples each |
+| 2 | `/irs` | Cab IRs: one impulse response per file, 48 kHz mono float, up to 2048 samples (format "PAIR" v1, see `firmware/daisy/core/ir.h`). The app converts WAV files before uploading. Multi-mic IR sets may come later |
 | 3 | `/backups` | Full preset banks exported by the app |
 
-A file is identified by a **24-bit file ID** (sent as u32, top byte 0): the first 3 bytes of the SHA-256 of its contents, so it fits exactly in a float parameter. Presets therefore keep pointing at the right file even if it is renamed. When a referenced file is missing, the block falls back to the first built-in model or IR and reports the missing ID in `PRESET_DATA.flags`.
+**Proto 1 storage (Daisy firmware 0.2):** a simple file table in QSPI, not littlefs: 32 files of up to 64 KB each (2 MB). `storage_free_mb` is the free slots × 64 KB, rounded up.
+
+A file is identified by a **24-bit file ID** (sent as u32, top byte 0): the low 24 bits of the CRC32 (zlib/IEEE) of its contents (never 0), so it fits exactly in a float parameter. Presets therefore keep pointing at the right file even if it is renamed. When a referenced file is missing, the block falls back to the first built-in model or IR and reports the missing ID in `PRESET_DATA.flags`.
 
 **Cab mic placement (cab screen):** the cab block exposes `mic_a_pos`, `mic_a_dist`, `mic_b_pos`, `mic_b_dist` (0–100 %, cap → edge and close → far) and `blend`. The firmware picks the closest positions in the IR set and crossfades between the two nearest, so dragging a mic sounds smooth.
 
@@ -222,9 +224,9 @@ A different `proto_major` → the app shows "Update the amp" or "Update the app"
 |---|---|---|
 | `0x70` → | `FILE_LIST` | `kind u8 · first u16` |
 | `0x71` ← | `FILE_LIST_RESP` | `kind u8 · total u16 · first u16 · count u8 · { id u32 · size u32 · name char[32] } × count` |
-| `0x72` → | `FILE_BEGIN` | `kind u8 · size u32 · crc32 u32 · name char[32]` → `ACK` (`detail` = max chunk size the amp accepts) |
-| `0x73` → | `FILE_CHUNK` | `offset u32 · data[]` → `ACK` every 8 chunks, or on error (the app keeps up to 8 chunks in flight) |
-| `0x74` → | `FILE_END` | — → `ACK` (`CRC_MISMATCH` if the whole file's CRC32 fails) · then `FILE_ADDED` event |
+| `0x72` → | `FILE_BEGIN` | `kind u8 · size u32 · crc32 u32 · name char[32]` → `ACK` (`detail` = max chunk size the amp accepts: 256 on Proto 1). `STORAGE_FULL` if no slot is free or the file is over 64 KB |
+| `0x73` → | `FILE_CHUNK` | `offset u32 · data[]`, offsets multiples of the chunk size → `ACK` for the chunk that ends each 8-chunk window (`(offset / chunk) % 8 == 7`), for the file's last chunk, and for any chunk that fails. The app sends a window of 8 and waits for the ACK of its last chunk; on a timeout it resends the window |
+| `0x74` → | `FILE_END` | — → `ACK` (`CRC_MISMATCH` if the whole file's CRC32 fails or a part is missing) · then `FILE_ADDED` event. Uploading a file the amp already has keeps the stored copy |
 | `0x75` → | `FILE_DELETE` | `id u32` |
 | `0x76` ⇠ | `FILE_ADDED` | `kind u8 · id u32 · name char[32]` |
 
@@ -245,7 +247,7 @@ Over Bluetooth Low Energy this gives roughly 5–20 KB/s, so a 40 KB capture tak
 | Type | Name | Payload |
 |---|---|---|
 | `0xE0` → | `BT_GET_INFO` | — |
-| `0xE1` ← | `BT_INFO` | `name char[24] · a2dp u8 · codec u8 (1 SBC) · rssi i8 · fw u8[3]` |
+| `0xE1` ← | `BT_INFO` | `name char[24] · a2dp u8 · codec u8 (1 SBC) · rssi i8 · fw u8[3] · pairing u8 (1 = pairing window open)` — 31 bytes; ESP32 firmware before this field sends 30 |
 | `0xE2` → | `BT_SET_NAME` | `name char[24]` (applied after reboot) |
 | `0xE3` → | `BT_FORGET_ALL` | — |
 | `0xE4` → | `ESP_FW_BEGIN` | `size u32 · sha256 u8[32]` |
@@ -265,7 +267,7 @@ The ESP32 consumes every `0xE*` frame, whichever side it comes from, and answers
 4. **Setlists and favorites** are lists of preset numbers stored in the app. Sharing a preset exports JSON: the `key`-based blocks plus the parameter values *by key*, so a shared preset still loads correctly after the catalog's numbering changes.
 
 ## 6. Open points (decide before v1.0 is final)
-- File transfer (§4.8) and firmware update (§4.9) are not implemented in Daisy firmware 0.1; it answers `ACK UNKNOWN_TYPE`.
+- Firmware update (§4.9) is not implemented in the Daisy firmware yet; it answers `ACK UNKNOWN_TYPE`. File transfer (§4.8) works from Daisy firmware 0.2 (cab IRs).
 - Exact `cpu_cost` values: measure each block on the Daisy and fill them into the catalog.
 - Neural capture format and size limit: depends on which capture size runs in real time on the H7 (to measure).
 - Whether "Tuner monitoring" (hear yourself while tuning) is needed.

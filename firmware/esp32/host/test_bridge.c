@@ -153,7 +153,7 @@ int main(void)
     app_send(fr, n, 185);
     int k = app_frames(got, gl, 4);
     CHECK(k == 1 && F.uart_n == 0);
-    CHECK(pa_frame_parse(got[0], gl[0], &f) == PA_OK && f.type == PA_BT_INFO && f.seq == 33 && f.len == 30);
+    CHECK(pa_frame_parse(got[0], gl[0], &f) == PA_OK && f.type == PA_BT_INFO && f.seq == 33 && f.len == 31);
     CHECK(strcmp((const char *)f.payload, "PocketAmp-3F2A") == 0 && f.payload[28] == 1 && (int8_t)f.payload[26] == -60);
 
     /* ---- local: rename, forget */

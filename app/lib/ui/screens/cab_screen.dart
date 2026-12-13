@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../common.dart';
+import '../ir_upload.dart';
 import '../skins.dart';
 
 /// Drag two virtual mics across the speaker: distance from the centre = mic position (cap -> edge).
@@ -19,6 +20,7 @@ class CabScreen extends StatelessWidget {
     int idx(String k) => d.paramIndex(k);
     final skin = c.skin;
     const micB = Color(0xFF9FD3C7);
+    final irOn = idx('ir') >= 0 && v[idx('ir')] != 0;
 
     Widget slider(String key, {String? label}) {
       final i = idx(key);
@@ -44,6 +46,14 @@ class CabScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Cab and mics')),
       body: ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 24), children: [
+        IrSelector(slot: slot),
+        if (irOn)
+          const Padding(
+            padding: EdgeInsets.only(bottom: 8),
+            child: Text('An IR is a recording of a real cab and mic: the mics, blend and cab model below '
+                'only shape the built-in model. Low and high cut apply to both.',
+                style: TextStyle(color: Palette.muted, fontSize: 12)),
+          ),
         Container(
           height: 330,
           padding: const EdgeInsets.all(14),

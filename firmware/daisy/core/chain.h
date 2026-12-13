@@ -12,6 +12,7 @@ constexpr size_t kMaxBlockSize = 256;
 class Chain {
 public:
     void Init(float sr, void* const arenaMem[kSlots], size_t arenaBytes);
+    void SetFastArenas(void* const mem[kSlots], size_t bytes);   // before any block is created
 
     bool Build(int slot, uint16_t typeId, const float* values, bool enabled);  // paused only
     void Clear(int slot);                                                    // paused only
@@ -24,7 +25,19 @@ public:
     void Process(float* l, float* r, size_t n);
 
     // Debug: which block's output went inf/NaN (or absurdly large) first in a processing pass.
+    void SetCycleCounter(uint32_t (*f)()) { cycles_ = f; }   // debug: per-block cost
+    uint32_t LastCycles(int slot) const { return (slot >= 0 && slot < kSlots) ? lastCyc_[slot] : 0; }
     uint32_t Blowups(int slot) const { return (slot >= 0 && slot < kSlots) ? blowups_[slot] : 0; }
+    // Debug: level after a block since the last call (left channel): peak, mean (DC) and RMS. False if
+    // the block did not run. Not synchronized with the audio thread: values are approximate.
+    bool TakeSlotStats(int slot, float& peak, float& dc, float& rms)
+    {
+        if (slot < 0 || slot >= kSlots || stN_[slot] == 0) return false;
+        const float n = float(stN_[slot]);
+        peak = stPk_[slot]; dc = stDc_[slot] / n; rms = sqrtf(stSq_[slot] / n);
+        stPk_[slot] = stDc_[slot] = stSq_[slot] = 0.f; stN_[slot] = 0;
+        return true;
+    }
     uint16_t TypeAt(int slot) const;
 
 private:
@@ -39,6 +52,10 @@ private:
     float sr_ = 48000.f, fadeStep_ = 0.f;
     float dryL_[kMaxBlockSize], dryR_[kMaxBlockSize];
     volatile uint32_t blowups_[kSlots] = {};
+    uint32_t (*cycles_)() = nullptr;
+    volatile uint32_t lastCyc_[kSlots] = {};
+    volatile float stPk_[kSlots] = {}, stDc_[kSlots] = {}, stSq_[kSlots] = {};
+    volatile uint32_t stN_[kSlots] = {};
 };
 
 } // namespace pa

@@ -5,6 +5,10 @@
 // This one never blocks: lines go into a ring buffer, the main loop sends what the PC takes,
 // and lines are dropped (counted) when the PC isn't reading.
 //
+// Protocol frames share the port with the text: a frame is sent as 0x00, its COBS encoding, 0x00
+// (the COBS encoding ends with that second 0x00). Text never contains 0x00, so both directions can
+// tell them apart: tools/amp_usb.py talks the docs/protocol.md protocol this way.
+//
 // Crash recorder: libDaisy's default fault handlers execute "bkpt 255", which without a debugger
 // locks the core up for good (USB dead, no reset). These handlers save the faulting PC/LR and the
 // fault status registers to backup SRAM, then reset. The next boot reports them (UsbLog::Crash...).
@@ -31,6 +35,14 @@ constexpr uint32_t kCrashMagic = 0xC0FFEE42u;
 inline volatile CrashRecord& crash = *reinterpret_cast<volatile CrashRecord*>(0x38800800u);
 
 // ------------------------------------------------------------------ non-blocking USB log
+// Both rings live in SDRAM (the DTCM is full). Nothing touches them before hw.Init has set the
+// SDRAM up: USB starts in Log::Init, and Printf runs from main after that. Only main.cpp
+// includes this header.
+constexpr size_t kLogRxRing = 8192;   // a FILE_CHUNK window (8 x ~270 B) with room to spare
+constexpr size_t kLogTxRing = 4096;
+static volatile uint8_t DSY_SDRAM_BSS logRxRing[kLogRxRing];
+static char DSY_SDRAM_BSS logTxRing[kLogTxRing];
+
 class Log {
 public:
     void Init(daisy::UsbHandle* usb)
@@ -40,13 +52,27 @@ public:
         usb_->SetReceiveCallback(OnRx, daisy::UsbHandle::FS_INTERNAL);
     }
 
+    // Received protocol frame bytes (COBS, each frame ending with its 0x00) go here.
+    using FrameSink = void (*)(void* ctx, const uint8_t* data, size_t len);
+    void SetFrameSink(FrameSink fn, void* ctx) { sink_ = fn; sinkCtx_ = ctx; }
+
     // Commands typed into the serial port (one per line). OnRx runs in the USB interrupt and
-    // only queues bytes; the main loop takes complete lines here.
+    // only queues bytes; the main loop takes complete lines here (and passes frames to the sink).
     bool PopLine(char* out, size_t n)
     {
         while (rxTail_ != rxHead_) {
             char c = char(rxRing_[rxTail_]);
             rxTail_ = (rxTail_ + 1) % kRxRing;
+            if (c == 0) {   // frame start or end
+                if (inFrame_ && sink_) { uint8_t z = 0; sink_(sinkCtx_, &z, 1); }
+                inFrame_ = !inFrame_;
+                continue;
+            }
+            if (inFrame_) {
+                uint8_t b = uint8_t(c);
+                if (sink_) sink_(sinkCtx_, &b, 1);
+                continue;
+            }
             if (c == '\r' || c == '\n') {
                 if (lineLen_ == 0) continue;
                 size_t k = lineLen_ < n - 1 ? lineLen_ : n - 1;
@@ -89,6 +115,14 @@ public:
         }
     }
 
+    // A protocol frame (already COBS-encoded, ending with 0x00): queued whole or dropped whole.
+    void WriteFrame(const uint8_t* cobs, size_t len)
+    {
+        if (Free() < len + 1) { dropped_++; return; }
+        ring_[head_] = 0; head_ = (head_ + 1) % kRing;
+        for (size_t i = 0; i < len; i++) { ring_[head_] = char(cobs[i]); head_ = (head_ + 1) % kRing; }
+    }
+
     uint32_t Dropped() const { return dropped_; }
 
 private:
@@ -101,17 +135,20 @@ private:
             rxHead_ = next;
         }
     }
-    static constexpr size_t kRxRing = 128;
-    static inline volatile uint8_t rxRing_[kRxRing];
+    static constexpr size_t kRxRing = kLogRxRing;
+    static constexpr volatile uint8_t* rxRing_ = logRxRing;
     static inline volatile size_t rxHead_ = 0, rxTail_ = 0;
     char line_[32];
+    bool inFrame_ = false;
+    FrameSink sink_ = nullptr;
+    void* sinkCtx_ = nullptr;
     size_t lineLen_ = 0;
 
-    static constexpr size_t kRing = 2048;
+    static constexpr size_t kRing = kLogTxRing;
     size_t Free() const { return (tail_ + kRing - head_ - 1) % kRing; }
 
     daisy::UsbHandle* usb_ = nullptr;
-    char ring_[kRing];
+    static constexpr char* ring_ = logTxRing;
     size_t head_ = 0, tail_ = 0;
     uint8_t tx_[2][64];       // full-speed CDC packets, see Flush()
     int cur_ = 0;             // the buffer being filled / offered; the other may be in flight

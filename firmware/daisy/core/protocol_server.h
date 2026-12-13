@@ -3,11 +3,12 @@
 #pragma once
 #include "../../common/pa_protocol.h"
 #include "engine.h"
+#include "file_store.h"
 
 namespace pa {
 
 struct DeviceInfo {
-    uint8_t fwDaisy[3] = {0, 1, 0};
+    uint8_t fwDaisy[3] = {0, 2, 0};   // 0.2: file transfer, cab IRs
     uint8_t hwRev = 1;               // Proto 1
     char serial[12] = {};
 };
@@ -22,12 +23,17 @@ public:
     void OnFrame(int transport, const uint8_t* buf, size_t len);
     void Poll(uint32_t nowMs);                                  // periodic events
 
+    // Files (§4.8). onChange runs on the main loop after a file is stored (added) or deleted.
+    using FileFn = void (*)(void* ctx, const FileStore::Entry& e, bool added);
+    void SetFiles(FileStore* files, FileFn onChange, void* ctx);
+
     // hardware-originated changes
     void PresetChangedByHardware();
     void RequestBtPairing(int transport);                       // both buttons held
 
     // status inputs from the board
     void SetHardwareStatus(bool hpPlugged, bool usbAudio, uint8_t cpuPct);
+    bool BtPairingOpen() const { return btPairing_; }   // from the ESP32's BT_INFO
 
 private:
     void Send(int t, uint8_t type, uint8_t seq, const void* payload, uint16_t len);
@@ -37,6 +43,8 @@ private:
     void SendCatalogEntry(int t, uint8_t seq, uint16_t index);
     void SendPresetChanged();
     void SendStatus();
+    void HandleFile(int t, uint8_t type, uint8_t seq, const uint8_t* p, uint16_t n);
+    void UpdateStorageStatus();
 
     Engine* e_ = nullptr;
     DeviceInfo info_;
@@ -47,9 +55,15 @@ private:
 
     pa_status_msg_t status_ = {}, lastSent_ = {};
     uint8_t espFw_[3] = {0, 0, 0};
+    bool btPairing_ = false;
     uint32_t lastStatusMs_ = 0, lastTunerMs_ = 0, lastMeterMs_ = 0, nowMs_ = 0;
     uint8_t mySeq_ = 0;
-    bool meterOn_ = false;   // LEVEL_METER stream, switched with SET_GLOBAL key 100 (not persisted)
+    bool meterOn_ = false;
+    FileStore* files_ = nullptr;
+    FileFn fileFn_ = nullptr;
+    void* fileCtx_ = nullptr;
+    int uploadT_ = -1;            // transport that owns the current upload
+    uint32_t chunks_ = 0;         // FILE_CHUNKs since FILE_BEGIN (ACK every 8th)   // LEVEL_METER stream, switched with SET_GLOBAL key 100 (not persisted)
 };
 
 } // namespace pa

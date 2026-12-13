@@ -10,7 +10,8 @@ APP_TYPE = BOOT_SRAM
 
 CPP_SOURCES = src/main.cpp \
 	core/blocks.cpp core/catalog.cpp core/chain.cpp core/presets.cpp \
-	core/engine.cpp core/tuner.cpp core/protocol_server.cpp
+	core/engine.cpp core/tuner.cpp core/protocol_server.cpp \
+	core/file_store.cpp core/ir.cpp
 
 LIBDAISY_DIR ?= ../third_party/libDaisy
 DAISYSP_DIR ?= ../third_party/DaisySP

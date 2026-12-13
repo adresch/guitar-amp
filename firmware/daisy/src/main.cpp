@@ -7,6 +7,8 @@
 #include "../core/cobs_link.h"
 #include "../core/engine.h"
 #include "../core/protocol_server.h"
+#include "../core/file_store.h"
+#include "../core/ir.h"
 
 using namespace daisy;
 
@@ -44,6 +46,64 @@ extern "C" __attribute__((used)) void pa_fault_record(const uint32_t* frame, uin
 PA_FAULT_HANDLER(MemManage_Handler, 4)
 PA_FAULT_HANDLER(BusFault_Handler, 5)
 PA_FAULT_HANDLER(UsageFault_Handler, 6)
+
+// ------------------------------------------------------------------ hang detector
+// TIM7 ticks at 10 Hz with the highest interrupt priority (main() moves every other interrupt down
+// one level). If the main loop has not advanced for 5 s, it records what the CPU was running (the
+// interrupted PC/LR, and in xPSR the exception number if it was stuck in an interrupt) as crash
+// kind 7 "Hang" and resets: the amp recovers by itself and the next boot reports where it hung.
+volatile uint32_t pa_heartbeat = 0;
+volatile uint32_t pa_cbCount = 0, pa_cbCycles = 0, pa_cbMax = 0;   // audio callback stats (DWT cycles)
+// Extra detail for a hang, after the crash record in backup SRAM: what the CPU ran on each of the
+// last 16 detector ticks, and what the audio callback and each effect block cost.
+struct HangExtra {
+    uint32_t magic;
+    uint32_t pc[16], exc[16];
+    uint32_t cbPerSec, cbCycles, cbMax, slotCyc[8], slotType[8];
+};
+inline volatile HangExtra& hangExtra = *reinterpret_cast<volatile HangExtra*>(0x38800900u);
+uint16_t pa_slotTypes[8];
+uint32_t engine_slot_cycles(int s);   // defined after the engine object
+HangExtra lastHang;                   // copied at boot, like lastCrash   // copied by the main loop (the chain is not safe to walk from here)
+extern "C" __attribute__((used)) void pa_hang_check(const uint32_t* frame)
+{
+    static uint32_t last = 0, stalled = 0, cb0 = 0;
+    TIM7->SR = 0;
+    if (pa_heartbeat != last) { last = pa_heartbeat; stalled = 0; return; }
+    ++stalled;
+    if (stalled == 30) { cb0 = pa_cbCount; hangExtra.magic = 0; }
+    if (stalled >= 34 && stalled < 50) {
+        hangExtra.pc[stalled - 34] = frame[6];
+        hangExtra.exc[stalled - 34] = frame[7] & 0x1FFu;
+    }
+    if (stalled < 50) return;   // 5 s: a preset save (9 flash sectors) may take ~3 s
+    hangExtra.cbPerSec = (pa_cbCount - cb0) / 2;   // over the last 2 s
+    hangExtra.cbCycles = pa_cbCycles;
+    hangExtra.cbMax = pa_cbMax;
+    for (int s = 0; s < 8; s++) { hangExtra.slotCyc[s] = engine_slot_cycles(s); hangExtra.slotType[s] = pa_slotTypes[s]; }
+    hangExtra.magic = 0x4A4E4748u;
+    pa_fault_record(frame, 7);
+}
+extern "C" __attribute__((naked)) void TIM7_IRQHandler()
+{
+    asm volatile("tst lr, #4\n ite eq\n mrseq r0, msp\n mrsne r0, psp\n b pa_hang_check\n");
+}
+
+void StartHangDetector()
+{
+    // Everything libDaisy set to priority 0 goes to 1, so TIM7 alone can interrupt a stuck handler.
+    for (int irq = 0; irq < 150; irq++)
+        if (NVIC_GetPriority(IRQn_Type(irq)) == 0) NVIC_SetPriority(IRQn_Type(irq), 1);
+    __HAL_RCC_TIM7_CLK_ENABLE();
+    TIM7->PSC = 23999;   // 240 MHz timer clock -> 10 kHz
+    TIM7->ARR = 999;     // -> 10 Hz
+    TIM7->EGR = TIM_EGR_UG;
+    TIM7->SR = 0;
+    TIM7->DIER = TIM_DIER_UIE;
+    NVIC_SetPriority(TIM7_IRQn, 0);
+    NVIC_EnableIRQ(TIM7_IRQn);
+    TIM7->CR1 = TIM_CR1_CEN;
+}
 
 namespace {
 
@@ -88,6 +148,56 @@ private:
     static constexpr uint32_t kSize = 0x10000u;
 };
 QspiStorage storage;
+usblog::Log ulog;
+
+// Files (cab IRs) in QSPI 0x300000-0x6FFFFF, see core/file_store.h. Erase and write leave
+// memory-mapped mode for a moment (the firmware runs from SRAM, so that's safe), then the
+// D-cache lines of the changed range are dropped so reads through the map see the new bytes.
+class QspiFlash : public pa::Flash {
+public:
+    const uint8_t* Map(uint32_t o) override { return static_cast<const uint8_t*>(hw.qspi.GetData(kBase + o)); }
+    bool EraseSector(uint32_t o) override
+    {
+        // Erase(), not EraseSector(): only Erase() leaves memory-mapped mode first (EraseSector
+        // alone waits forever for the flash's busy flag).
+        const uint32_t a = 0x90000000u + kBase + o;
+        const bool ok = hw.qspi.Erase(a, a + 4096u) == daisy::QSPIHandle::Result::OK;
+        Invalidate(o, 4096);
+        return ok;
+    }
+    bool Write(uint32_t o, const uint8_t* d, size_t n) override
+    {
+        const bool ok = hw.qspi.Write(0x90000000u + kBase + o, n, const_cast<uint8_t*>(d)) == daisy::QSPIHandle::Result::OK;
+        Invalidate(o, n);
+        return ok;
+    }
+private:
+    static constexpr uint32_t kBase = 0x300000u;
+    static void Invalidate(uint32_t o, size_t n)
+    {
+        const uint32_t a = (0x90000000u + kBase + o) & ~31u;
+        const uint32_t e = 0x90000000u + kBase + o + uint32_t(n);
+        SCB_InvalidateDCache_by_Addr(reinterpret_cast<uint32_t*>(a), int32_t(e - a));
+    }
+};
+QspiFlash qspiFlash;
+pa::FileStore files;
+pa::IrSpectra DSY_SDRAM_BSS irMem[pa::IrLibrary::kMax];
+pa::IrLibrary irLib;
+
+void OnFileChanged(void*, const pa::FileStore::Entry& e, bool added)
+{
+    if (e.kind != 2) return;
+    if (!added) { irLib.Remove(e.id); return; }
+    const bool ok = irLib.Load(e.id, files.Data(e.id), e.size);
+    ulog.Printf("file: IR %06lx \"%s\" %lu bytes %s", (unsigned long)e.id, e.name, (unsigned long)e.size,
+                ok ? "loaded" : "REJECTED (not a PAIR v1 48 kHz file)");
+}
+
+// The protocol over the USB serial port (frames between 0x00 bytes, see usb_log.h).
+pa::CobsLink usbLink;
+void UsbFrameWrite(void*, const uint8_t* data, size_t len) { ulog.WriteFrame(data, len); }
+void UsbFrameSink(void*, const uint8_t* data, size_t len) { usbLink.Receive(data, len); }
 
 // ------------------------------------------------------------------ UART (ESP32 link)
 // DMA receive runs in an interrupt; bytes go through a ring buffer to the main loop.
@@ -110,6 +220,35 @@ void UartRx(uint8_t* data, size_t size, void*, UartHandler::Result res)
     rxHead = h;
 }
 
+// USART1 interrupt guard. When the ESP32 resets, its TX line glitches and the Daisy's UART sees a
+// framing/noise error. libDaisy's error callback then leaves listener mode but keeps the IDLE
+// interrupt enabled, and only clears the IDLE flag in listener mode: the interrupt fires forever and
+// starves the main loop, USB and the app link (audio, at a higher priority, keeps playing). The guard
+// runs libDaisy's handler, then clears whatever flag is left. The main loop restarts the listener.
+extern "C" void USART1_IRQHandler();   // libDaisy's
+uint32_t uartRestarts = 0;
+void Usart1Guard()
+{
+    USART1_IRQHandler();
+    const uint32_t isr = USART1->ISR;
+    if (isr & USART_ISR_IDLE) USART1->ICR = USART_ICR_IDLECF;
+    if (isr & (USART_ISR_PE | USART_ISR_FE | USART_ISR_NE | USART_ISR_ORE))
+        USART1->ICR = USART_ICR_PECF | USART_ICR_FECF | USART_ICR_NECF | USART_ICR_ORECF;
+}
+// Copy of the vector table with the USART1 entry pointing at the guard (16 core + 150 IRQ vectors).
+alignas(1024) uint32_t DMA_BUFFER_MEM_SECTION vectors[16 + 150];
+void InstallUartGuard()
+{
+    __disable_irq();
+    memcpy(vectors, reinterpret_cast<const void*>(SCB->VTOR), sizeof vectors);
+    vectors[16 + USART1_IRQn] = reinterpret_cast<uint32_t>(&Usart1Guard);
+    __DSB();
+    SCB->VTOR = reinterpret_cast<uint32_t>(vectors);
+    __DSB();
+    __ISB();
+    __enable_irq();
+}
+
 void UartWrite(void*, const uint8_t* data, size_t len)
 {
     uart.BlockingTransmit(const_cast<uint8_t*>(data), len, 100);
@@ -129,12 +268,37 @@ void PumpUart()
 btrx::Rx btRx;   // Bluetooth music from the ESP32 (SAI2, resampled to 48 kHz)
 float btL[kBlockSize], btR[kBlockSize];
 
+// Debug test signal replacing the guitar input (USB command test N): 0 off, 1 sine 110 Hz -12 dBFS,
+// 2 noise -12 dBFS, 3 noise 0 dBFS, 4 bursts (noise 0 dBFS, 150 ms on / 350 ms off, like strums).
+volatile int testSignal = 0;
+float testIn[kBlockSize];
+uint32_t testRng = 22222u, testPos = 0;
+float TestNoise() { testRng = testRng * 1664525u + 1013904223u; return float(int32_t(testRng)) * (1.f / 2147483648.f); }
+
 void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, size_t size)
 {
     cpu.OnBlockStart();
+    const uint32_t c0 = DWT->CYCCNT;
     if (size > kBlockSize) size = kBlockSize;
     btRx.Read(btL, btR, size);
-    engine.ProcessAudio(in[0], out[0], out[1], size, btL, btR);   // guitar on AUDIO_IN_L
+    const float* guitar = in[0];
+    if (const int t = testSignal) {
+        for (size_t i = 0; i < size && i < kBlockSize; i++, testPos++) {
+            float x = 0.f;
+            if (t == 1) x = 0.25f * sinf(6.2831853f * 110.f * float(testPos % 48000u) / 48000.f);
+            else if (t == 2) x = 0.25f * TestNoise();
+            else if (t == 3) x = TestNoise();
+            else if (t == 4) x = (testPos % 24000u) < 7200u ? TestNoise() : 0.f;
+            testIn[i] = x;
+        }
+        guitar = testIn;
+    }
+    engine.ProcessAudio(guitar, out[0], out[1], size, btL, btR);   // guitar on AUDIO_IN_L
+    if (testSignal) for (size_t i = 0; i < size; i++) out[0][i] = out[1][i] = 0.f;   // never to the ears
+    const uint32_t d = DWT->CYCCNT - c0;   // 480 000 cycles = the whole 1 ms block
+    pa_cbCycles = d;
+    if (d > pa_cbMax) pa_cbMax = d;
+    pa_cbCount++;
     cpu.OnBlockEnd();
 }
 
@@ -145,12 +309,11 @@ void SleepMs(uint32_t ms) { System::Delay(ms); }
 // the last crash, every frame on the ESP32 link and a status line every 5 s.
 // Main loop only, never from interrupts. Never blocks: see usb_log.h.
 #if PA_USB_LOG
-usblog::Log ulog;
 usblog::CrashRecord lastCrash;   // copied at boot, then the backup-SRAM record is cleared
 
 const char* FaultName(uint32_t k)
 {
-    switch (k) { case 3: return "HardFault"; case 4: return "MemManage"; case 5: return "BusFault"; case 6: return "UsageFault"; }
+    switch (k) { case 3: return "HardFault"; case 4: return "MemManage"; case 5: return "BusFault"; case 6: return "UsageFault"; case 7: return "Hang (main loop stopped 5 s)"; }
     return "fault";
 }
 
@@ -162,6 +325,19 @@ void LogCrash()
     ulog.Printf("last crash: %s x%lu pc=0x%08lX lr=0x%08lX cfsr=0x%08lX hfsr=0x%08lX mmfar=0x%08lX bfar=0x%08lX",
                 FaultName(lastCrash.kind), lastCrash.count, lastCrash.pc, lastCrash.lr, lastCrash.cfsr,
                 lastCrash.hfsr, lastCrash.mmfar, lastCrash.bfar);
+    const uint32_t exc = lastCrash.psr & 0x1FFu;   // what the CPU was in: 0 main loop, >=16 IRQ (exc-16)
+    if (exc >= 16) ulog.Printf("  it was running interrupt %lu (IRQn)", (unsigned long)(exc - 16));
+    else ulog.Printf("  it was running %s", exc == 0 ? "the main loop" : "a system exception");
+    if (lastHang.magic != 0x4A4E4748u) return;
+    ulog.Printf("  audio callbacks %lu/s (1000 normal), last %lu cycles, max %lu (480000 = 100%%)",
+                (unsigned long)lastHang.cbPerSec, (unsigned long)lastHang.cbCycles, (unsigned long)lastHang.cbMax);
+    for (int k = 0; k < 16; k++)
+        ulog.Printf("  sample %2d: pc=0x%08lX exc %lu", k, (unsigned long)lastHang.pc[k], (unsigned long)lastHang.exc[k]);
+    for (int k = 0; k < 8; k++) {
+        if (!lastHang.slotType[k]) continue;
+        const pa::BlockDesc* d = pa::FindBlock(uint16_t(lastHang.slotType[k]));
+        ulog.Printf("  slot %d %s: %lu cycles", k + 1, d ? d->name : "?", (unsigned long)lastHang.slotCyc[k]);
+    }
 }
 const char* MsgName(uint8_t t)
 {
@@ -212,6 +388,8 @@ void MakeSerial(char out[12])
 
 } // namespace
 
+uint32_t engine_slot_cycles(int s) { return engine.GetChain().LastCycles(s); }
+
 int main()
 {
     hw.Init(true);   // 480 MHz
@@ -258,6 +436,13 @@ int main()
     cfg.sampleRate = hw.AudioSampleRate();
     cfg.arenas = arenas;
     cfg.arenaBytes = kArenaBytes;
+    // The D2 SRAM (0x30008000, 256 KB) is outside every linker section: 32 KB per slot, used by
+    // the cab IR convolution (its buffers are read 1500 times a second; from SDRAM that cost 33 % CPU).
+    static void* fastArenas[pa::kSlots];
+    for (int s = 0; s < pa::kSlots; s++) fastArenas[s] = reinterpret_cast<void*>(0x30008000u + 0x8000u * uint32_t(s));
+    static_assert(pa::kSlots * 0x8000u <= 0x40000u, "D2 SRAM is 256 KB");
+    cfg.fastArenas = fastArenas;
+    cfg.fastArenaBytes = 0x8000u;
     cfg.storage = &storage;
     cfg.sleepMs = SleepMs;
     engine.Init(cfg);
@@ -270,7 +455,18 @@ int main()
 #if PA_USB_LOG
     espLink.SetTap(LogFrame, nullptr);
 #endif
+    NVIC_DisableIRQ(DMA1_Stream5_IRQn);   // same race as the restart in the main loop
     uart.DmaListenStart(uartDma, sizeof uartDma, UartRx, nullptr);
+    NVIC_EnableIRQ(DMA1_Stream5_IRQn);
+    InstallUartGuard();
+
+    files.Init(&qspiFlash);
+    irLib.Init(irMem);
+    pa::SetIrLibrary(&irLib);
+    for (int i = 0; i < files.Count(2); i++) OnFileChanged(nullptr, *files.At(2, i), true);
+    server.SetFiles(&files, OnFileChanged, nullptr);
+    usbLink.Init(&server, UsbFrameWrite, nullptr);
+    ulog.SetFrameSink(UsbFrameSink, nullptr);
 
     cpu.Init(hw.AudioSampleRate(), hw.AudioBlockSize());
     btRx.Init();
@@ -280,14 +476,37 @@ int main()
     uint32_t lastSlow = 0, clipUntil = 0;
     float pot = hw.adc.GetFloat(0);
     bool pairingSent = false;
+    bool chord = false;   // both buttons have been down together since they were last both up
     bool btStartTried = false;
 #if PA_USB_LOG
     uint32_t lastLog = 0;
     bool bootLogged = false;
 #endif
 
+    memcpy(&lastHang, const_cast<const HangExtra*>(&hangExtra), sizeof lastHang);
+    hangExtra.magic = 0;
+    CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;   // cycle counter for the timing debug
+    DWT->CYCCNT = 0;
+    DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
+    engine.DebugChain().SetCycleCounter([]() -> uint32_t { return DWT->CYCCNT; });
+    StartHangDetector();
     for (;;) {
+        pa_heartbeat++;
+        for (int s = 0; s < 8; s++) pa_slotTypes[s] = engine.GetChain().TypeAt(s);
         const uint32_t now = System::GetNow();
+        // A UART error stopped the receiver (ESP32 reset): start it again, at most 10 times a second.
+        // The UART's DMA interrupt stays masked meanwhile: libDaisy records which UART owns the DMA only
+        // after starting it, and ignores (never clears) an interrupt that comes before, which then
+        // fires forever. Unmasked afterwards, a pending one is handled normally.
+        static uint32_t lastUartRestart = 0;
+        if (!uart.IsListening() && now - lastUartRestart >= 100) {
+            lastUartRestart = now;
+            NVIC_DisableIRQ(DMA1_Stream5_IRQn);
+            uart.DmaListenStop();
+            uart.DmaListenStart(uartDma, sizeof uartDma, UartRx, nullptr);
+            NVIC_EnableIRQ(DMA1_Stream5_IRQn);
+            uartRestarts++;
+        }
         PumpUart();
 
 #if PA_USB_LOG
@@ -303,17 +522,17 @@ int main()
         }
         if (now - lastLog >= 5000) {
             lastLog = now;
-            ulog.Printf("%6lu status: fw %u.%u.%u preset %d cpu %u%% hp %s btn %c%c | ESP link rx %lu tx %lu bad %lu | log dropped %lu",
+            ulog.Printf("%6lu status: fw %u.%u.%u preset %d cpu %u%% hp %s btn %c%c | ESP link rx %lu tx %lu bad %lu uart restarts %lu | log dropped %lu",
                         now, info.fwDaisy[0], info.fwDaisy[1], info.fwDaisy[2], engine.Current() + 1,
                         unsigned(cpu.GetAvgCpuLoad() * 100.f + 0.5f), hpDet.Read() ? "in" : "out",
                         btnUp.Pressed() ? 'U' : '-', btnDn.Pressed() ? 'D' : '-',
-                        logRx, logTx, espLink.BadFrames(), ulog.Dropped());
+                        logRx, logTx, espLink.BadFrames(), (unsigned long)uartRestarts, ulog.Dropped());
             float inPk, outPk;
             engine.TakeLogMeters(inPk, outPk);
-            ulog.Printf("%6lu audio: pot %d%% in %d dBFS out %d dBFS tuner %s hp amp %s chain resets %lu",
+            ulog.Printf("%6lu audio: pot %d%% in %d dBFS out %d dBFS tuner %s hp amp %s chain resets %lu cpu %d%%",
                         now, int(pot * 100.f + 0.5f), PeakDb(inPk), PeakDb(outPk),
                         engine.TunerOn() ? "ON (output muted)" : "off", hpEn.Read() ? "enabled" : "muted",
-                        (unsigned long)engine.ChainFaults());
+                        (unsigned long)engine.ChainFaults(), int(cpu.GetAvgCpuLoad() * 100.f + 0.5f));
             ulog.Printf("%6lu music: %s, in %lu Hz, fill %d frames, resyncs %lu, SAI restarts %lu (last SR 0x%02lX)", now,
                         !btRx.Ok() ? "SAI2 DMA init FAILED" : btRx.Started() ? "SAI2 running" : "SAI2 stopped",
                         (unsigned long)btRx.InRate(), btRx.Fill(), (unsigned long)btRx.Resyncs(),
@@ -324,6 +543,13 @@ int main()
                 const pa::BlockDesc* d = pa::FindBlock(ch.TypeAt(s));
                 ulog.Printf("%6lu   blew up first: slot %d %s x%lu", now, s + 1, d ? d->name : "?",
                             (unsigned long)ch.Blowups(s));
+            }
+            for (int s = 0; s < pa::kSlots; s++) {   // level after each running block (left channel)
+                float pk, dc, rms;
+                if (!engine.DebugChain().TakeSlotStats(s, pk, dc, rms)) continue;
+                const pa::BlockDesc* d = pa::FindBlock(engine.GetChain().TypeAt(s));
+                ulog.Printf("%6lu   after slot %d %-12s peak %d rms %d dc %c%d dBFS", now, s + 1, d ? d->name : "?",
+                            PeakDb(pk), PeakDb(rms), dc < 0 ? '-' : '+', PeakDb(fabsf(dc)));
             }
             if ((now / 5000) % 6 == 0) LogCrash();
         }
@@ -349,6 +575,30 @@ int main()
                     System::Delay(100);
                     espIo0.Init(seed::D23, GPIO::Mode::INPUT, GPIO::Pull::NOPULL);
                     ulog.Printf("cmd: ESP32 reset into %s", toDl ? "download mode" : "firmware");
+                } else if (strncmp(cmd, "preset ", 7) == 0) {
+                    int p = atoi(cmd + 7);
+                    ulog.Printf("cmd: load preset %d: status %d", p, int(engine.LoadPreset(p - 1)));
+                } else if (strncmp(cmd, "factory ", 8) == 0) {
+                    // Replace saved preset N with today's factory version (saved copies override it).
+                    static pa_preset_t DSY_SDRAM_BSS factory[PA_PRESET_COUNT];
+                    const int p = atoi(cmd + 8);
+                    pa_status_t st = PA_ERR_BAD_ARG;
+                    if (p >= 1 && p <= int(PA_PRESET_COUNT)) {
+                        pa::MakeFactoryBank(factory);
+                        st = engine.SavePreset(p - 1, &factory[p - 1]);
+                    }
+                    ulog.Printf("cmd: preset %d reset to factory: status %d", p, int(st));
+                } else if (strncmp(cmd, "param ", 6) == 0) {   // param SLOT INDEX VALUE (slot 1-8)
+                    int sl = 0, pi = 0; float v = 0.f, got = 0.f;
+                    sl = atoi(cmd + 6);
+                    const char* q = strchr(cmd + 6, ' ');
+                    if (q) { pi = atoi(q + 1); q = strchr(q + 1, ' '); }
+                    if (q) v = strtof(q + 1, nullptr);
+                    const int st = q ? int(engine.SetParam(sl - 1, pi, v, &got)) : -1;
+                    ulog.Printf("cmd: slot %d param %d = %d/100 -> status %d", sl, pi, int(v * 100.f), st);
+                } else if (strncmp(cmd, "test ", 5) == 0) {
+                    testSignal = atoi(cmd + 5);
+                    ulog.Printf("cmd: test signal %d (0 off, 1 sine, 2 noise, 3 hot noise, 4 bursts)", int(testSignal));
                 } else if (strcmp(cmd, "bt-off") == 0) {
                     btRx.Stop();
                     ulog.Printf("cmd: music receiver stopped");
@@ -374,15 +624,19 @@ int main()
             ulog.Printf("%6lu buttons: both held 3 s, asking the ESP32 to open pairing", now);
 #endif
         }
-        if (!btnUp.Pressed() && !btnDn.Pressed()) pairingSent = false;
-        if (btnUp.FallingEdge() && !btnDn.Pressed() && !pairingSent) {
+        // A preset steps when its button is released alone. Once both have been down together (a
+        // pairing hold, or any chord), no release counts until both are up: they never come up in the
+        // same instant, and the second one used to step the preset.
+        if (both) chord = true;
+        if (btnUp.FallingEdge() && !btnDn.Pressed() && !chord) {
             engine.LoadPreset((engine.Current() + 1) % int(PA_PRESET_COUNT));
             server.PresetChangedByHardware();
         }
-        if (btnDn.FallingEdge() && !btnUp.Pressed() && !pairingSent) {
+        if (btnDn.FallingEdge() && !btnUp.Pressed() && !chord) {
             engine.LoadPreset((engine.Current() + int(PA_PRESET_COUNT) - 1) % int(PA_PRESET_COUNT));
             server.PresetChangedByHardware();
         }
+        if (!btnUp.Pressed() && !btnDn.Pressed()) { pairingSent = false; chord = false; }
 
         // ---- every 10 ms: volume pot, headphone detect, status
         if (now - lastSlow >= 10) {
@@ -408,10 +662,14 @@ int main()
         }
         btRx.Service();
 
-        // ---- status LED: green = normal, amber = edited, blue = tuner, red flash = clipping
+        // ---- status LED: green = normal, amber = edited, blue = tuner, red flash = clipping,
+        //      red/blue alternating = Bluetooth pairing window open
         const float bright = engine.Global(PA_G_LED) * 0.01f;
+        const float shown = bright > 0.1f ? bright : 0.1f;   // pairing must be visible even with the LED dimmed off
         if (engine.TakeClipForLed()) clipUntil = now + 150;
-        if (now < clipUntil) led.Set(bright, 0.f, 0.f);
+        if (server.BtPairingOpen()) {
+            if ((now / 300) % 2) led.Set(0.f, 0.f, shown); else led.Set(shown, 0.f, 0.f);
+        } else if (now < clipUntil) led.Set(bright, 0.f, 0.f);
         else if (engine.TunerOn()) led.Set(0.f, 0.f, bright);
         else if (engine.Dirty()) led.Set(bright, 0.5f * bright, 0.f);
         else led.Set(0.f, bright, 0.f);
