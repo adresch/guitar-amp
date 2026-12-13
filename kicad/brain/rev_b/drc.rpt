@@ -1,0 +1,72 @@
+** Drc report for brain.kicad_pcb **
+** Created on 2026-12-13T14:14:23 **
+** Report includes: Errors, Warnings **
+
+** Found 14 DRC violations **
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(110.3875 mm, 66.0000 mm): Track [SAI1_SD_A] on F.Cu, length 1.4875 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(121.8000 mm, 62.0875 mm): Track [/MCU: STM32H723, clock, boot, Seed header/D7] on F.Cu, length 1.4875 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(121.3000 mm, 62.0875 mm): Track [/MCU: STM32H723, clock, boot, Seed header/D8] on F.Cu, length 1.4875 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(116.8000 mm, 62.0875 mm): Track [/MCU: STM32H723, clock, boot, Seed header/D10] on F.Cu, length 1.4875 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(116.3000 mm, 62.0875 mm): Track [/MCU: STM32H723, clock, boot, Seed header/D13] on F.Cu, length 1.4875 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(115.8000 mm, 62.0875 mm): Track [/MCU: STM32H723, clock, boot, Seed header/D14] on F.Cu, length 1.4875 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(114.3000 mm, 83.4125 mm): Track [/MCU: STM32H723, clock, boot, Seed header/D22] on F.Cu, length 1.4875 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(113.8000 mm, 83.4125 mm): Track [/MCU: STM32H723, clock, boot, Seed header/D23] on F.Cu, length 1.4875 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(109.0000 mm, 81.5000 mm): Track [/MCU: STM32H723, clock, boot, Seed header/D28] on F.Cu, length 0.1000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(110.3875 mm, 65.5000 mm): Track [SAI1_SCK] on F.Cu, length 1.4875 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(110.3875 mm, 69.0000 mm): Track [PSRAM_IO1] on F.Cu, length 1.4875 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(110.3875 mm, 72.5000 mm): Track [QSPI_IO3] on F.Cu, length 1.4875 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(110.3875 mm, 73.5000 mm): Track [QSPI_IO0] on F.Cu, length 1.4875 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(131.7125 mm, 66.0000 mm): Track [USB_DP] on F.Cu, length 1.4875 mm
+
+** Found 2 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(89.1375 mm, 66.4250 mm): Pad 26 [/Codec: PCM3060 (hardware mode)/CODEC_INR] of U8 on F.Cu
+    @(103.3600 mm, 96.3500 mm): Pad 2 [/Codec: PCM3060 (hardware mode)/CODEC_INR] of C44 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(110.3875 mm, 73.0000 mm): Pad 19 [QSPI_IO2] of U3 on F.Cu
+    @(93.9125 mm, 80.9350 mm): Track [QSPI_IO2] on F.Cu, length 0.0372 mm
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Silkscreen clearance
+    - Silkscreen clipped by solder mask
+    - Silkscreen clipped by board edge
+    - Footprint component type doesn't match footprint pads
+    - Footprint doesn't match copy in library
+
+** End of Report **

@@ -15,11 +15,18 @@ Reads tools/build/geom.json, writes tools/build/routes.json.
 import heapq, json, math, os, sys, time
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import placement as PL
-
 HERE = os.path.dirname(os.path.abspath(__file__))
 B = os.path.join(HERE, "build")
-g = json.load(open(os.path.join(B, "geom.json")))
+if os.environ.get("AMP_DESIGN_DIR"):          # another board: its placement.py, build/<project>_geom.json
+    import importlib.util
+    _spec = importlib.util.spec_from_file_location("placement", os.path.join(os.path.abspath(os.environ["AMP_DESIGN_DIR"]), "placement.py"))
+    PL = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(PL)
+    GEOM, ROUTES = os.path.join(B, PL.PROJECT + "_geom.json"), os.path.join(B, PL.PROJECT + "_routes.json")
+else:
+    import placement as PL
+    GEOM, ROUTES = os.path.join(B, "geom.json"), os.path.join(B, "routes.json")
+ROUTES = os.environ.get("ROUTES_OUT", ROUTES)         # several seeds can run side by side
+g = json.load(open(GEOM))
 W, H = g["W"], g["H"]
 G = 0.1
 NX, NY = int(round(W / G)) + 1, int(round(H / G)) + 1
@@ -30,7 +37,7 @@ W_SIG, W_PWR, VIA_D, VIA_DRILL = 0.2, 0.5, 0.6, 0.3
 R_SIG, R_PWR, R_VIA = CL + W_SIG / 2, CL + W_PWR / 2, CL + VIA_D / 2
 EDGE = 0.45                    # copper to board edge
 PLANES = {"GND", "+3V3"}
-POWER = {"VBUS", "+5V", "+5VA"}
+POWER = {"VBUS", "+5V", "+5VA", "+3V3A"}
 POWER_SUFFIX = ("/+3V3_HP",)
 F, BK, INNER = 0, 1, 2
 LNAME = {F: "F", BK: "B"}
@@ -611,7 +618,7 @@ def main():
         t["net"] = names[t["net"]]
     for v in vias:
         v["net"] = names[v["net"]]
-    json.dump(dict(tracks=tracks, vias=vias, failed=failed, failed_nets=sorted({f_["net"] for f_ in failed}), via_d=VIA_D, via_drill=VIA_DRILL), open(os.path.join(B, "routes.json"), "w"))
+    json.dump(dict(tracks=tracks, vias=vias, failed=failed, failed_nets=sorted({f_["net"] for f_ in failed}), via_d=VIA_D, via_drill=VIA_DRILL), open(ROUTES, "w"))
     tl = sum(math.hypot(t["x2"] - t["x1"], t["y2"] - t["y1"]) for t in tracks)
     print(f"{len(tracks)} segments ({tl:.0f} mm), {len(vias)} vias, {len(failed)} FAILED connections, "
           f"{stats['narrow_mm']:.1f} mm of necked-down power track, {time.time() - t0:.0f}s")

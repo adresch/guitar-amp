@@ -4,7 +4,8 @@ A DSP module that plugs into Proto 1's two 1×20 Daisy Seed sockets, with the Da
 
 Status:
 - **Schematic:** generated from [design.py](design.py), connectivity verified, ERC clean ([brain_schematic.pdf](brain_schematic.pdf)).
-- **PCB:** parts placed ([placement.py](placement.py), [render](brain_top.png)), outline drawn. **Not routed.** DRC shows only unrouted connections.
+- **PCB:** placed ([placement.py](placement.py)) and auto-routed on 4 layers (F.Cu / GND plane / +3V3 plane / B.Cu), [render](brain_top.png). **2 connections left to route by hand:** QSPI_IO2 (U3 pin 19 to U7 pin 3) and CODEC_INR (U8 pin 26 to C44; Proto 1 doesn't use that input). DRC also flags 14 tiny dangling track ends: KiCad's Edit > Cleanup Tracks & Vias removes them.
+- **Header signals Proto 1 doesn't use** (D0–D6, D11, D12, D16, D20, D21, D24, D29, D30) are not wired on this board; their header pins stay. SWO is not wired either (optional trace pin).
 - Part stock not checked yet.
 
 ![top](brain_top.png)
@@ -50,7 +51,7 @@ All SMD parts are on the top side (single-sided load). The header rows are the o
 - **Between the rows, middle:** both LDOs and the USB Schottky.
 - **Between the rows, right end:** the USB-C, facing right like the Daisy's micro-USB, with its ESD part.
 
-**Bench-only.** The LQFP-144 with its caps needs about 26 mm above the top row. That's more than the case leaves, so the board overhangs Proto 1's top edge by 8.4 mm and the lid won't close with this module plugged in. Next to the rows the left edge steps in, so the carrier's ESP32 BOOT/RESET buttons (SW3/SW4) stay reachable.
+**Bench-only.** The LQFP-144 with its caps needs about 26 mm above the top row. That's more than the case leaves, so the board overhangs Proto 1's top edge by 13.4 mm and the lid won't close with this module plugged in. Next to the rows the left edge steps in, so the carrier's ESP32 BOOT/RESET buttons (SW3/SW4) stay reachable.
 
 Routing: 4 layers (signal / ground / power / signal). Keep the PSRAM's 6 traces short, with a 22 Ω series resistor at the MCU's clock pin. Keep the codec's analog side over unbroken ground, away from the USB and the PSRAM.
 
@@ -62,6 +63,8 @@ From the repo root:
 AMP_DESIGN_DIR=kicad/brain/rev_b python tools/gen_sch.py      # schematic
 AMP_DESIGN_DIR=kicad/brain/rev_b python tools/verify.py       # netlist == design.py
 AMP_DESIGN_DIR=kicad/brain/rev_b <KiCad python> tools/pcb_place.py   # unrouted PCB from placement.py
+AMP_DESIGN_DIR=kicad/brain/rev_b SEED=16 <KiCad python> tools/pcb_route.py  # router (net order seed 16 was the best of 24)
+AMP_DESIGN_DIR=kicad/brain/rev_b <KiCad python> tools/pcb_finish.py      # tracks, planes, silkscreen
 ```
 
-`pcb_place.py` rebuilds the board from scratch, so don't re-run it once routing has started.
+`pcb_place.py` rebuilds the board from scratch, so don't re-run it after hand routing.

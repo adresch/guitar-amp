@@ -68,8 +68,10 @@ def main():
         board.Add(ni)
         netinfo[n] = ni
 
-    geom = dict(W=PL.W, H=PL.H, origin=[OX, OY], outline=PL.outline(), pads=[], courtyards=[], holes=PL.HOLES,
-                keepouts=PL.KEEPOUTS)
+    GX, GY = getattr(PL, "GEOM_OFFSET", (0.0, 0.0))     # router works in board-relative mm (outline top-left = 0, 0)
+    GOX, GOY = OX + GX, OY + GY
+    geom = dict(W=PL.W, H=PL.H, origin=[GOX, GOY], outline=[[x - GX, y - GY] for x, y in PL.outline()], pads=[], courtyards=[],
+                holes=[[x - GX, y - GY] for x, y in PL.HOLES], keepouts=PL.KEEPOUTS)
 
     def add_fp(ref, libname, x, y, rot, value="", path=None, board_only=False):
         lib, name = libname.split(":")
@@ -126,7 +128,7 @@ def main():
         fp.Value().SetVisible(False)
 
     # outline
-    pts = geom["outline"]
+    pts = PL.outline()
     for a, b in zip(pts, pts[1:] + pts[:1]):
         s = pcbnew.PCB_SHAPE(board)
         s.SetShape(pcbnew.SHAPE_T_SEGMENT)
@@ -142,9 +144,9 @@ def main():
         polys = []
         for i in range(cy.OutlineCount()):
             o = cy.Outline(i)
-            polys.append([[MM(o.CPoint(j).x) - OX, MM(o.CPoint(j).y) - OY] for j in range(o.PointCount())])
+            polys.append([[MM(o.CPoint(j).x) - GOX, MM(o.CPoint(j).y) - GOY] for j in range(o.PointCount())])
         bb = fp.GetBoundingBox(False)
-        geom["courtyards"].append(dict(ref=ref, polys=polys, x=MM(c.x) - OX, y=MM(c.y) - OY))
+        geom["courtyards"].append(dict(ref=ref, polys=polys, x=MM(c.x) - GOX, y=MM(c.y) - GOY))
         # centre of the pad cloud (used to decide which way a fine-pitch pad escapes)
         pp = [p.GetPosition() for p in fp.Pads()]
         pcx = sum(p.x for p in pp) / len(pp) if pp else c.x
@@ -159,12 +161,12 @@ def main():
             shape = pad.GetShape(pcbnew.F_Cu if onF else pcbnew.B_Cu)
             geom["pads"].append(dict(
                 ref=ref, num=pad.GetNumber(), net=pad.GetNetname(),
-                x=MM(pad.GetPosition().x) - OX, y=MM(pad.GetPosition().y) - OY,
-                x0=MM(b.GetLeft()) - OX, y0=MM(b.GetTop()) - OY, x1=MM(b.GetRight()) - OX, y1=MM(b.GetBottom()) - OY,
+                x=MM(pad.GetPosition().x) - GOX, y=MM(pad.GetPosition().y) - GOY,
+                x0=MM(b.GetLeft()) - GOX, y0=MM(b.GetTop()) - GOY, x1=MM(b.GetRight()) - GOX, y1=MM(b.GetBottom()) - GOY,
                 round=shape in (pcbnew.PAD_SHAPE_CIRCLE, pcbnew.PAD_SHAPE_OVAL),
                 drill=MM(max(pad.GetDrillSize().x, pad.GetDrillSize().y)),
                 kind={pcbnew.PAD_ATTRIB_PTH: "pth", pcbnew.PAD_ATTRIB_SMD: "smd", pcbnew.PAD_ATTRIB_NPTH: "npth"}.get(attr, "smd"),
-                F=onF, B=onB, fcx=MM(pcx) - OX, fcy=MM(pcy) - OY))
+                F=onF, B=onB, fcx=MM(pcx) - GOX, fcy=MM(pcy) - GOY))
     os.makedirs(BUILD, exist_ok=True)
     json.dump(geom, open(GEOM, "w"))
     pcbnew.SaveBoard(PCB, board)

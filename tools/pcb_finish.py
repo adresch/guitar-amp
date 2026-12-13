@@ -5,14 +5,26 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import pcbnew
-import placement as PL
 import project_rules
 
-KD = os.path.normpath(os.path.join(HERE, "..", "kicad", "amp_board", "rev_a"))
-PCB = os.path.join(KD, "guitar_amp.kicad_pcb")
 B = os.path.join(HERE, "build")
+if os.environ.get("AMP_DESIGN_DIR"):          # another board: its placement.py next to its design.py
+    import importlib.util
+    KD = os.path.abspath(os.environ["AMP_DESIGN_DIR"])
+    _spec = importlib.util.spec_from_file_location("placement", os.path.join(KD, "placement.py"))
+    PL = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(PL)
+    PROJECT = PL.PROJECT
+    GEOM, ROUTES = os.path.join(B, PROJECT + "_geom.json"), os.path.join(B, PROJECT + "_routes.json")
+else:
+    import placement as PL
+    KD = os.path.normpath(os.path.join(HERE, "..", "kicad", "amp_board", "rev_a"))
+    PROJECT = "guitar_amp"
+    GEOM, ROUTES = os.path.join(B, "geom.json"), os.path.join(B, "routes.json")
+PCB = os.path.join(KD, PROJECT + ".kicad_pcb")
 mm, MM = pcbnew.FromMM, pcbnew.ToMM
 OX, OY = PL.ORIGIN
+_GX, _GY = getattr(PL, "GEOM_OFFSET", (0.0, 0.0))     # routes and geometry are board-relative (outline top-left = 0, 0)
+OX, OY = OX + _GX, OY + _GY
 LAYER = {"F": pcbnew.F_Cu, "B": pcbnew.B_Cu}
 
 
@@ -22,7 +34,7 @@ def V(x, y):
 
 def main():
     board = pcbnew.LoadBoard(PCB)
-    r = json.load(open(os.path.join(B, "routes.json")))
+    r = json.load(open(ROUTES))
     if r["failed"]:
         print(f"WARNING: {len(r['failed'])} connections were not routed")
     for t in list(board.GetTracks()):
@@ -73,7 +85,7 @@ def main():
                    for t in r["tracks"])
     r["vias"] = [v for v in r["vias"] if v["net"] in ("GND", "+3V3") or (touches(v, "F") and touches(v, "B"))]
     # drop zero-use stubs: a track end that meets no pad, via or other track
-    g = json.load(open(os.path.join(B, "geom.json")))
+    g = json.load(open(GEOM))
     def anchored(t, x, y):
         for p in g["pads"]:
             if p["net"] == t["net"] and p["x0"] - 1e-3 <= x <= p["x1"] + 1e-3 and p["y0"] - 1e-3 <= y <= p["y1"] + 1e-3 \
@@ -150,6 +162,9 @@ def main():
         for pad in fp.Pads():
             b = pad.GetBoundingBox()
             boxes.append((MM(b.GetLeft()) - OX - 0.1, MM(b.GetTop()) - OY - 0.1, MM(b.GetRight()) - OX + 0.1, MM(b.GetBottom()) - OY + 0.1))
+    for k in PL.KEEPOUTS:            # cut-outs: no silkscreen there either
+        if k[0] == "all":
+            boxes.append(tuple(k[1:5]))
     bodies = {}
     for fp in board.GetFootprints():
         cy = fp.GetCourtyard(pcbnew.F_CrtYd)
@@ -222,14 +237,14 @@ def main():
         if layer == pcbnew.B_SilkS:
             t.SetMirrored(True)
         board.Add(t)
-    for text, x, y, size, rot in PL.LABELS:
+    for text, x, y, size, rot in getattr(PL, "LABELS", []):
         label(text, x, y, size, rot=rot)
-    for text, x, y, size, rot in PL.LABELS_BACK:
+    for text, x, y, size, rot in getattr(PL, "LABELS_BACK", []):
         label(text, x, y, size, pcbnew.B_SilkS, rot)
 
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     pcbnew.SaveBoard(PCB, board)
-    project_rules.apply()
+    project_rules.apply(os.path.join(KD, PROJECT + ".kicad_pro"))
     print(f"{len(seen)} track segments, {len(r['vias'])} vias, 2 planes; {len(hidden)} references on F.Fab only: {' '.join(sorted(hidden))}")
 
 
