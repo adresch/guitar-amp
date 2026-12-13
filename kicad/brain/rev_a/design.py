@@ -4,7 +4,9 @@ Seed module SM1: a chip-down replacement for the Daisy Seed that plugs into Prot
 Goal: prove that our own STM32H750 board can replace the Daisy Seed on the existing Proto 1 carrier,
 running the SAME firmware binary. So it copies the Daisy Seed's hardware as libDaisy sees it:
   - STM32H750IBT6 (LQFP176: same pin set as the Daisy's UFBGA176), 16 MHz HSE crystal
-  - 64 MB SDRAM on the FMC, 32-bit bus, SDNE0/SDCKE0: two 256 Mbit x16 chips side by side
+  - 32 MB SDRAM on the FMC, 16-bit bus, SDNE0/SDCKE0: one AS4C16M16SA (256 Mbit x16). Same column/row/bank
+    layout as the Daisy's chip; only the bus width differs, so our firmware switches the FMC to 16 bits
+    when it sees the brain ID (PD4 and PH6 both low: no Daisy Seed has that combination)
     (libDaisy: 9 column bits, 13 row bits, 4 banks, CAS 3 = what a 16M x 16 chip has)
   - 8 MB IS25LP064A QSPI flash on the Daisy's pins (libDaisy's driver is written for this chip)
   - PCM3060 codec on SAI1 in hardware mode; PD4 tied low so libDaisy takes its "Seed 2 DFM" path
@@ -25,7 +27,7 @@ TITLE = "Seed module SM1 - top"
 CUSTOM_SYMBOLS = ("DaisySeed", "+5VA", "+3V3A")
 DAISY_SYMBOL_AS_CONNECTOR = True   # J1 is a pin header here: its 3V3A/3V3D pins are driven by U1/U2
 BLURB = ["SEED MODULE SM1 - chip-down Daisy Seed replacement for the Proto 1 carrier",
-         "STM32H750IBT6 (LQFP176) + 2x 256 Mbit SDRAM (32-bit, 64 MB) + 8 MB QSPI + PCM3060 codec",
+         "STM32H750IBT6 (LQFP176) + 256 Mbit SDRAM (16-bit, 32 MB) + 8 MB QSPI + PCM3060 codec",
          "Plugs into Proto 1's 2x20 Daisy sockets; same pinout, same firmware binary (libDaisy 'Seed 2 DFM' codec path)",
          "Power: VIN 5 V from the carrier (or this board's USB-C through a Schottky) -> AP7361C 3.3 V digital, LP5907 3.3 V analog",
          "See kicad/brain/rev_a/README.md"]
@@ -144,6 +146,7 @@ mcu[pin("PA11")] = "USB_DM"; mcu[pin("PA12")] = "USB_DP"
 mcu[pin("PA13")] = "SWDIO"; mcu[pin("PA14")] = "SWCLK"; mcu[pin("PB3")] = "SWO"
 mcu[pin("PC7")] = "LED_USER"
 mcu[pin("PD4")] = "BOARD_ID"          # low = "Daisy Seed 2 DFM" (PCM3060) in libDaisy CheckBoardVersion()
+mcu[pin("PH6")] = "BRAIN_ID"          # low (with PD4 low) = this board: 16-bit SDRAM. libDaisy stops at PD4, so it's ignored there
 # Seed header GPIOs (libDaisy seed::D0..D30)
 SEED_D = ["PB12", "PC11", "PC10", "PC9", "PC8", "PD2", "PC12", "PG10", "PG11", "PB4", "PB5", "PB8", "PB9", "PB6", "PB7",
           "PC0", "PA3", "PB1", "PA7", "PA6", "PC1", "PC4", "PA5", "PA4", "PA1", "PA0", "PD11", "PG9", "PA2", "PB14", "PB15"]
@@ -160,13 +163,11 @@ for pn, net in {"PF8": "QSPI_IO0", "PF9": "QSPI_IO1", "PF7": "QSPI_IO2", "PF6": 
 # SDRAM (libDaisy src/dev/sdram.cpp)
 FMC_A = ["PF0", "PF1", "PF2", "PF3", "PF4", "PF5", "PF12", "PF13", "PF14", "PF15", "PG0", "PG1", "PG2"]
 FMC_D = ["PD14", "PD15", "PD0", "PD1", "PE7", "PE8", "PE9", "PE10", "PE11", "PE12", "PE13", "PE14", "PE15", "PD8", "PD9",
-         "PD10", "PH8", "PH9", "PH10", "PH11", "PH12", "PH13", "PH14", "PH15", "PI0", "PI1", "PI2", "PI3", "PI6", "PI7",
-         "PI9", "PI10"]
+         "PD10"]   # D16-D31 (PH8-PH15, PI0-PI3, PI6, PI7, PI9, PI10) unused: 16-bit bus
 for i, pn in enumerate(FMC_A): mcu[pin(pn)] = f"FMC_A{i}"
 for i, pn in enumerate(FMC_D): mcu[pin(pn)] = f"FMC_D{i}"
 for pn, net in {"PG4": "FMC_BA0", "PG5": "FMC_BA1", "PG8": "FMC_SDCLK", "PG15": "FMC_SDNCAS", "PF11": "FMC_SDNRAS",
-                "PH5": "FMC_SDNWE", "PH2": "FMC_SDCKE0", "PH3": "FMC_SDNE0", "PE0": "FMC_NBL0", "PE1": "FMC_NBL1",
-                "PI4": "FMC_NBL2", "PI5": "FMC_NBL3"}.items():
+                "PH5": "FMC_SDNWE", "PH2": "FMC_SDCKE0", "PH3": "FMC_SDNE0", "PE0": "FMC_NBL0", "PE1": "FMC_NBL1"}.items():
     mcu[pin(pn)] = net
 P("U3", "MCU_ST_STM32H7:STM32H750IBTx", "STM32H750IBT6", "Package_QFP:LQFP-176_24x24mm_P0.5mm", mcu, S,
   mpn="STM32H750IBT6", mfr="STMicroelectronics",
@@ -192,6 +193,7 @@ Rn("1k", "LED_USER", "LED_USER_A", S)
 P("D2", "Device:LED", "LED", "LED_SMD:LED_0603_1608Metric", {2: "LED_USER_A", 1: "GND"}, S,
   mpn="150060GS75000", mfr="Wurth", desc="LED green 0603: libDaisy's seed LED (PC7)")
 Rn("0", "BOARD_ID", "GND", S, note="PD4 low: libDaisy uses the PCM3060 (Seed 2 DFM) setup. Remove for other codecs")
+Rn("0", "BRAIN_ID", "GND", S, note="PH6 low: our firmware sets the FMC to a 16-bit SDRAM bus (one chip, 32 MB)")
 P("J3", "Connector:Conn_ARM_JTAG_SWD_10", "SWD", "Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical_SMD",
   {1: "+3V3", 2: "SWDIO", 3: "GND", 4: "SWCLK", 5: "GND", 6: "SWO", 9: "GND", 10: "NRST"}, S,
   mpn="", desc="Cortex debug 2x5 1.27 mm (ST-Link / J-Link): optional, DFU over USB is enough",
@@ -207,23 +209,23 @@ P("J1", "guitar_amp:DaisySeed", "Seed header", "seed_module:SeedModule_Header", 
   note="Pin 38 (3V3D) and 21 (3V3A) are outputs, as on the Daisy; pin 39 (VIN) is the 5 V input")
 
 # ========================================================================================
-# SHEET: memory  (2 x 16M x 16 SDRAM = 32-bit 64 MB, QSPI NOR)
+# SHEET: memory  (16M x 16 SDRAM = 16-bit 32 MB, QSPI NOR)
 # ========================================================================================
 S = "memory"
 SD_PINS = {"A": [23, 24, 25, 26, 29, 30, 31, 32, 33, 34, 22, 35, 36], "DQ": [2, 4, 5, 7, 8, 10, 11, 13, 42, 44, 45, 47, 48, 50, 51, 53]}
-for ref, half, dqm in (("U4", 0, ("FMC_NBL0", "FMC_NBL1")), ("U5", 16, ("FMC_NBL2", "FMC_NBL3"))):
+for ref, half, dqm in (("U4", 0, ("FMC_NBL0", "FMC_NBL1")),):
     p = {n: f"FMC_A{i}" for i, n in enumerate(SD_PINS["A"])}
     p.update({n: f"FMC_D{half + i}" for i, n in enumerate(SD_PINS["DQ"])})
     p.update({20: "FMC_BA0", 21: "FMC_BA1", 38: "SDRAM_CLK", 37: "FMC_SDCKE0", 19: "FMC_SDNE0", 18: "FMC_SDNRAS",
               17: "FMC_SDNCAS", 16: "FMC_SDNWE", 15: dqm[0], 39: dqm[1]})
     for n in (1, 14, 27, 3, 9, 43, 49): p[n] = "+3V3"
     for n in (28, 41, 54, 6, 12, 46, 52): p[n] = "GND"
-    P(ref, "Memory_RAM:MT48LC16M16A2TG", "IS42S16160J-6TLI", "Package_SO:TSOP-II-54_22.2x10.16mm_P0.8mm", p, S,
-      mpn="IS42S16160J-6TLI", mfr="ISSI",
-      desc=f"SDRAM 256 Mbit 16M x 16, 166 MHz, TSOP-II-54: data bits {half}-{half + 15}",
-      note="Any JEDEC 16M x 16 TSOP-54 SDRAM works (e.g. MT48LC16M16A2P-6A, W9825G6KH-6)")
+    P(ref, "Memory_RAM:MT48LC16M16A2TG", "AS4C16M16SA-6TIN", "Package_SO:TSOP-II-54_22.2x10.16mm_P0.8mm", p, S,
+      mpn="AS4C16M16SA-6TIN", mfr="Alliance Memory",
+      desc="SDRAM 256 Mbit 16M x 16, 166 MHz, TSOP-II-54: 32 MB on a 16-bit bus",
+      note="16-bit TSOP version of the Daisy's AS4C16M32MSA (libDaisy sdram.h names it). Alternates: IS42S16160J-6TLI, MT48LC16M16A2P-6A")
     decouple("+3V3", ["100n"] * 7 + ["10u"], S, note=f"{ref}: one 100 nF per VDD/VDDQ pin")
-Rn("22", "FMC_SDCLK", "SDRAM_CLK", S, note="series termination at the MCU, then a short T to both chips")
+Rn("22", "FMC_SDCLK", "SDRAM_CLK", S, note="series termination at the MCU")
 P("U7", "Memory_Flash:W25Q128JVS", "IS25LP064A-JBLE", "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm",
   {1: "QSPI_NCS", 2: "QSPI_IO1", 3: "QSPI_IO2", 4: "GND", 5: "QSPI_IO0", 6: "QSPI_CLK", 7: "QSPI_IO3", 8: "+3V3"}, S,
   mpn="IS25LP064A-JBLE", mfr="ISSI", desc="QSPI NOR flash 64 Mbit, SOIC-8 208 mil: firmware, presets, IRs (as on the Daisy)",
@@ -268,19 +270,20 @@ POWER_NETS = {"GND": "power:GND", "+3V3": "power:+3V3", "+5V": "power:+5V", "VBU
 PWR_FLAGS = {"power": ["GND", "+5V", "VBUS", "+5VA"]}
 
 SHEETS = [("power", "Power: VIN / USB-C, 3.3 V digital + analog, 5 V analog"), ("mcu", "MCU: STM32H750, clock, boot, Seed header"),
-          ("memory", "Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI"), ("codec", "Codec: PCM3060 (hardware mode)")]
+          ("memory", "Memory: 32 MB SDRAM (16-bit), 8 MB QSPI"), ("codec", "Codec: PCM3060 (hardware mode)")]
 
 NOTES = {
  "power": ["VIN (header pin 39) comes from the carrier's +5V (about 4.6 V after its Schottky). USB-C alone also powers",
            "the module through D1, like the Daisy's micro-USB. PCM3060 VCC needs 4.5 V minimum: measure +5VA on Proto 1.",
            "U1 (1 A) feeds everything digital and the header 3V3D (pin 38); U2 (low noise) feeds VDDA/VREF+ and 3V3A (pin 21)."],
- "mcu": ["Header pinout = Daisy Seed (libDaisy seed::D0..D30). PD4 low selects libDaisy's PCM3060 codec setup.",
+ "mcu": ["Header pinout = Daisy Seed (libDaisy seed::D0..D30). PD4 low selects libDaisy's PCM3060 codec setup;",
+         "PH6 also low marks this board, and our firmware then switches the SDRAM bus to 16 bits.",
          "First flash: hold BOOT, tap RESET -> ST ROM DFU on USB-C. Flash libDaisy's dsy_bootloader_v6_4 to 0x08000000;",
          "after that the Daisy bootloader and `make program-dfu` work exactly as with a Daisy Seed.",
          "16 MHz crystal = libDaisy HSE_VALUE. One 100 nF per VDD pin, placed at the pin."],
- "memory": ["FMC SDRAM bank 1 (SDNE0/SDCKE0), 32-bit: U4 = D0-D15 (NBL0/1), U5 = D16-D31 (NBL2/3), shared address and control.",
-            "libDaisy config: 9 column bits, 13 row bits, 4 banks, CAS 3, ~100 MHz clock. Route as a 4-layer board,",
-            "keep address/control within ~10 mm of each other and SDCLK the longest. QSPI pins = Daisy's (PF6-PF10, PG6)."],
+ "memory": ["FMC SDRAM bank 1 (SDNE0/SDCKE0), 16-bit: U4 on D0-D15 with NBL0/1. libDaisy starts it as 32-bit; our firmware",
+            "re-initialises the FMC as 16-bit when PD4 and PH6 are low. 9 column bits, 13 row bits, 4 banks, CAS 3, ~100 MHz.",
+            "Route on 4 layers; keep address/control within ~10 mm of each other. QSPI pins = Daisy's (PF6-PF10, PG6)."],
  "codec": ["PCM3060 hardware mode: MODE pulled up = parallel control + single-ended outputs; FMT low = 24-bit I2S;",
            "IFMD low = ADC and DAC both slaves of SAI1 (MCLK 256 fs, BCK 64 fs). DEMP = PB11, driven low by libDaisy.",
            "ADC and DAC clock pins are tied together (one SAI). Audio is AC-coupled both ways, as the carrier expects."],

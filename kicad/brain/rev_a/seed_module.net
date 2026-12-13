@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\antoi\\Desktop\\project\\guitar-amp\\kicad\\brain\\rev_a\\seed_module.kicad_sch")
-		(date "2026-12-13T11:19:22")
+		(date "2026-12-13T13:25:25")
 		(tool "Eeschema 10.0.0")
 		(sheet
 			(number "1")
@@ -150,10 +150,10 @@
 		)
 		(sheet
 			(number "4")
-			(name "/Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI/")
+			(name "/Memory: 32 MB SDRAM (16-bit), 8 MB QSPI/")
 			(tstamps "/b0f0185c-2d76-5188-b01a-39ba92fd6d27/")
 			(title_block
-				(title "Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI")
+				(title "Memory: 32 MB SDRAM (16-bit), 8 MB QSPI")
 				(company "Pocket guitar amp - Proto 1 (simplified Daisy Seed carrier)")
 				(rev "P1")
 				(date "2026-11-05")
@@ -4400,6 +4400,86 @@
 			)
 		)
 		(comp
+			(ref "R6")
+			(value "0")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 0 jumper 0603")
+			(fields
+				(field
+					(name "MPN") "RC0603JR-070RL")
+				(field
+					(name "LCSC Part #")
+				)
+				(field
+					(name "AliExpress search")
+				)
+				(field
+					(name "Notes") "PH6 low: our firmware sets the FMC to a 16-bit SDRAM bus (one chip, 32 MB)")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 0 jumper 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603JR-070RL")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "")
+			)
+			(property
+				(name "AliExpress search")
+				(value "")
+			)
+			(property
+				(name "Notes")
+				(value "PH6 low: our firmware sets the FMC to a 16-bit SDRAM bus (one chip, 32 MB)")
+			)
+			(property
+				(name "Sheetname")
+				(value "MCU: STM32H750, clock, boot, Seed header")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/MCU: STM32H750, clock, boot, Seed header/")
+				(tstamps "/593e757e-d308-56f9-a398-6a3466811941/")
+			)
+			(tstamps "30fdd19f-cd09-50f2-900f-d3b12cdc881b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "SW1")
 			(value "RESET")
 			(footprint "Button_Switch_SMD:SW_SPST_TL3342")
@@ -5269,7 +5349,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI")
+				(value "Memory: 32 MB SDRAM (16-bit), 8 MB QSPI")
 			)
 			(property
 				(name "Sheetfile")
@@ -5284,7 +5364,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI/")
+				(names "/Memory: 32 MB SDRAM (16-bit), 8 MB QSPI/")
 				(tstamps "/b0f0185c-2d76-5188-b01a-39ba92fd6d27/")
 			)
 			(tstamps "2b4baa7e-ed82-5620-a5bf-21829353203e")
@@ -5349,7 +5429,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI")
+				(value "Memory: 32 MB SDRAM (16-bit), 8 MB QSPI")
 			)
 			(property
 				(name "Sheetfile")
@@ -5364,7 +5444,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI/")
+				(names "/Memory: 32 MB SDRAM (16-bit), 8 MB QSPI/")
 				(tstamps "/b0f0185c-2d76-5188-b01a-39ba92fd6d27/")
 			)
 			(tstamps "4aca1b9e-aa30-52d0-ab9e-cc58ec5aafb5")
@@ -5429,7 +5509,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI")
+				(value "Memory: 32 MB SDRAM (16-bit), 8 MB QSPI")
 			)
 			(property
 				(name "Sheetfile")
@@ -5444,7 +5524,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI/")
+				(names "/Memory: 32 MB SDRAM (16-bit), 8 MB QSPI/")
 				(tstamps "/b0f0185c-2d76-5188-b01a-39ba92fd6d27/")
 			)
 			(tstamps "04f59aef-3000-5fa6-b3b0-adef9d4f0968")
@@ -5509,7 +5589,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI")
+				(value "Memory: 32 MB SDRAM (16-bit), 8 MB QSPI")
 			)
 			(property
 				(name "Sheetfile")
@@ -5524,7 +5604,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI/")
+				(names "/Memory: 32 MB SDRAM (16-bit), 8 MB QSPI/")
 				(tstamps "/b0f0185c-2d76-5188-b01a-39ba92fd6d27/")
 			)
 			(tstamps "9a77d01e-c49c-5a4e-b46b-ed96b084a753")
@@ -5589,7 +5669,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI")
+				(value "Memory: 32 MB SDRAM (16-bit), 8 MB QSPI")
 			)
 			(property
 				(name "Sheetfile")
@@ -5604,7 +5684,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI/")
+				(names "/Memory: 32 MB SDRAM (16-bit), 8 MB QSPI/")
 				(tstamps "/b0f0185c-2d76-5188-b01a-39ba92fd6d27/")
 			)
 			(tstamps "5b9b6825-df49-5710-a8a5-3c6a563eeac2")
@@ -5669,7 +5749,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI")
+				(value "Memory: 32 MB SDRAM (16-bit), 8 MB QSPI")
 			)
 			(property
 				(name "Sheetfile")
@@ -5684,7 +5764,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI/")
+				(names "/Memory: 32 MB SDRAM (16-bit), 8 MB QSPI/")
 				(tstamps "/b0f0185c-2d76-5188-b01a-39ba92fd6d27/")
 			)
 			(tstamps "8d077aa0-da3c-5309-96a2-58dbe372008f")
@@ -5749,7 +5829,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI")
+				(value "Memory: 32 MB SDRAM (16-bit), 8 MB QSPI")
 			)
 			(property
 				(name "Sheetfile")
@@ -5764,7 +5844,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI/")
+				(names "/Memory: 32 MB SDRAM (16-bit), 8 MB QSPI/")
 				(tstamps "/b0f0185c-2d76-5188-b01a-39ba92fd6d27/")
 			)
 			(tstamps "6addcb06-b7c8-5392-a450-9d417d2b2903")
@@ -5829,7 +5909,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI")
+				(value "Memory: 32 MB SDRAM (16-bit), 8 MB QSPI")
 			)
 			(property
 				(name "Sheetfile")
@@ -5844,7 +5924,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI/")
+				(names "/Memory: 32 MB SDRAM (16-bit), 8 MB QSPI/")
 				(tstamps "/b0f0185c-2d76-5188-b01a-39ba92fd6d27/")
 			)
 			(tstamps "75429cde-ea2e-5b6b-914c-23324764dd4c")
@@ -5864,646 +5944,6 @@
 		)
 		(comp
 			(ref "C45")
-			(value "100n")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "Capacitor 100n 50V X7R 0603")
-			(fields
-				(field
-					(name "MPN") "C0603C104K5RACTU")
-				(field
-					(name "LCSC Part #")
-				)
-				(field
-					(name "AliExpress search")
-				)
-				(field
-					(name "Notes") "U5: one 100 nF per VDD/VDDQ pin")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Capacitor 100n 50V X7R 0603")
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "MPN")
-				(value "C0603C104K5RACTU")
-			)
-			(property
-				(name "LCSC Part #")
-				(value "")
-			)
-			(property
-				(name "AliExpress search")
-				(value "")
-			)
-			(property
-				(name "Notes")
-				(value "U5: one 100 nF per VDD/VDDQ pin")
-			)
-			(property
-				(name "Sheetname")
-				(value "Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI")
-			)
-			(property
-				(name "Sheetfile")
-				(value "memory.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI/")
-				(tstamps "/b0f0185c-2d76-5188-b01a-39ba92fd6d27/")
-			)
-			(tstamps "9cabeb1c-9fa8-5228-8428-806dd309cc06")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C46")
-			(value "100n")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "Capacitor 100n 50V X7R 0603")
-			(fields
-				(field
-					(name "MPN") "C0603C104K5RACTU")
-				(field
-					(name "LCSC Part #")
-				)
-				(field
-					(name "AliExpress search")
-				)
-				(field
-					(name "Notes") "U5: one 100 nF per VDD/VDDQ pin")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Capacitor 100n 50V X7R 0603")
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "MPN")
-				(value "C0603C104K5RACTU")
-			)
-			(property
-				(name "LCSC Part #")
-				(value "")
-			)
-			(property
-				(name "AliExpress search")
-				(value "")
-			)
-			(property
-				(name "Notes")
-				(value "U5: one 100 nF per VDD/VDDQ pin")
-			)
-			(property
-				(name "Sheetname")
-				(value "Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI")
-			)
-			(property
-				(name "Sheetfile")
-				(value "memory.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI/")
-				(tstamps "/b0f0185c-2d76-5188-b01a-39ba92fd6d27/")
-			)
-			(tstamps "e0d29c54-3aea-5f41-8711-d69ca38dfa75")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C47")
-			(value "100n")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "Capacitor 100n 50V X7R 0603")
-			(fields
-				(field
-					(name "MPN") "C0603C104K5RACTU")
-				(field
-					(name "LCSC Part #")
-				)
-				(field
-					(name "AliExpress search")
-				)
-				(field
-					(name "Notes") "U5: one 100 nF per VDD/VDDQ pin")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Capacitor 100n 50V X7R 0603")
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "MPN")
-				(value "C0603C104K5RACTU")
-			)
-			(property
-				(name "LCSC Part #")
-				(value "")
-			)
-			(property
-				(name "AliExpress search")
-				(value "")
-			)
-			(property
-				(name "Notes")
-				(value "U5: one 100 nF per VDD/VDDQ pin")
-			)
-			(property
-				(name "Sheetname")
-				(value "Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI")
-			)
-			(property
-				(name "Sheetfile")
-				(value "memory.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI/")
-				(tstamps "/b0f0185c-2d76-5188-b01a-39ba92fd6d27/")
-			)
-			(tstamps "796b1301-3bf6-5f07-a1e6-c33ae4f9a86b")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C48")
-			(value "100n")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "Capacitor 100n 50V X7R 0603")
-			(fields
-				(field
-					(name "MPN") "C0603C104K5RACTU")
-				(field
-					(name "LCSC Part #")
-				)
-				(field
-					(name "AliExpress search")
-				)
-				(field
-					(name "Notes") "U5: one 100 nF per VDD/VDDQ pin")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Capacitor 100n 50V X7R 0603")
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "MPN")
-				(value "C0603C104K5RACTU")
-			)
-			(property
-				(name "LCSC Part #")
-				(value "")
-			)
-			(property
-				(name "AliExpress search")
-				(value "")
-			)
-			(property
-				(name "Notes")
-				(value "U5: one 100 nF per VDD/VDDQ pin")
-			)
-			(property
-				(name "Sheetname")
-				(value "Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI")
-			)
-			(property
-				(name "Sheetfile")
-				(value "memory.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI/")
-				(tstamps "/b0f0185c-2d76-5188-b01a-39ba92fd6d27/")
-			)
-			(tstamps "b595dcc8-8de0-5d26-ad2a-5ff4c66ebe7e")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C49")
-			(value "100n")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "Capacitor 100n 50V X7R 0603")
-			(fields
-				(field
-					(name "MPN") "C0603C104K5RACTU")
-				(field
-					(name "LCSC Part #")
-				)
-				(field
-					(name "AliExpress search")
-				)
-				(field
-					(name "Notes") "U5: one 100 nF per VDD/VDDQ pin")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Capacitor 100n 50V X7R 0603")
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "MPN")
-				(value "C0603C104K5RACTU")
-			)
-			(property
-				(name "LCSC Part #")
-				(value "")
-			)
-			(property
-				(name "AliExpress search")
-				(value "")
-			)
-			(property
-				(name "Notes")
-				(value "U5: one 100 nF per VDD/VDDQ pin")
-			)
-			(property
-				(name "Sheetname")
-				(value "Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI")
-			)
-			(property
-				(name "Sheetfile")
-				(value "memory.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI/")
-				(tstamps "/b0f0185c-2d76-5188-b01a-39ba92fd6d27/")
-			)
-			(tstamps "9eed38a6-11a0-5f42-a734-acc9915181ed")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C50")
-			(value "100n")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "Capacitor 100n 50V X7R 0603")
-			(fields
-				(field
-					(name "MPN") "C0603C104K5RACTU")
-				(field
-					(name "LCSC Part #")
-				)
-				(field
-					(name "AliExpress search")
-				)
-				(field
-					(name "Notes") "U5: one 100 nF per VDD/VDDQ pin")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Capacitor 100n 50V X7R 0603")
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "MPN")
-				(value "C0603C104K5RACTU")
-			)
-			(property
-				(name "LCSC Part #")
-				(value "")
-			)
-			(property
-				(name "AliExpress search")
-				(value "")
-			)
-			(property
-				(name "Notes")
-				(value "U5: one 100 nF per VDD/VDDQ pin")
-			)
-			(property
-				(name "Sheetname")
-				(value "Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI")
-			)
-			(property
-				(name "Sheetfile")
-				(value "memory.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI/")
-				(tstamps "/b0f0185c-2d76-5188-b01a-39ba92fd6d27/")
-			)
-			(tstamps "68828e90-d308-5893-adf8-00f69a668b37")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C51")
-			(value "100n")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "Capacitor 100n 50V X7R 0603")
-			(fields
-				(field
-					(name "MPN") "C0603C104K5RACTU")
-				(field
-					(name "LCSC Part #")
-				)
-				(field
-					(name "AliExpress search")
-				)
-				(field
-					(name "Notes") "U5: one 100 nF per VDD/VDDQ pin")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Capacitor 100n 50V X7R 0603")
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "MPN")
-				(value "C0603C104K5RACTU")
-			)
-			(property
-				(name "LCSC Part #")
-				(value "")
-			)
-			(property
-				(name "AliExpress search")
-				(value "")
-			)
-			(property
-				(name "Notes")
-				(value "U5: one 100 nF per VDD/VDDQ pin")
-			)
-			(property
-				(name "Sheetname")
-				(value "Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI")
-			)
-			(property
-				(name "Sheetfile")
-				(value "memory.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI/")
-				(tstamps "/b0f0185c-2d76-5188-b01a-39ba92fd6d27/")
-			)
-			(tstamps "1e5ae8aa-dc9e-54c6-8465-49e373a72e15")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C52")
-			(value "10u")
-			(footprint "Capacitor_SMD:C_0805_2012Metric")
-			(description "Capacitor 10u 35V X5R 0805")
-			(fields
-				(field
-					(name "MPN") "C2012X5R1V106K125AC")
-				(field
-					(name "LCSC Part #")
-				)
-				(field
-					(name "AliExpress search")
-				)
-				(field
-					(name "Notes") "U5: one 100 nF per VDD/VDDQ pin")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Capacitor 10u 35V X5R 0805")
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "MPN")
-				(value "C2012X5R1V106K125AC")
-			)
-			(property
-				(name "LCSC Part #")
-				(value "")
-			)
-			(property
-				(name "AliExpress search")
-				(value "")
-			)
-			(property
-				(name "Notes")
-				(value "U5: one 100 nF per VDD/VDDQ pin")
-			)
-			(property
-				(name "Sheetname")
-				(value "Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI")
-			)
-			(property
-				(name "Sheetfile")
-				(value "memory.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI/")
-				(tstamps "/b0f0185c-2d76-5188-b01a-39ba92fd6d27/")
-			)
-			(tstamps "d9422202-3c52-5af8-aaaa-fcea22984940")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C53")
 			(value "100n")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(description "Capacitor 100n 50V X7R 0603")
@@ -6549,7 +5989,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI")
+				(value "Memory: 32 MB SDRAM (16-bit), 8 MB QSPI")
 			)
 			(property
 				(name "Sheetfile")
@@ -6564,10 +6004,10 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI/")
+				(names "/Memory: 32 MB SDRAM (16-bit), 8 MB QSPI/")
 				(tstamps "/b0f0185c-2d76-5188-b01a-39ba92fd6d27/")
 			)
-			(tstamps "9f9d2f3a-1b76-506d-ada6-21fa8231dcb4")
+			(tstamps "9cabeb1c-9fa8-5228-8428-806dd309cc06")
 			(units
 				(unit
 					(name "A")
@@ -6583,7 +6023,7 @@
 			)
 		)
 		(comp
-			(ref "R6")
+			(ref "R7")
 			(value "22")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(description "Resistor 22 1% 0603")
@@ -6597,7 +6037,7 @@
 					(name "AliExpress search")
 				)
 				(field
-					(name "Notes") "series termination at the MCU, then a short T to both chips")
+					(name "Notes") "series termination at the MCU")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
@@ -6625,11 +6065,11 @@
 			)
 			(property
 				(name "Notes")
-				(value "series termination at the MCU, then a short T to both chips")
+				(value "series termination at the MCU")
 			)
 			(property
 				(name "Sheetname")
-				(value "Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI")
+				(value "Memory: 32 MB SDRAM (16-bit), 8 MB QSPI")
 			)
 			(property
 				(name "Sheetfile")
@@ -6644,10 +6084,10 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI/")
+				(names "/Memory: 32 MB SDRAM (16-bit), 8 MB QSPI/")
 				(tstamps "/b0f0185c-2d76-5188-b01a-39ba92fd6d27/")
 			)
-			(tstamps "b6bb4871-5c95-5caa-a2e7-f560475e6c0a")
+			(tstamps "f83b7ef6-ff09-5de8-be81-a20a4a390187")
 			(units
 				(unit
 					(name "A")
@@ -6663,7 +6103,7 @@
 			)
 		)
 		(comp
-			(ref "R7")
+			(ref "R8")
 			(value "10k")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(description "Resistor 10k 1% 0603")
@@ -6709,7 +6149,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI")
+				(value "Memory: 32 MB SDRAM (16-bit), 8 MB QSPI")
 			)
 			(property
 				(name "Sheetfile")
@@ -6724,10 +6164,10 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI/")
+				(names "/Memory: 32 MB SDRAM (16-bit), 8 MB QSPI/")
 				(tstamps "/b0f0185c-2d76-5188-b01a-39ba92fd6d27/")
 			)
-			(tstamps "f83b7ef6-ff09-5de8-be81-a20a4a390187")
+			(tstamps "5dccaf73-c889-5909-8d42-888dc8259e17")
 			(units
 				(unit
 					(name "A")
@@ -6744,12 +6184,12 @@
 		)
 		(comp
 			(ref "U4")
-			(value "IS42S16160J-6TLI")
+			(value "AS4C16M16SA-6TIN")
 			(footprint "Package_SO:TSOP-II-54_22.2x10.16mm_P0.8mm")
-			(description "SDRAM 256 Mbit 16M x 16, 166 MHz, TSOP-II-54: data bits 0-15")
+			(description "SDRAM 256 Mbit 16M x 16, 166 MHz, TSOP-II-54: 32 MB on a 16-bit bus")
 			(fields
 				(field
-					(name "MPN") "IS42S16160J-6TLI")
+					(name "MPN") "AS4C16M16SA-6TIN")
 				(field
 					(name "LCSC Part #")
 				)
@@ -6757,14 +6197,14 @@
 					(name "AliExpress search")
 				)
 				(field
-					(name "Notes") "Any JEDEC 16M x 16 TSOP-54 SDRAM works (e.g. MT48LC16M16A2P-6A, W9825G6KH-6)")
+					(name "Notes") "16-bit TSOP version of the Daisy's AS4C16M32MSA (libDaisy sdram.h names it). Alternates: IS42S16160J-6TLI, MT48LC16M16A2P-6A")
 				(field
 					(name "Footprint") "Package_SO:TSOP-II-54_22.2x10.16mm_P0.8mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "SDRAM 256 Mbit 16M x 16, 166 MHz, TSOP-II-54: data bits 0-15")
+					(name "Description") "SDRAM 256 Mbit 16M x 16, 166 MHz, TSOP-II-54: 32 MB on a 16-bit bus")
 			)
 			(libsource
 				(lib "Memory_RAM")
@@ -6773,7 +6213,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "IS42S16160J-6TLI")
+				(value "AS4C16M16SA-6TIN")
 			)
 			(property
 				(name "LCSC Part #")
@@ -6785,11 +6225,11 @@
 			)
 			(property
 				(name "Notes")
-				(value "Any JEDEC 16M x 16 TSOP-54 SDRAM works (e.g. MT48LC16M16A2P-6A, W9825G6KH-6)")
+				(value "16-bit TSOP version of the Daisy's AS4C16M32MSA (libDaisy sdram.h names it). Alternates: IS42S16160J-6TLI, MT48LC16M16A2P-6A")
 			)
 			(property
 				(name "Sheetname")
-				(value "Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI")
+				(value "Memory: 32 MB SDRAM (16-bit), 8 MB QSPI")
 			)
 			(property
 				(name "Sheetfile")
@@ -6804,246 +6244,10 @@
 				(value "TSOP?II*22.2x10.16mm*P0.8mm*")
 			)
 			(sheetpath
-				(names "/Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI/")
+				(names "/Memory: 32 MB SDRAM (16-bit), 8 MB QSPI/")
 				(tstamps "/b0f0185c-2d76-5188-b01a-39ba92fd6d27/")
 			)
 			(tstamps "2641c82b-38de-50ff-8aa3-48cb654dd8f7")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "20")
-						)
-						(pin
-							(num "21")
-						)
-						(pin
-							(num "23")
-						)
-						(pin
-							(num "24")
-						)
-						(pin
-							(num "25")
-						)
-						(pin
-							(num "26")
-						)
-						(pin
-							(num "29")
-						)
-						(pin
-							(num "30")
-						)
-						(pin
-							(num "31")
-						)
-						(pin
-							(num "32")
-						)
-						(pin
-							(num "33")
-						)
-						(pin
-							(num "34")
-						)
-						(pin
-							(num "22")
-						)
-						(pin
-							(num "35")
-						)
-						(pin
-							(num "36")
-						)
-						(pin
-							(num "19")
-						)
-						(pin
-							(num "37")
-						)
-						(pin
-							(num "38")
-						)
-						(pin
-							(num "15")
-						)
-						(pin
-							(num "39")
-						)
-						(pin
-							(num "16")
-						)
-						(pin
-							(num "17")
-						)
-						(pin
-							(num "18")
-						)
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "27")
-						)
-						(pin
-							(num "14")
-						)
-						(pin
-							(num "28")
-						)
-						(pin
-							(num "41")
-						)
-						(pin
-							(num "54")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "9")
-						)
-						(pin
-							(num "43")
-						)
-						(pin
-							(num "49")
-						)
-						(pin
-							(num "12")
-						)
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "46")
-						)
-						(pin
-							(num "52")
-						)
-						(pin
-							(num "40")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "8")
-						)
-						(pin
-							(num "10")
-						)
-						(pin
-							(num "11")
-						)
-						(pin
-							(num "13")
-						)
-						(pin
-							(num "42")
-						)
-						(pin
-							(num "44")
-						)
-						(pin
-							(num "45")
-						)
-						(pin
-							(num "47")
-						)
-						(pin
-							(num "48")
-						)
-						(pin
-							(num "50")
-						)
-						(pin
-							(num "51")
-						)
-						(pin
-							(num "53")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U5")
-			(value "IS42S16160J-6TLI")
-			(footprint "Package_SO:TSOP-II-54_22.2x10.16mm_P0.8mm")
-			(description "SDRAM 256 Mbit 16M x 16, 166 MHz, TSOP-II-54: data bits 16-31")
-			(fields
-				(field
-					(name "MPN") "IS42S16160J-6TLI")
-				(field
-					(name "LCSC Part #")
-				)
-				(field
-					(name "AliExpress search")
-				)
-				(field
-					(name "Notes") "Any JEDEC 16M x 16 TSOP-54 SDRAM works (e.g. MT48LC16M16A2P-6A, W9825G6KH-6)")
-				(field
-					(name "Footprint") "Package_SO:TSOP-II-54_22.2x10.16mm_P0.8mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "SDRAM 256 Mbit 16M x 16, 166 MHz, TSOP-II-54: data bits 16-31")
-			)
-			(libsource
-				(lib "Memory_RAM")
-				(part "MT48LC16M16A2TG")
-				(description "256M – (16M x 16 bit) Synchronous DRAM (SDRAM), TSOP-II-54")
-			)
-			(property
-				(name "MPN")
-				(value "IS42S16160J-6TLI")
-			)
-			(property
-				(name "LCSC Part #")
-				(value "")
-			)
-			(property
-				(name "AliExpress search")
-				(value "")
-			)
-			(property
-				(name "Notes")
-				(value "Any JEDEC 16M x 16 TSOP-54 SDRAM works (e.g. MT48LC16M16A2P-6A, W9825G6KH-6)")
-			)
-			(property
-				(name "Sheetname")
-				(value "Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI")
-			)
-			(property
-				(name "Sheetfile")
-				(value "memory.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "SDRAM Synchronous DRAM PC100 PC133 256Mb 16Mbx16 MEMORY")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "TSOP?II*22.2x10.16mm*P0.8mm*")
-			)
-			(sheetpath
-				(names "/Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI/")
-				(tstamps "/b0f0185c-2d76-5188-b01a-39ba92fd6d27/")
-			)
-			(tstamps "c3abeff5-5156-5b0b-8536-9a55f0daa3bc")
 			(units
 				(unit
 					(name "A")
@@ -7261,7 +6465,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI")
+				(value "Memory: 32 MB SDRAM (16-bit), 8 MB QSPI")
 			)
 			(property
 				(name "Sheetfile")
@@ -7276,7 +6480,7 @@
 				(value "*SOIC*5.3x5.3mm*P1.27mm*")
 			)
 			(sheetpath
-				(names "/Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI/")
+				(names "/Memory: 32 MB SDRAM (16-bit), 8 MB QSPI/")
 				(tstamps "/b0f0185c-2d76-5188-b01a-39ba92fd6d27/")
 			)
 			(tstamps "f30eb5c1-f72e-548c-9f56-0a45b11c25e0")
@@ -7313,7 +6517,7 @@
 			)
 		)
 		(comp
-			(ref "C54")
+			(ref "C46")
 			(value "10u")
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(description "Capacitor 10u 35V X5R 0805")
@@ -7377,7 +6581,7 @@
 				(names "/Codec: PCM3060 (hardware mode)/")
 				(tstamps "/cc20e03e-0b04-592b-a62a-d3a1d66444b6/")
 			)
-			(tstamps "50bec135-4d8d-5ea7-9ed0-6fcd7e54c29c")
+			(tstamps "e70288f4-f7b1-550e-b529-644ab7410b34")
 			(units
 				(unit
 					(name "A")
@@ -7393,7 +6597,7 @@
 			)
 		)
 		(comp
-			(ref "C55")
+			(ref "C47")
 			(value "100n")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(description "Capacitor 100n 50V X7R 0603")
@@ -7457,7 +6661,7 @@
 				(names "/Codec: PCM3060 (hardware mode)/")
 				(tstamps "/cc20e03e-0b04-592b-a62a-d3a1d66444b6/")
 			)
-			(tstamps "d871443a-d258-5b57-9bae-02f8ca4af424")
+			(tstamps "4c476949-bcc5-57bb-b80e-f810a95b2f21")
 			(units
 				(unit
 					(name "A")
@@ -7473,7 +6677,7 @@
 			)
 		)
 		(comp
-			(ref "C56")
+			(ref "C48")
 			(value "10u")
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(description "Capacitor 10u 35V X5R 0805")
@@ -7537,7 +6741,7 @@
 				(names "/Codec: PCM3060 (hardware mode)/")
 				(tstamps "/cc20e03e-0b04-592b-a62a-d3a1d66444b6/")
 			)
-			(tstamps "5edd71d9-d3ef-5f18-bbf9-fcfa0b0fd164")
+			(tstamps "0294ba42-e007-52c1-aca6-ea18b7adc288")
 			(units
 				(unit
 					(name "A")
@@ -7553,7 +6757,7 @@
 			)
 		)
 		(comp
-			(ref "C57")
+			(ref "C49")
 			(value "100n")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(description "Capacitor 100n 50V X7R 0603")
@@ -7617,7 +6821,7 @@
 				(names "/Codec: PCM3060 (hardware mode)/")
 				(tstamps "/cc20e03e-0b04-592b-a62a-d3a1d66444b6/")
 			)
-			(tstamps "63517332-46b1-57a2-a0c5-3c081bfd91c1")
+			(tstamps "44f01d6b-c955-5ac3-b426-4b89a1afa009")
 			(units
 				(unit
 					(name "A")
@@ -7633,7 +6837,7 @@
 			)
 		)
 		(comp
-			(ref "C58")
+			(ref "C50")
 			(value "10u")
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(description "Capacitor 10u 35V X5R 0805")
@@ -7697,7 +6901,7 @@
 				(names "/Codec: PCM3060 (hardware mode)/")
 				(tstamps "/cc20e03e-0b04-592b-a62a-d3a1d66444b6/")
 			)
-			(tstamps "ff556f75-e651-5b92-b2d5-eb3d056185b6")
+			(tstamps "286a1635-a5a1-509c-aa8c-a490d003ae5e")
 			(units
 				(unit
 					(name "A")
@@ -7713,7 +6917,7 @@
 			)
 		)
 		(comp
-			(ref "C59")
+			(ref "C51")
 			(value "100n")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(description "Capacitor 100n 50V X7R 0603")
@@ -7777,7 +6981,7 @@
 				(names "/Codec: PCM3060 (hardware mode)/")
 				(tstamps "/cc20e03e-0b04-592b-a62a-d3a1d66444b6/")
 			)
-			(tstamps "ab48dd9d-c874-51b4-ba03-f7a9bbec5bbd")
+			(tstamps "5be84ba7-35f7-5d05-a9eb-6d2a0f0afe1f")
 			(units
 				(unit
 					(name "A")
@@ -7793,7 +6997,7 @@
 			)
 		)
 		(comp
-			(ref "C60")
+			(ref "C52")
 			(value "10u")
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(description "Capacitor 10u 35V X5R 0805")
@@ -7857,7 +7061,7 @@
 				(names "/Codec: PCM3060 (hardware mode)/")
 				(tstamps "/cc20e03e-0b04-592b-a62a-d3a1d66444b6/")
 			)
-			(tstamps "2b6630a4-f89f-5650-9e75-0236f094d048")
+			(tstamps "1b944b04-2bfa-5126-983b-5b344d55899f")
 			(units
 				(unit
 					(name "A")
@@ -7873,7 +7077,7 @@
 			)
 		)
 		(comp
-			(ref "C61")
+			(ref "C53")
 			(value "10u")
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(description "Capacitor 10u 35V X5R 0805")
@@ -7931,7 +7135,7 @@
 				(names "/Codec: PCM3060 (hardware mode)/")
 				(tstamps "/cc20e03e-0b04-592b-a62a-d3a1d66444b6/")
 			)
-			(tstamps "bd2b0ed9-1232-566c-ae97-95005030eb52")
+			(tstamps "7e1a1afd-e42e-5f0b-ac81-0b2c0da06391")
 			(units
 				(unit
 					(name "A")
@@ -7947,7 +7151,7 @@
 			)
 		)
 		(comp
-			(ref "C62")
+			(ref "C54")
 			(value "10u")
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(description "Capacitor 10u 35V X5R 0805")
@@ -8011,7 +7215,7 @@
 				(names "/Codec: PCM3060 (hardware mode)/")
 				(tstamps "/cc20e03e-0b04-592b-a62a-d3a1d66444b6/")
 			)
-			(tstamps "9aa3d725-828d-57fc-878a-48619296cd3b")
+			(tstamps "50bec135-4d8d-5ea7-9ed0-6fcd7e54c29c")
 			(units
 				(unit
 					(name "A")
@@ -8027,7 +7231,7 @@
 			)
 		)
 		(comp
-			(ref "C63")
+			(ref "C55")
 			(value "10u")
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(description "Capacitor 10u 35V X5R 0805")
@@ -8085,7 +7289,7 @@
 				(names "/Codec: PCM3060 (hardware mode)/")
 				(tstamps "/cc20e03e-0b04-592b-a62a-d3a1d66444b6/")
 			)
-			(tstamps "a2f1b60a-89b0-5936-b49e-b435bc0ee796")
+			(tstamps "d871443a-d258-5b57-9bae-02f8ca4af424")
 			(units
 				(unit
 					(name "A")
@@ -8101,7 +7305,7 @@
 			)
 		)
 		(comp
-			(ref "R8")
+			(ref "R9")
 			(value "220k")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(description "Resistor 220k 1% 0603")
@@ -8165,7 +7369,7 @@
 				(names "/Codec: PCM3060 (hardware mode)/")
 				(tstamps "/cc20e03e-0b04-592b-a62a-d3a1d66444b6/")
 			)
-			(tstamps "2b0adc34-2f95-51a4-ae53-862f6f40e8a8")
+			(tstamps "30a1bd70-d224-5249-a8c1-59ea4a578189")
 			(units
 				(unit
 					(name "A")
@@ -8181,7 +7385,7 @@
 			)
 		)
 		(comp
-			(ref "R9")
+			(ref "R10")
 			(value "100k")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(description "Resistor 100k 1% 0603")
@@ -8245,7 +7449,7 @@
 				(names "/Codec: PCM3060 (hardware mode)/")
 				(tstamps "/cc20e03e-0b04-592b-a62a-d3a1d66444b6/")
 			)
-			(tstamps "30a1bd70-d224-5249-a8c1-59ea4a578189")
+			(tstamps "d6d8c67f-9bdf-5257-ad02-157094ca1777")
 			(units
 				(unit
 					(name "A")
@@ -8261,7 +7465,7 @@
 			)
 		)
 		(comp
-			(ref "R10")
+			(ref "R11")
 			(value "1k")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(description "Resistor 1k 1% 0603")
@@ -8304,86 +7508,6 @@
 			(property
 				(name "Notes")
 				(value "RST has a 50k internal pull-down: hold it high, the internal power-on reset does the rest")
-			)
-			(property
-				(name "Sheetname")
-				(value "Codec: PCM3060 (hardware mode)")
-			)
-			(property
-				(name "Sheetfile")
-				(value "codec.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/Codec: PCM3060 (hardware mode)/")
-				(tstamps "/cc20e03e-0b04-592b-a62a-d3a1d66444b6/")
-			)
-			(tstamps "d6d8c67f-9bdf-5257-ad02-157094ca1777")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R11")
-			(value "22")
-			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(description "Resistor 22 1% 0603")
-			(fields
-				(field
-					(name "MPN") "RC0603FR-0722RL")
-				(field
-					(name "LCSC Part #")
-				)
-				(field
-					(name "AliExpress search")
-				)
-				(field
-					(name "Notes") "series termination, at the MCU")
-				(field
-					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor 22 1% 0603")
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "RC0603FR-0722RL")
-			)
-			(property
-				(name "LCSC Part #")
-				(value "")
-			)
-			(property
-				(name "AliExpress search")
-				(value "")
-			)
-			(property
-				(name "Notes")
-				(value "series termination, at the MCU")
 			)
 			(property
 				(name "Sheetname")
@@ -8502,6 +7626,86 @@
 		)
 		(comp
 			(ref "R13")
+			(value "22")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor 22 1% 0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-0722RL")
+				(field
+					(name "LCSC Part #")
+				)
+				(field
+					(name "AliExpress search")
+				)
+				(field
+					(name "Notes") "series termination, at the MCU")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor 22 1% 0603")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-0722RL")
+			)
+			(property
+				(name "LCSC Part #")
+				(value "")
+			)
+			(property
+				(name "AliExpress search")
+				(value "")
+			)
+			(property
+				(name "Notes")
+				(value "series termination, at the MCU")
+			)
+			(property
+				(name "Sheetname")
+				(value "Codec: PCM3060 (hardware mode)")
+			)
+			(property
+				(name "Sheetfile")
+				(value "codec.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Codec: PCM3060 (hardware mode)/")
+				(tstamps "/cc20e03e-0b04-592b-a62a-d3a1d66444b6/")
+			)
+			(tstamps "128a4c86-2a14-5f58-b6da-1f62a3aba4b7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R14")
 			(value "100")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(description "Resistor 100 1% 0603")
@@ -8565,7 +7769,7 @@
 				(names "/Codec: PCM3060 (hardware mode)/")
 				(tstamps "/cc20e03e-0b04-592b-a62a-d3a1d66444b6/")
 			)
-			(tstamps "128a4c86-2a14-5f58-b6da-1f62a3aba4b7")
+			(tstamps "262bf068-3357-548b-8851-28a7e36d4944")
 			(units
 				(unit
 					(name "A")
@@ -8581,7 +7785,7 @@
 			)
 		)
 		(comp
-			(ref "R14")
+			(ref "R15")
 			(value "100")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(description "Resistor 100 1% 0603")
@@ -8639,7 +7843,7 @@
 				(names "/Codec: PCM3060 (hardware mode)/")
 				(tstamps "/cc20e03e-0b04-592b-a62a-d3a1d66444b6/")
 			)
-			(tstamps "262bf068-3357-548b-8851-28a7e36d4944")
+			(tstamps "88ce898b-8ec1-5324-905b-88fdc4ce87e2")
 			(units
 				(unit
 					(name "A")
@@ -8655,7 +7859,7 @@
 			)
 		)
 		(comp
-			(ref "R15")
+			(ref "R16")
 			(value "100k")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(description "Resistor 100k 1% 0603")
@@ -8719,7 +7923,7 @@
 				(names "/Codec: PCM3060 (hardware mode)/")
 				(tstamps "/cc20e03e-0b04-592b-a62a-d3a1d66444b6/")
 			)
-			(tstamps "88ce898b-8ec1-5324-905b-88fdc4ce87e2")
+			(tstamps "d6e0cefe-434f-595c-a078-788c8ab922f6")
 			(units
 				(unit
 					(name "A")
@@ -8735,7 +7939,7 @@
 			)
 		)
 		(comp
-			(ref "R16")
+			(ref "R17")
 			(value "100k")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(description "Resistor 100k 1% 0603")
@@ -8793,7 +7997,7 @@
 				(names "/Codec: PCM3060 (hardware mode)/")
 				(tstamps "/cc20e03e-0b04-592b-a62a-d3a1d66444b6/")
 			)
-			(tstamps "d6e0cefe-434f-595c-a078-788c8ab922f6")
+			(tstamps "bab518b7-eaeb-5b30-a2a7-311d71e4d960")
 			(units
 				(unit
 					(name "A")
@@ -11396,46 +10600,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "C48")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C49")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C50")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C51")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C52")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C53")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C54")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C55")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
 				(ref "C9")
 				(pin "1")
 				(pintype "passive")
@@ -11453,17 +10617,17 @@
 				(pintype "power_in")
 			)
 			(node
-				(ref "R10")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R7")
+				(ref "R11")
 				(pin "2")
 				(pintype "passive")
 			)
 			(node
 				(ref "R8")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R9")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -11624,48 +10788,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "U5")
-				(pin "1")
-				(pinfunction "VDD_1")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U5")
-				(pin "14")
-				(pinfunction "VDD_14")
-				(pintype "passive")
-			)
-			(node
-				(ref "U5")
-				(pin "27")
-				(pinfunction "VDD_27")
-				(pintype "passive")
-			)
-			(node
-				(ref "U5")
-				(pin "3")
-				(pinfunction "VDDQ_3")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U5")
-				(pin "43")
-				(pinfunction "VDDQ_43")
-				(pintype "passive")
-			)
-			(node
-				(ref "U5")
-				(pin "49")
-				(pinfunction "VDDQ_49")
-				(pintype "passive")
-			)
-			(node
-				(ref "U5")
-				(pin "9")
-				(pinfunction "VDDQ_9")
-				(pintype "passive")
-			)
-			(node
 				(ref "U7")
 				(pin "8")
 				(pinfunction "VCC_8")
@@ -11792,12 +10914,12 @@
 			(name "+5VA")
 			(class "Default")
 			(node
-				(ref "C56")
+				(ref "C48")
 				(pin "1")
 				(pintype "passive")
 			)
 			(node
-				(ref "C57")
+				(ref "C49")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -11828,7 +10950,7 @@
 			(name "/Codec: PCM3060 (hardware mode)/CODEC_BCK")
 			(class "Default")
 			(node
-				(ref "R12")
+				(ref "R13")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -11850,7 +10972,7 @@
 			(name "/Codec: PCM3060 (hardware mode)/CODEC_INL")
 			(class "Default")
 			(node
-				(ref "C60")
+				(ref "C52")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -11866,7 +10988,7 @@
 			(name "/Codec: PCM3060 (hardware mode)/CODEC_INR")
 			(class "Default")
 			(node
-				(ref "C61")
+				(ref "C53")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -11882,7 +11004,7 @@
 			(name "/Codec: PCM3060 (hardware mode)/CODEC_MCLK")
 			(class "Default")
 			(node
-				(ref "R11")
+				(ref "R12")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -11904,7 +11026,7 @@
 			(name "/Codec: PCM3060 (hardware mode)/CODEC_MODE")
 			(class "Default")
 			(node
-				(ref "R8")
+				(ref "R9")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -11920,7 +11042,7 @@
 			(name "/Codec: PCM3060 (hardware mode)/CODEC_OUTL")
 			(class "Default")
 			(node
-				(ref "R13")
+				(ref "R14")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -11936,12 +11058,12 @@
 			(name "/Codec: PCM3060 (hardware mode)/CODEC_OUTL_R")
 			(class "Default")
 			(node
-				(ref "C62")
+				(ref "C54")
 				(pin "1")
 				(pintype "passive")
 			)
 			(node
-				(ref "R13")
+				(ref "R14")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -11951,7 +11073,7 @@
 			(name "/Codec: PCM3060 (hardware mode)/CODEC_OUTR")
 			(class "Default")
 			(node
-				(ref "R14")
+				(ref "R15")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -11967,12 +11089,12 @@
 			(name "/Codec: PCM3060 (hardware mode)/CODEC_OUTR_R")
 			(class "Default")
 			(node
-				(ref "C63")
+				(ref "C55")
 				(pin "1")
 				(pintype "passive")
 			)
 			(node
-				(ref "R14")
+				(ref "R15")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -11982,7 +11104,7 @@
 			(name "/Codec: PCM3060 (hardware mode)/CODEC_RST")
 			(class "Default")
 			(node
-				(ref "R10")
+				(ref "R11")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -11998,12 +11120,12 @@
 			(name "/Codec: PCM3060 (hardware mode)/CODEC_VCOM")
 			(class "Default")
 			(node
-				(ref "C58")
+				(ref "C50")
 				(pin "1")
 				(pintype "passive")
 			)
 			(node
-				(ref "C59")
+				(ref "C51")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -12054,6 +11176,22 @@
 		)
 		(net
 			(code "18")
+			(name "/MCU: STM32H750, clock, boot, Seed header/BRAIN_ID")
+			(class "Default")
+			(node
+				(ref "R6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "83")
+				(pinfunction "PH6_83")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "19")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D0")
 			(class "Default")
 			(node
@@ -12070,7 +11208,7 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "20")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D1")
 			(class "Default")
 			(node
@@ -12087,7 +11225,7 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "21")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D2")
 			(class "Default")
 			(node
@@ -12104,7 +11242,7 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "22")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D3")
 			(class "Default")
 			(node
@@ -12121,7 +11259,7 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "23")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D4")
 			(class "Default")
 			(node
@@ -12138,7 +11276,7 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "24")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D5")
 			(class "Default")
 			(node
@@ -12155,7 +11293,7 @@
 			)
 		)
 		(net
-			(code "24")
+			(code "25")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D6")
 			(class "Default")
 			(node
@@ -12172,7 +11310,7 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "26")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D7")
 			(class "Default")
 			(node
@@ -12189,7 +11327,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "27")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D8")
 			(class "Default")
 			(node
@@ -12206,7 +11344,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "28")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D9")
 			(class "Default")
 			(node
@@ -12223,7 +11361,7 @@
 			)
 		)
 		(net
-			(code "28")
+			(code "29")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D10")
 			(class "Default")
 			(node
@@ -12240,7 +11378,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "30")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D11")
 			(class "Default")
 			(node
@@ -12257,7 +11395,7 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "31")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D12")
 			(class "Default")
 			(node
@@ -12274,7 +11412,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "32")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D13")
 			(class "Default")
 			(node
@@ -12291,7 +11429,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "33")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D14")
 			(class "Default")
 			(node
@@ -12308,7 +11446,7 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "34")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D15")
 			(class "Default")
 			(node
@@ -12325,7 +11463,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "35")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D16")
 			(class "Default")
 			(node
@@ -12342,7 +11480,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "36")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D17")
 			(class "Default")
 			(node
@@ -12359,7 +11497,7 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "37")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D18")
 			(class "Default")
 			(node
@@ -12376,7 +11514,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "38")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D19")
 			(class "Default")
 			(node
@@ -12393,7 +11531,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "39")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D20")
 			(class "Default")
 			(node
@@ -12410,7 +11548,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "40")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D21")
 			(class "Default")
 			(node
@@ -12427,7 +11565,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "41")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D22")
 			(class "Default")
 			(node
@@ -12444,7 +11582,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "42")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D23")
 			(class "Default")
 			(node
@@ -12461,7 +11599,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "43")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D24")
 			(class "Default")
 			(node
@@ -12478,7 +11616,7 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "44")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D25")
 			(class "Default")
 			(node
@@ -12495,7 +11633,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "45")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D26")
 			(class "Default")
 			(node
@@ -12512,7 +11650,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "46")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D27")
 			(class "Default")
 			(node
@@ -12529,7 +11667,7 @@
 			)
 		)
 		(net
-			(code "46")
+			(code "47")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D28")
 			(class "Default")
 			(node
@@ -12546,7 +11684,7 @@
 			)
 		)
 		(net
-			(code "47")
+			(code "48")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D29")
 			(class "Default")
 			(node
@@ -12563,7 +11701,7 @@
 			)
 		)
 		(net
-			(code "48")
+			(code "49")
 			(name "/MCU: STM32H750, clock, boot, Seed header/D30")
 			(class "Default")
 			(node
@@ -12580,7 +11718,7 @@
 			)
 		)
 		(net
-			(code "49")
+			(code "50")
 			(name "/MCU: STM32H750, clock, boot, Seed header/LED_USER")
 			(class "Default")
 			(node
@@ -12596,7 +11734,7 @@
 			)
 		)
 		(net
-			(code "50")
+			(code "51")
 			(name "/MCU: STM32H750, clock, boot, Seed header/LED_USER_A")
 			(class "Default")
 			(node
@@ -12612,7 +11750,7 @@
 			)
 		)
 		(net
-			(code "51")
+			(code "52")
 			(name "/MCU: STM32H750, clock, boot, Seed header/NRST")
 			(class "Default")
 			(node
@@ -12640,7 +11778,7 @@
 			)
 		)
 		(net
-			(code "52")
+			(code "53")
 			(name "/MCU: STM32H750, clock, boot, Seed header/OSC_IN")
 			(class "Default")
 			(node
@@ -12662,7 +11800,7 @@
 			)
 		)
 		(net
-			(code "53")
+			(code "54")
 			(name "/MCU: STM32H750, clock, boot, Seed header/OSC_OUT")
 			(class "Default")
 			(node
@@ -12684,7 +11822,7 @@
 			)
 		)
 		(net
-			(code "54")
+			(code "55")
 			(name "/MCU: STM32H750, clock, boot, Seed header/SWCLK")
 			(class "Default")
 			(node
@@ -12701,7 +11839,7 @@
 			)
 		)
 		(net
-			(code "55")
+			(code "56")
 			(name "/MCU: STM32H750, clock, boot, Seed header/SWDIO")
 			(class "Default")
 			(node
@@ -12718,7 +11856,7 @@
 			)
 		)
 		(net
-			(code "56")
+			(code "57")
 			(name "/MCU: STM32H750, clock, boot, Seed header/SWO")
 			(class "Default")
 			(node
@@ -12735,7 +11873,7 @@
 			)
 		)
 		(net
-			(code "57")
+			(code "58")
 			(name "/MCU: STM32H750, clock, boot, Seed header/VCAP1")
 			(class "Default")
 			(node
@@ -12751,7 +11889,7 @@
 			)
 		)
 		(net
-			(code "58")
+			(code "59")
 			(name "/MCU: STM32H750, clock, boot, Seed header/VCAP2")
 			(class "Default")
 			(node
@@ -12767,11 +11905,11 @@
 			)
 		)
 		(net
-			(code "59")
-			(name "/Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI/SDRAM_CLK")
+			(code "60")
+			(name "/Memory: 32 MB SDRAM (16-bit), 8 MB QSPI/SDRAM_CLK")
 			(class "Default")
 			(node
-				(ref "R6")
+				(ref "R7")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -12781,15 +11919,9 @@
 				(pinfunction "CLK_38")
 				(pintype "input")
 			)
-			(node
-				(ref "U5")
-				(pin "38")
-				(pinfunction "CLK_38")
-				(pintype "input")
-			)
 		)
 		(net
-			(code "60")
+			(code "61")
 			(name "/Power: VIN {slash} USB-C, 3.3 V digital + analog, 5 V analog/USB_CC1")
 			(class "Default")
 			(node
@@ -12805,7 +11937,7 @@
 			)
 		)
 		(net
-			(code "61")
+			(code "62")
 			(name "/Power: VIN {slash} USB-C, 3.3 V digital + analog, 5 V analog/USB_CC2")
 			(class "Default")
 			(node
@@ -12821,11 +11953,11 @@
 			)
 		)
 		(net
-			(code "62")
+			(code "63")
 			(name "AUDIO_IN_L")
 			(class "Default")
 			(node
-				(ref "C60")
+				(ref "C52")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -12837,11 +11969,11 @@
 			)
 		)
 		(net
-			(code "63")
+			(code "64")
 			(name "AUDIO_IN_R")
 			(class "Default")
 			(node
-				(ref "C61")
+				(ref "C53")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -12853,11 +11985,11 @@
 			)
 		)
 		(net
-			(code "64")
+			(code "65")
 			(name "AUDIO_OUT_L")
 			(class "Default")
 			(node
-				(ref "C62")
+				(ref "C54")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -12868,17 +12000,17 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R15")
+				(ref "R16")
 				(pin "1")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "65")
+			(code "66")
 			(name "AUDIO_OUT_R")
 			(class "Default")
 			(node
-				(ref "C63")
+				(ref "C55")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -12889,17 +12021,17 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R16")
+				(ref "R17")
 				(pin "1")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "66")
+			(code "67")
 			(name "CODEC_DEMP")
 			(class "Default")
 			(node
-				(ref "R9")
+				(ref "R10")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -12917,7 +12049,7 @@
 			)
 		)
 		(net
-			(code "67")
+			(code "68")
 			(name "FMC_A0")
 			(class "Default")
 			(node
@@ -12932,15 +12064,9 @@
 				(pinfunction "A0_23")
 				(pintype "input")
 			)
-			(node
-				(ref "U5")
-				(pin "23")
-				(pinfunction "A0_23")
-				(pintype "input")
-			)
 		)
 		(net
-			(code "68")
+			(code "69")
 			(name "FMC_A1")
 			(class "Default")
 			(node
@@ -12955,15 +12081,9 @@
 				(pinfunction "A1_24")
 				(pintype "input")
 			)
-			(node
-				(ref "U5")
-				(pin "24")
-				(pinfunction "A1_24")
-				(pintype "input")
-			)
 		)
 		(net
-			(code "69")
+			(code "70")
 			(name "FMC_A2")
 			(class "Default")
 			(node
@@ -12978,15 +12098,9 @@
 				(pinfunction "A2_25")
 				(pintype "input")
 			)
-			(node
-				(ref "U5")
-				(pin "25")
-				(pinfunction "A2_25")
-				(pintype "input")
-			)
 		)
 		(net
-			(code "70")
+			(code "71")
 			(name "FMC_A3")
 			(class "Default")
 			(node
@@ -13001,15 +12115,9 @@
 				(pinfunction "A3_26")
 				(pintype "input")
 			)
-			(node
-				(ref "U5")
-				(pin "26")
-				(pinfunction "A3_26")
-				(pintype "input")
-			)
 		)
 		(net
-			(code "71")
+			(code "72")
 			(name "FMC_A4")
 			(class "Default")
 			(node
@@ -13024,15 +12132,9 @@
 				(pinfunction "A4_29")
 				(pintype "input")
 			)
-			(node
-				(ref "U5")
-				(pin "29")
-				(pinfunction "A4_29")
-				(pintype "input")
-			)
 		)
 		(net
-			(code "72")
+			(code "73")
 			(name "FMC_A5")
 			(class "Default")
 			(node
@@ -13047,15 +12149,9 @@
 				(pinfunction "A5_30")
 				(pintype "input")
 			)
-			(node
-				(ref "U5")
-				(pin "30")
-				(pinfunction "A5_30")
-				(pintype "input")
-			)
 		)
 		(net
-			(code "73")
+			(code "74")
 			(name "FMC_A6")
 			(class "Default")
 			(node
@@ -13070,15 +12166,9 @@
 				(pinfunction "A6_31")
 				(pintype "input")
 			)
-			(node
-				(ref "U5")
-				(pin "31")
-				(pinfunction "A6_31")
-				(pintype "input")
-			)
 		)
 		(net
-			(code "74")
+			(code "75")
 			(name "FMC_A7")
 			(class "Default")
 			(node
@@ -13093,15 +12183,9 @@
 				(pinfunction "A7_32")
 				(pintype "input")
 			)
-			(node
-				(ref "U5")
-				(pin "32")
-				(pinfunction "A7_32")
-				(pintype "input")
-			)
 		)
 		(net
-			(code "75")
+			(code "76")
 			(name "FMC_A8")
 			(class "Default")
 			(node
@@ -13116,15 +12200,9 @@
 				(pinfunction "A8_33")
 				(pintype "input")
 			)
-			(node
-				(ref "U5")
-				(pin "33")
-				(pinfunction "A8_33")
-				(pintype "input")
-			)
 		)
 		(net
-			(code "76")
+			(code "77")
 			(name "FMC_A9")
 			(class "Default")
 			(node
@@ -13139,15 +12217,9 @@
 				(pinfunction "A9_34")
 				(pintype "input")
 			)
-			(node
-				(ref "U5")
-				(pin "34")
-				(pinfunction "A9_34")
-				(pintype "input")
-			)
 		)
 		(net
-			(code "77")
+			(code "78")
 			(name "FMC_A10")
 			(class "Default")
 			(node
@@ -13162,15 +12234,9 @@
 				(pinfunction "A10_22")
 				(pintype "input")
 			)
-			(node
-				(ref "U5")
-				(pin "22")
-				(pinfunction "A10_22")
-				(pintype "input")
-			)
 		)
 		(net
-			(code "78")
+			(code "79")
 			(name "FMC_A11")
 			(class "Default")
 			(node
@@ -13185,15 +12251,9 @@
 				(pinfunction "A11_35")
 				(pintype "input")
 			)
-			(node
-				(ref "U5")
-				(pin "35")
-				(pinfunction "A11_35")
-				(pintype "input")
-			)
 		)
 		(net
-			(code "79")
+			(code "80")
 			(name "FMC_A12")
 			(class "Default")
 			(node
@@ -13208,15 +12268,9 @@
 				(pinfunction "A12_36")
 				(pintype "input")
 			)
-			(node
-				(ref "U5")
-				(pin "36")
-				(pinfunction "A12_36")
-				(pintype "input")
-			)
 		)
 		(net
-			(code "80")
+			(code "81")
 			(name "FMC_BA0")
 			(class "Default")
 			(node
@@ -13231,15 +12285,9 @@
 				(pinfunction "BA0_20")
 				(pintype "input")
 			)
-			(node
-				(ref "U5")
-				(pin "20")
-				(pinfunction "BA0_20")
-				(pintype "input")
-			)
 		)
 		(net
-			(code "81")
+			(code "82")
 			(name "FMC_BA1")
 			(class "Default")
 			(node
@@ -13254,15 +12302,9 @@
 				(pinfunction "BA1_21")
 				(pintype "input")
 			)
-			(node
-				(ref "U5")
-				(pin "21")
-				(pinfunction "BA1_21")
-				(pintype "input")
-			)
 		)
 		(net
-			(code "82")
+			(code "83")
 			(name "FMC_D0")
 			(class "Default")
 			(node
@@ -13279,7 +12321,7 @@
 			)
 		)
 		(net
-			(code "83")
+			(code "84")
 			(name "FMC_D1")
 			(class "Default")
 			(node
@@ -13296,7 +12338,7 @@
 			)
 		)
 		(net
-			(code "84")
+			(code "85")
 			(name "FMC_D2")
 			(class "Default")
 			(node
@@ -13313,7 +12355,7 @@
 			)
 		)
 		(net
-			(code "85")
+			(code "86")
 			(name "FMC_D3")
 			(class "Default")
 			(node
@@ -13330,7 +12372,7 @@
 			)
 		)
 		(net
-			(code "86")
+			(code "87")
 			(name "FMC_D4")
 			(class "Default")
 			(node
@@ -13347,7 +12389,7 @@
 			)
 		)
 		(net
-			(code "87")
+			(code "88")
 			(name "FMC_D5")
 			(class "Default")
 			(node
@@ -13364,7 +12406,7 @@
 			)
 		)
 		(net
-			(code "88")
+			(code "89")
 			(name "FMC_D6")
 			(class "Default")
 			(node
@@ -13381,7 +12423,7 @@
 			)
 		)
 		(net
-			(code "89")
+			(code "90")
 			(name "FMC_D7")
 			(class "Default")
 			(node
@@ -13398,7 +12440,7 @@
 			)
 		)
 		(net
-			(code "90")
+			(code "91")
 			(name "FMC_D8")
 			(class "Default")
 			(node
@@ -13415,7 +12457,7 @@
 			)
 		)
 		(net
-			(code "91")
+			(code "92")
 			(name "FMC_D9")
 			(class "Default")
 			(node
@@ -13432,7 +12474,7 @@
 			)
 		)
 		(net
-			(code "92")
+			(code "93")
 			(name "FMC_D10")
 			(class "Default")
 			(node
@@ -13449,7 +12491,7 @@
 			)
 		)
 		(net
-			(code "93")
+			(code "94")
 			(name "FMC_D11")
 			(class "Default")
 			(node
@@ -13466,7 +12508,7 @@
 			)
 		)
 		(net
-			(code "94")
+			(code "95")
 			(name "FMC_D12")
 			(class "Default")
 			(node
@@ -13483,7 +12525,7 @@
 			)
 		)
 		(net
-			(code "95")
+			(code "96")
 			(name "FMC_D13")
 			(class "Default")
 			(node
@@ -13500,7 +12542,7 @@
 			)
 		)
 		(net
-			(code "96")
+			(code "97")
 			(name "FMC_D14")
 			(class "Default")
 			(node
@@ -13517,7 +12559,7 @@
 			)
 		)
 		(net
-			(code "97")
+			(code "98")
 			(name "FMC_D15")
 			(class "Default")
 			(node
@@ -13534,279 +12576,7 @@
 			)
 		)
 		(net
-			(code "98")
-			(name "FMC_D16")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "85")
-				(pinfunction "PH8_85")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U5")
-				(pin "2")
-				(pinfunction "DQ0_2")
-				(pintype "bidirectional")
-			)
-		)
-		(net
 			(code "99")
-			(name "FMC_D17")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "86")
-				(pinfunction "PH9_86")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U5")
-				(pin "4")
-				(pinfunction "DQ1_4")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "100")
-			(name "FMC_D18")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "87")
-				(pinfunction "PH10_87")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U5")
-				(pin "5")
-				(pinfunction "DQ2_5")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "101")
-			(name "FMC_D19")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "88")
-				(pinfunction "PH11_88")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U5")
-				(pin "7")
-				(pinfunction "DQ3_7")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "102")
-			(name "FMC_D20")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "89")
-				(pinfunction "PH12_89")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U5")
-				(pin "8")
-				(pinfunction "DQ4_8")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "103")
-			(name "FMC_D21")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "128")
-				(pinfunction "PH13_128")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U5")
-				(pin "10")
-				(pinfunction "DQ5_10")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "104")
-			(name "FMC_D22")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "129")
-				(pinfunction "PH14_129")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U5")
-				(pin "11")
-				(pinfunction "DQ6_11")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "105")
-			(name "FMC_D23")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "130")
-				(pinfunction "PH15_130")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U5")
-				(pin "13")
-				(pinfunction "DQ7_13")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "106")
-			(name "FMC_D24")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "131")
-				(pinfunction "PI0_131")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U5")
-				(pin "42")
-				(pinfunction "DQ8_42")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "107")
-			(name "FMC_D25")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "132")
-				(pinfunction "PI1_132")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U5")
-				(pin "44")
-				(pinfunction "DQ9_44")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "108")
-			(name "FMC_D26")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "133")
-				(pinfunction "PI2_133")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U5")
-				(pin "45")
-				(pinfunction "DQ10_45")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "109")
-			(name "FMC_D27")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "134")
-				(pinfunction "PI3_134")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U5")
-				(pin "47")
-				(pinfunction "DQ11_47")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "110")
-			(name "FMC_D28")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "175")
-				(pinfunction "PI6_175")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U5")
-				(pin "48")
-				(pinfunction "DQ12_48")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "111")
-			(name "FMC_D29")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "176")
-				(pinfunction "PI7_176")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U5")
-				(pin "50")
-				(pinfunction "DQ13_50")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "112")
-			(name "FMC_D30")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "11")
-				(pinfunction "PI9_11")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U5")
-				(pin "51")
-				(pinfunction "DQ14_51")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "113")
-			(name "FMC_D31")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "12")
-				(pinfunction "PI10_12")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U5")
-				(pin "53")
-				(pinfunction "DQ15_53")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "114")
 			(name "FMC_NBL0")
 			(class "Default")
 			(node
@@ -13823,7 +12593,7 @@
 			)
 		)
 		(net
-			(code "115")
+			(code "100")
 			(name "FMC_NBL1")
 			(class "Default")
 			(node
@@ -13840,41 +12610,7 @@
 			)
 		)
 		(net
-			(code "116")
-			(name "FMC_NBL2")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "173")
-				(pinfunction "PI4_173")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U5")
-				(pin "15")
-				(pinfunction "DQML_15")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "117")
-			(name "FMC_NBL3")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "174")
-				(pinfunction "PI5_174")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U5")
-				(pin "39")
-				(pinfunction "DQMH_39")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "118")
+			(code "101")
 			(name "FMC_SDCKE0")
 			(class "Default")
 			(node
@@ -13889,19 +12625,13 @@
 				(pinfunction "CKE_37")
 				(pintype "input")
 			)
-			(node
-				(ref "U5")
-				(pin "37")
-				(pinfunction "CKE_37")
-				(pintype "input")
-			)
 		)
 		(net
-			(code "119")
+			(code "102")
 			(name "FMC_SDCLK")
 			(class "Default")
 			(node
-				(ref "R6")
+				(ref "R7")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -13913,7 +12643,7 @@
 			)
 		)
 		(net
-			(code "120")
+			(code "103")
 			(name "FMC_SDNCAS")
 			(class "Default")
 			(node
@@ -13928,15 +12658,9 @@
 				(pinfunction "~{CAS}_17")
 				(pintype "input")
 			)
-			(node
-				(ref "U5")
-				(pin "17")
-				(pinfunction "~{CAS}_17")
-				(pintype "input")
-			)
 		)
 		(net
-			(code "121")
+			(code "104")
 			(name "FMC_SDNE0")
 			(class "Default")
 			(node
@@ -13951,15 +12675,9 @@
 				(pinfunction "~{CS}_19")
 				(pintype "input")
 			)
-			(node
-				(ref "U5")
-				(pin "19")
-				(pinfunction "~{CS}_19")
-				(pintype "input")
-			)
 		)
 		(net
-			(code "122")
+			(code "105")
 			(name "FMC_SDNRAS")
 			(class "Default")
 			(node
@@ -13974,15 +12692,9 @@
 				(pinfunction "~{RAS}_18")
 				(pintype "input")
 			)
-			(node
-				(ref "U5")
-				(pin "18")
-				(pinfunction "~{RAS}_18")
-				(pintype "input")
-			)
 		)
 		(net
-			(code "123")
+			(code "106")
 			(name "FMC_SDNWE")
 			(class "Default")
 			(node
@@ -13997,15 +12709,9 @@
 				(pinfunction "~{WE}_16")
 				(pintype "input")
 			)
-			(node
-				(ref "U5")
-				(pin "16")
-				(pinfunction "~{WE}_16")
-				(pintype "input")
-			)
 		)
 		(net
-			(code "124")
+			(code "107")
 			(name "GND")
 			(class "Default")
 			(node
@@ -14244,46 +12950,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "C52")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C53")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C54")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C55")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C56")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C57")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C58")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C59")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
 				(ref "C6")
 				(pin "2")
 				(pintype "passive")
@@ -14375,12 +13041,17 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R15")
+				(ref "R10")
 				(pin "2")
 				(pintype "passive")
 			)
 			(node
 				(ref "R16")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R17")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -14400,7 +13071,7 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R9")
+				(ref "R6")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -14543,48 +13214,6 @@
 				(pintype "power_in")
 			)
 			(node
-				(ref "U5")
-				(pin "12")
-				(pinfunction "VSSQ_12")
-				(pintype "passive")
-			)
-			(node
-				(ref "U5")
-				(pin "28")
-				(pinfunction "VSS_28")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U5")
-				(pin "41")
-				(pinfunction "VSS_41")
-				(pintype "passive")
-			)
-			(node
-				(ref "U5")
-				(pin "46")
-				(pinfunction "VSSQ_46")
-				(pintype "passive")
-			)
-			(node
-				(ref "U5")
-				(pin "52")
-				(pinfunction "VSSQ_52")
-				(pintype "passive")
-			)
-			(node
-				(ref "U5")
-				(pin "54")
-				(pinfunction "VSS_54")
-				(pintype "passive")
-			)
-			(node
-				(ref "U5")
-				(pin "6")
-				(pinfunction "VSSQ_6")
-				(pintype "power_in")
-			)
-			(node
 				(ref "U6")
 				(pin "2")
 				(pinfunction "GND_2")
@@ -14646,7 +13275,7 @@
 			)
 		)
 		(net
-			(code "125")
+			(code "108")
 			(name "QSPI_CLK")
 			(class "Default")
 			(node
@@ -14663,7 +13292,7 @@
 			)
 		)
 		(net
-			(code "126")
+			(code "109")
 			(name "QSPI_IO0")
 			(class "Default")
 			(node
@@ -14680,7 +13309,7 @@
 			)
 		)
 		(net
-			(code "127")
+			(code "110")
 			(name "QSPI_IO1")
 			(class "Default")
 			(node
@@ -14697,7 +13326,7 @@
 			)
 		)
 		(net
-			(code "128")
+			(code "111")
 			(name "QSPI_IO2")
 			(class "Default")
 			(node
@@ -14714,7 +13343,7 @@
 			)
 		)
 		(net
-			(code "129")
+			(code "112")
 			(name "QSPI_IO3")
 			(class "Default")
 			(node
@@ -14731,11 +13360,11 @@
 			)
 		)
 		(net
-			(code "130")
+			(code "113")
 			(name "QSPI_NCS")
 			(class "Default")
 			(node
-				(ref "R7")
+				(ref "R8")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -14753,7 +13382,7 @@
 			)
 		)
 		(net
-			(code "131")
+			(code "114")
 			(name "SAI1_FS")
 			(class "Default")
 			(node
@@ -14776,11 +13405,11 @@
 			)
 		)
 		(net
-			(code "132")
+			(code "115")
 			(name "SAI1_MCLK")
 			(class "Default")
 			(node
-				(ref "R11")
+				(ref "R12")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -14792,11 +13421,11 @@
 			)
 		)
 		(net
-			(code "133")
+			(code "116")
 			(name "SAI1_SCK")
 			(class "Default")
 			(node
-				(ref "R12")
+				(ref "R13")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -14808,7 +13437,7 @@
 			)
 		)
 		(net
-			(code "134")
+			(code "117")
 			(name "SAI1_SD_A")
 			(class "Default")
 			(node
@@ -14825,7 +13454,7 @@
 			)
 		)
 		(net
-			(code "135")
+			(code "118")
 			(name "SAI1_SD_B")
 			(class "Default")
 			(node
@@ -14842,7 +13471,7 @@
 			)
 		)
 		(net
-			(code "136")
+			(code "119")
 			(name "USB_DM")
 			(class "Default")
 			(node
@@ -14877,7 +13506,7 @@
 			)
 		)
 		(net
-			(code "137")
+			(code "120")
 			(name "USB_DP")
 			(class "Default")
 			(node
@@ -14912,7 +13541,7 @@
 			)
 		)
 		(net
-			(code "138")
+			(code "121")
 			(name "VBUS")
 			(class "Default")
 			(node
@@ -14953,7 +13582,7 @@
 			)
 		)
 		(net
-			(code "139")
+			(code "122")
 			(name "unconnected-(J2-SBU1-PadA8)")
 			(class "Default")
 			(node
@@ -14964,7 +13593,7 @@
 			)
 		)
 		(net
-			(code "140")
+			(code "123")
 			(name "unconnected-(J2-SBU2-PadB8)")
 			(class "Default")
 			(node
@@ -14975,7 +13604,7 @@
 			)
 		)
 		(net
-			(code "141")
+			(code "124")
 			(name "unconnected-(J3-KEY-Pad7)")
 			(class "Default")
 			(node
@@ -14986,7 +13615,7 @@
 			)
 		)
 		(net
-			(code "142")
+			(code "125")
 			(name "unconnected-(J3-NC{slash}TDI-Pad8)")
 			(class "Default")
 			(node
@@ -14997,7 +13626,7 @@
 			)
 		)
 		(net
-			(code "143")
+			(code "126")
 			(name "unconnected-(U2-NC-Pad4)")
 			(class "Default")
 			(node
@@ -15008,7 +13637,7 @@
 			)
 		)
 		(net
-			(code "144")
+			(code "127")
 			(name "unconnected-(U3-PA8-Pad119)")
 			(class "Default")
 			(node
@@ -15019,7 +13648,7 @@
 			)
 		)
 		(net
-			(code "145")
+			(code "128")
 			(name "unconnected-(U3-PA9-Pad120)")
 			(class "Default")
 			(node
@@ -15030,7 +13659,7 @@
 			)
 		)
 		(net
-			(code "146")
+			(code "129")
 			(name "unconnected-(U3-PA10-Pad121)")
 			(class "Default")
 			(node
@@ -15041,7 +13670,7 @@
 			)
 		)
 		(net
-			(code "147")
+			(code "130")
 			(name "unconnected-(U3-PA15-Pad138)")
 			(class "Default")
 			(node
@@ -15052,7 +13681,7 @@
 			)
 		)
 		(net
-			(code "148")
+			(code "131")
 			(name "unconnected-(U3-PB0-Pad56)")
 			(class "Default")
 			(node
@@ -15063,7 +13692,7 @@
 			)
 		)
 		(net
-			(code "149")
+			(code "132")
 			(name "unconnected-(U3-PB2-Pad58)")
 			(class "Default")
 			(node
@@ -15074,7 +13703,7 @@
 			)
 		)
 		(net
-			(code "150")
+			(code "133")
 			(name "unconnected-(U3-PB10-Pad79)")
 			(class "Default")
 			(node
@@ -15085,7 +13714,7 @@
 			)
 		)
 		(net
-			(code "151")
+			(code "134")
 			(name "unconnected-(U3-PB13-Pad93)")
 			(class "Default")
 			(node
@@ -15096,7 +13725,7 @@
 			)
 		)
 		(net
-			(code "152")
+			(code "135")
 			(name "unconnected-(U3-PC2_C-Pad34)")
 			(class "Default")
 			(node
@@ -15107,7 +13736,7 @@
 			)
 		)
 		(net
-			(code "153")
+			(code "136")
 			(name "unconnected-(U3-PC3_C-Pad35)")
 			(class "Default")
 			(node
@@ -15118,7 +13747,7 @@
 			)
 		)
 		(net
-			(code "154")
+			(code "137")
 			(name "unconnected-(U3-PC5-Pad55)")
 			(class "Default")
 			(node
@@ -15129,7 +13758,7 @@
 			)
 		)
 		(net
-			(code "155")
+			(code "138")
 			(name "unconnected-(U3-PC6-Pad115)")
 			(class "Default")
 			(node
@@ -15140,7 +13769,7 @@
 			)
 		)
 		(net
-			(code "156")
+			(code "139")
 			(name "unconnected-(U3-PC13-Pad8)")
 			(class "Default")
 			(node
@@ -15151,7 +13780,7 @@
 			)
 		)
 		(net
-			(code "157")
+			(code "140")
 			(name "unconnected-(U3-PC14-Pad9)")
 			(class "Default")
 			(node
@@ -15162,7 +13791,7 @@
 			)
 		)
 		(net
-			(code "158")
+			(code "141")
 			(name "unconnected-(U3-PC15-Pad10)")
 			(class "Default")
 			(node
@@ -15173,7 +13802,7 @@
 			)
 		)
 		(net
-			(code "159")
+			(code "142")
 			(name "unconnected-(U3-PD3-Pad145)")
 			(class "Default")
 			(node
@@ -15184,7 +13813,7 @@
 			)
 		)
 		(net
-			(code "160")
+			(code "143")
 			(name "unconnected-(U3-PD5-Pad147)")
 			(class "Default")
 			(node
@@ -15195,7 +13824,7 @@
 			)
 		)
 		(net
-			(code "161")
+			(code "144")
 			(name "unconnected-(U3-PD6-Pad150)")
 			(class "Default")
 			(node
@@ -15206,7 +13835,7 @@
 			)
 		)
 		(net
-			(code "162")
+			(code "145")
 			(name "unconnected-(U3-PD7-Pad151)")
 			(class "Default")
 			(node
@@ -15217,7 +13846,7 @@
 			)
 		)
 		(net
-			(code "163")
+			(code "146")
 			(name "unconnected-(U3-PD12-Pad100)")
 			(class "Default")
 			(node
@@ -15228,7 +13857,7 @@
 			)
 		)
 		(net
-			(code "164")
+			(code "147")
 			(name "unconnected-(U3-PD13-Pad101)")
 			(class "Default")
 			(node
@@ -15239,7 +13868,7 @@
 			)
 		)
 		(net
-			(code "165")
+			(code "148")
 			(name "unconnected-(U3-PG3-Pad107)")
 			(class "Default")
 			(node
@@ -15250,7 +13879,7 @@
 			)
 		)
 		(net
-			(code "166")
+			(code "149")
 			(name "unconnected-(U3-PG7-Pad111)")
 			(class "Default")
 			(node
@@ -15261,7 +13890,7 @@
 			)
 		)
 		(net
-			(code "167")
+			(code "150")
 			(name "unconnected-(U3-PG12-Pad155)")
 			(class "Default")
 			(node
@@ -15272,7 +13901,7 @@
 			)
 		)
 		(net
-			(code "168")
+			(code "151")
 			(name "unconnected-(U3-PG13-Pad156)")
 			(class "Default")
 			(node
@@ -15283,7 +13912,7 @@
 			)
 		)
 		(net
-			(code "169")
+			(code "152")
 			(name "unconnected-(U3-PG14-Pad157)")
 			(class "Default")
 			(node
@@ -15294,7 +13923,7 @@
 			)
 		)
 		(net
-			(code "170")
+			(code "153")
 			(name "unconnected-(U3-PH4-Pad45)")
 			(class "Default")
 			(node
@@ -15305,18 +13934,7 @@
 			)
 		)
 		(net
-			(code "171")
-			(name "unconnected-(U3-PH6-Pad83)")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "83")
-				(pinfunction "PH6_83")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "172")
+			(code "154")
 			(name "unconnected-(U3-PH7-Pad84)")
 			(class "Default")
 			(node
@@ -15327,13 +13945,211 @@
 			)
 		)
 		(net
-			(code "173")
+			(code "155")
+			(name "unconnected-(U3-PH8-Pad85)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "85")
+				(pinfunction "PH8_85")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "156")
+			(name "unconnected-(U3-PH9-Pad86)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "86")
+				(pinfunction "PH9_86")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "157")
+			(name "unconnected-(U3-PH10-Pad87)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "87")
+				(pinfunction "PH10_87")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "158")
+			(name "unconnected-(U3-PH11-Pad88)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "88")
+				(pinfunction "PH11_88")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "159")
+			(name "unconnected-(U3-PH12-Pad89)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "89")
+				(pinfunction "PH12_89")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "160")
+			(name "unconnected-(U3-PH13-Pad128)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "128")
+				(pinfunction "PH13_128")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "161")
+			(name "unconnected-(U3-PH14-Pad129)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "129")
+				(pinfunction "PH14_129")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "162")
+			(name "unconnected-(U3-PH15-Pad130)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "130")
+				(pinfunction "PH15_130")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "163")
+			(name "unconnected-(U3-PI0-Pad131)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "131")
+				(pinfunction "PI0_131")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "164")
+			(name "unconnected-(U3-PI1-Pad132)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "132")
+				(pinfunction "PI1_132")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "165")
+			(name "unconnected-(U3-PI2-Pad133)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "133")
+				(pinfunction "PI2_133")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "166")
+			(name "unconnected-(U3-PI3-Pad134)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "134")
+				(pinfunction "PI3_134")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "167")
+			(name "unconnected-(U3-PI4-Pad173)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "173")
+				(pinfunction "PI4_173")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "168")
+			(name "unconnected-(U3-PI5-Pad174)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "174")
+				(pinfunction "PI5_174")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "169")
+			(name "unconnected-(U3-PI6-Pad175)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "175")
+				(pinfunction "PI6_175")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "170")
+			(name "unconnected-(U3-PI7-Pad176)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "176")
+				(pinfunction "PI7_176")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "171")
 			(name "unconnected-(U3-PI8-Pad7)")
 			(class "Default")
 			(node
 				(ref "U3")
 				(pin "7")
 				(pinfunction "PI8_7")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "172")
+			(name "unconnected-(U3-PI9-Pad11)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "11")
+				(pinfunction "PI9_11")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "173")
+			(name "unconnected-(U3-PI10-Pad12)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "12")
+				(pinfunction "PI10_12")
 				(pintype "bidirectional+no_connect")
 			)
 		)
@@ -15361,17 +14177,6 @@
 		)
 		(net
 			(code "176")
-			(name "unconnected-(U5-NC-Pad40)")
-			(class "Default")
-			(node
-				(ref "U5")
-				(pin "40")
-				(pinfunction "NC_40")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "177")
 			(name "unconnected-(U8-V_{OUT}L--Pad19)")
 			(class "Default")
 			(node
@@ -15382,7 +14187,7 @@
 			)
 		)
 		(net
-			(code "178")
+			(code "177")
 			(name "unconnected-(U8-V_{OUT}R--Pad17)")
 			(class "Default")
 			(node
@@ -15393,7 +14198,7 @@
 			)
 		)
 		(net
-			(code "179")
+			(code "178")
 			(name "unconnected-(U8-ZEROL-Pad14)")
 			(class "Default")
 			(node
@@ -15404,7 +14209,7 @@
 			)
 		)
 		(net
-			(code "180")
+			(code "179")
 			(name "unconnected-(U8-ZEROR-Pad13)")
 			(class "Default")
 			(node

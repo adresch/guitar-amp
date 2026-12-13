@@ -1,4 +1,4 @@
-ERC report (2026-12-13T11:12:15, Encoding UTF8)
+ERC report (2026-12-13T13:25:27, Encoding UTF8)
 Report includes: Errors, Warnings
 
 ***** Sheet /
@@ -7,7 +7,7 @@ Report includes: Errors, Warnings
 
 ***** Sheet /MCU: STM32H750, clock, boot, Seed header/
 
-***** Sheet /Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI/
+***** Sheet /Memory: 32 MB SDRAM (16-bit), 8 MB QSPI/
 
 ***** Sheet /Codec: PCM3060 (hardware mode)/
 

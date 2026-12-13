@@ -4,6 +4,8 @@ Proto 1 is a stripped-down **carrier board for the Daisy Seed**, built to prove 
 
 The full battery version (charger, two converters, USB-C port controller, microSD, separate line out) is kept unchanged in [kicad/full_board/](kicad/full_board/README.md).
 
+Our own DSP module to replace the Daisy Seed is in [kicad/brain/](kicad/brain/rev_b/README.md): rev B (STM32H723 + 8 MB PSRAM, plugs into Proto 1's Daisy sockets) is placed but not routed; rev A (a chip-down Daisy copy with an H750 and SDRAM) is parked as a fallback.
+
 | What | Where |
 |---|---|
 | KiCad 10 project (open this) | [kicad/guitar_amp.kicad_pro](kicad/amp_board/rev_a/guitar_amp.kicad_pro) |

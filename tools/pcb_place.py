@@ -1,19 +1,30 @@
 """PCB stage 1 (run with KiCad's bundled python): create the board, place every footprint from
 placement.py, assign nets from the netlist, draw the outline, and dump geometry for the router.
 
-  KiCad-python tools/pcb_place.py        -> kicad/guitar_amp.kicad_pcb (unrouted) + tools/build/geom.json
+  KiCad-python tools/pcb_place.py        -> kicad/amp_board/rev_a/guitar_amp.kicad_pcb (unrouted) + tools/build/geom.json
+  AMP_DESIGN_DIR=kicad/brain/rev_a KiCad-python tools/pcb_place.py
+                                         -> another board: its placement.py + <PROJECT>.net, next to its design.py
 """
-import json, os, sys
+import importlib.util, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import pcbnew
 from sexp import parse, find, find1
-import placement as PL
+from kicad_paths import KFP
 
-KFP = "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints/"
-KD = os.path.normpath(os.path.join(HERE, "..", "kicad", "amp_board", "rev_a"))
 BUILD = os.path.join(HERE, "build")
-PCB = os.path.join(KD, "guitar_amp.kicad_pcb")
+if os.environ.get("AMP_DESIGN_DIR"):
+    KD = os.path.abspath(os.environ["AMP_DESIGN_DIR"])
+    _spec = importlib.util.spec_from_file_location("placement", os.path.join(KD, "placement.py"))
+    PL = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(PL)
+    PROJECT = PL.PROJECT
+    GEOM = os.path.join(BUILD, PROJECT + "_geom.json")
+else:
+    import placement as PL
+    KD = os.path.normpath(os.path.join(HERE, "..", "kicad", "amp_board", "rev_a"))
+    PROJECT = "guitar_amp"
+    GEOM = os.path.join(BUILD, "geom.json")
+PCB = os.path.join(KD, PROJECT + ".kicad_pcb")
 mm, MM = pcbnew.FromMM, pcbnew.ToMM
 OX, OY = PL.ORIGIN
 
@@ -23,7 +34,7 @@ def V(x, y):
 
 
 def load_netlist():
-    nl = parse(open(os.path.join(KD, "guitar_amp.net")).read())[0]
+    nl = parse(open(os.path.join(KD, PROJECT + ".net"), encoding="utf-8").read())[0]
     comps = {}
     for c in find(find1(nl, "components"), "comp"):
         ref = find1(c, "ref")[1]
@@ -50,7 +61,7 @@ def main():
         raise SystemExit(f"placement.py mismatch: missing {sorted(missing)} extra {sorted(extra)}")
 
     board = pcbnew.BOARD()
-    board.SetCopperLayerCount(4)
+    board.SetCopperLayerCount(getattr(PL, "LAYERS", 4))
     netinfo = {}
     for n in nets:
         ni = pcbnew.NETINFO_ITEM(board, n)
@@ -62,7 +73,7 @@ def main():
 
     def add_fp(ref, libname, x, y, rot, value="", path=None, board_only=False):
         lib, name = libname.split(":")
-        base = KD + "/" if lib == "guitar_amp" else KFP
+        base = KD + "/" if os.path.isdir(os.path.join(KD, lib + ".pretty")) else KFP
         fp = pcbnew.FootprintLoad(base + lib + ".pretty", name)
         if fp is None:
             raise SystemExit(f"cannot load {libname}")
@@ -155,10 +166,10 @@ def main():
                 kind={pcbnew.PAD_ATTRIB_PTH: "pth", pcbnew.PAD_ATTRIB_SMD: "smd", pcbnew.PAD_ATTRIB_NPTH: "npth"}.get(attr, "smd"),
                 F=onF, B=onB, fcx=MM(pcx) - OX, fcy=MM(pcy) - OY))
     os.makedirs(BUILD, exist_ok=True)
-    json.dump(geom, open(os.path.join(BUILD, "geom.json"), "w"))
+    json.dump(geom, open(GEOM, "w"))
     pcbnew.SaveBoard(PCB, board)
     import project_rules
-    project_rules.apply()          # SaveBoard rewrites the project file with defaults, so set the rules after it
+    project_rules.apply(os.path.join(KD, PROJECT + ".kicad_pro"))          # SaveBoard rewrites the project file with defaults, so set the rules after it
     print(f"placed {len(PL.PLACE)} parts + {len(PL.HOLES)} holes, {len(geom['pads'])} pads -> {PCB}")
 
 

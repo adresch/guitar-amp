@@ -111,7 +111,7 @@
 			(color 0 0 0 0)
 		)
 		(uuid "b0f0185c-2d76-5188-b01a-39ba92fd6d27")
-		(property "Sheetname" "Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI"
+		(property "Sheetname" "Memory: 32 MB SDRAM (16-bit), 8 MB QSPI"
 			(at 190 39.3 0)
 			(effects
 				(font
@@ -190,7 +190,7 @@
 		)
 		(uuid "4ab60542-fcef-5f5c-9fd3-4093fe5b3f19")
 	)
-	(text "STM32H750IBT6 (LQFP176) + 2x 256 Mbit SDRAM (32-bit, 64 MB) + 8 MB QSPI + PCM3060 codec"
+	(text "STM32H750IBT6 (LQFP176) + 256 Mbit SDRAM (16-bit, 32 MB) + 8 MB QSPI + PCM3060 codec"
 		(exclude_from_sim no)
 		(at 30 156 0)
 		(effects
@@ -223,7 +223,7 @@
 		)
 		(uuid "c4c452b3-827c-5ab0-8382-3716db5272fa")
 	)
-	(text "See module/README.md"
+	(text "See kicad/brain/rev_a/README.md"
 		(exclude_from_sim no)
 		(at 30 174 0)
 		(effects

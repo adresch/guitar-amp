@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "brain") (type "KiCad") (uri "${KIPRJMOD}/brain.pretty") (options "") (descr "Brain module footprints"))
+)

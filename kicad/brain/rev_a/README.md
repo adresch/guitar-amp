@@ -1,15 +1,15 @@
 # Seed module SM1: chip-down Daisy Seed replacement (schematic stage)
 
-A small board that plugs into Proto 1's two 1×20 Daisy Seed sockets in place of the Daisy Seed. It exists to prove that our own STM32H750 board can replace the Daisy **with the same firmware binary**, before the next full revision puts the chips directly on the main board.
+A small board that plugs into Proto 1's two 1×20 Daisy Seed sockets in place of the Daisy Seed. It exists to prove that our own STM32H750 board can replace the Daisy **with the same firmware binary** (one binary runs on both; it detects this board at boot), before the next full revision puts the chips directly on the main board.
 
-Status: **schematic only.** Generated from [design.py](design.py), connectivity verified, ERC clean. No PCB layout, no part stock check yet.
+Status: **parked, schematic only.** Superseded by [rev B](../rev_b/README.md) (STM32H723 + PSRAM). Kept as the fallback "known to work" option. Generated from [design.py](design.py), connectivity verified, ERC clean. No PCB layout, no part stock check yet.
 
 ## What's on it
 
 | Block | Part | Why this one |
 |---|---|---|
 | MCU | STM32H750IBT6, LQFP-176 | Same die and pin set as the Daisy's STM32H750IBK6 (BGA), so libDaisy's pin assignments all exist. No BGA to assemble. |
-| SDRAM | 2 × IS42S16160J-6TLI (256 Mbit, 16M×16, TSOP-II-54) | Side by side they make the Daisy's 32-bit, 64 MB bus. libDaisy's config (9 column bits, 13 row bits, 4 banks, CAS 3) is exactly a 16M×16 chip. Any JEDEC 16M×16 TSOP-54 part fits (MT48LC16M16A2P, W9825G6KH). |
+| SDRAM | 1 × AS4C16M16SA-6TIN (Alliance, 256 Mbit, 16M×16, TSOP-II-54): 32 MB on a 16-bit bus | The 16-bit TSOP version of the Daisy's AS4C16M32MSA (512 Mbit ×32, BGA), and the part libDaisy's `sdram.h` is written for. Same layout (9 column bits, 13 row bits, 4 banks, CAS 3); only the bus width differs. The firmware uses 8.75 MB. Plain 3.3 V SDR SDRAM, as on the Daisy (the H7 can't drive DDR/LPDDR). Alternates: IS42S16160J-6TLI, MT48LC16M16A2P-6A, W9825G6KH-6. |
 | QSPI flash | IS25LP064A-JBLE, SOIC-8 | The Daisy's chip; libDaisy's QSPI driver is written for it. Holds the firmware, presets and IRs. |
 | Codec | PCM3060PWR, TSSOP-28 | Hardware mode, no I2C. PD4 is tied low so libDaisy picks its "Seed 2 DFM" (PCM3060) setup. |
 | Clock | 16 MHz crystal, 3225 | libDaisy's `HSE_VALUE`. |
@@ -20,6 +20,8 @@ Status: **schematic only.** Generated from [design.py](design.py), connectivity 
 The header pinout is the Daisy Seed's (libDaisy `seed::D0`–`D30`). 3V3D (pin 38) and 3V3A (pin 21) are outputs, and VIN (pin 39) is the 5 V input, as on the Daisy.
 
 ## Choices that follow from "same firmware"
+
+- **SDRAM bus width (firmware change, not done yet).** libDaisy always starts the SDRAM as 32-bit (`src/dev/sdram.cpp`). This board ties **PD4 and PH6 low**: libDaisy only reads PD4 (it stops there and picks the PCM3060 setup), and no Daisy Seed grounds both. Our `main.cpp` will check both pins after `hw.Init()`. If both are low, it re-initialises the FMC for a 16-bit bus and clears the SDRAM variables again, before anything uses them. libDaisy stays unmodified, and the same binary still runs on a Daisy Seed.
 
 - **Codec selection.** libDaisy reads PD3/PD4/PD5/PH6 at boot to pick the codec setup. Tying PD4 low (R through a 0 Ω jumper) gives the PCM3060 path:
   - SAI1 A transmits on PE6 to DIN; B receives on PE3 from DOUT; MCLK PE2, BCK PE5, LRCK PE4.
@@ -51,7 +53,7 @@ The header pinout is the Daisy Seed's (libDaisy `seed::D0`–`D30`). 3V3D (pin 3
 
 - 4-layer board: signal / GND / 3.3 V / signal.
 - The SDRAM bus runs at about 100 MHz:
-  - Keep the two chips next to the MCU with a short T on the shared address and control lines.
+  - Keep the chip next to the MCU, on the same side.
   - Match address/control lengths within about 10 mm.
   - Put the 22 Ω series resistor on SDCLK at the MCU.
 - One 100 nF capacitor right at every MCU VDD pin and every SDRAM VDD/VDDQ pin.

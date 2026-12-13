@@ -10,8 +10,8 @@ RULES = {"min_clearance": CLEARANCE, "min_track_width": 0.15, "min_via_diameter"
          "solder_mask_to_copper_clearance": 0.0,
          "min_resolved_spokes": 1}        # pads tied to a plane by one spoke are also tied through other layers
 
-def apply():
-    d = json.load(open(PRO)) if os.path.exists(PRO) else {"meta": {"filename": "guitar_amp.kicad_pro", "version": 3}}
+def apply(pro=PRO):
+    d = json.load(open(pro)) if os.path.exists(pro) else {"meta": {"filename": os.path.basename(pro), "version": 3}}
     ds = d.setdefault("board", {}).setdefault("design_settings", {})
     ds.setdefault("rules", {}).update(RULES)
     ds["track_widths"] = [0.0, TRACK, 0.3, TRACK_PWR]
@@ -27,7 +27,7 @@ def apply():
             "via_diameter": VIA_D, "via_drill": VIA_DRILL, "wire_width": 6}
     ns["classes"] = [dict(base, name="Default"), dict(base, name="Power", track_width=TRACK_PWR, priority=0)]
     ns["netclass_patterns"] = [{"netclass": "Power", "pattern": p} for p in POWER_NETS]
-    json.dump(d, open(PRO, "w"), indent=2)
+    json.dump(d, open(pro, "w"), indent=2)
 
 if __name__ == "__main__":
     apply(); print("rules written to", PRO)
