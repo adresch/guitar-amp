@@ -15,7 +15,7 @@ The audio and control firmware for the Daisy Seed. It speaks the protocol in [pr
 | **Tested on a computer** | 277 protocol and engine checks pass (`make test`): every message type the app uses, chain limits, saving and reloading through storage, the UART framing and the tuner (within 1 cent on 65–330 Hz test tones). All six factory presets render with no NaN or runaway feedback, at −13 to −16 dBFS RMS. |
 | **Compiled, not run** | Builds for the STM32H750 with ARM GCC 13.3 and current libDaisy with no warnings from this code: a 131 KB image (run from SRAM through the Daisy bootloader), 108 KB of the 128 KB fast data RAM (DTCM) used, and 8 MB of SDRAM for the effect arenas. It has never run on a Daisy, so the first power-up is still the real test. |
 | **Not listened to** | The amp, cab and effect voicings are designed and measured, not tuned by ear. Expect to adjust them once you hear them through the real input stage. |
-| **Not implemented** | File transfer (neural captures, IR sets), firmware update over Bluetooth, USB audio and USB control. The cab block uses a built-in filter model rather than IR files for now; its `ir` parameter is accepted and ignored. |
+| **Not implemented** | Neural captures, firmware update over Bluetooth, USB audio. |
 
 ## How it works
 ```
@@ -33,7 +33,7 @@ The audio and control firmware for the Daisy Seed. It speaks the protocol in [pr
   - **Holding both buttons for 3 s:** sends `BT_PAIRING` to the ESP32.
   - **The pot:** sets the master volume, with an audio taper.
   - **Headphone amp:** unmuted only while the jack switch detects a plug.
-- **LED:** green = normal, amber = unsaved edits, blue = tuner, red flash = clipping. Brightness follows the LED global setting.
+- **LED:** green = normal, amber = unsaved edits, blue = tuner, red flash = clipping, red and blue alternating = Bluetooth pairing window open (needs ESP32 firmware that reports it in `BT_INFO`). Brightness follows the LED global setting; the pairing blink stays visible even at 0.
 
 ### Measured cost per block (on a computer)
 Only the ratios between blocks are meaningful. On a Mac the amps take about 45–65 ns per sample, reverbs about 17–20 ns, and the other blocks 2–12 ns. Scaled to the Daisy's 480 MHz Cortex-M7, an amp is roughly 10–15 % of the CPU, so a full factory preset should use about 25–35 %. **Measure on the Daisy** with `CpuLoadMeter` (the app shows it in `STATUS.cpu_pct`) and put the real numbers in `catalog.cpp`. The chain refuses changes over the 90 % budget using those numbers.
@@ -78,6 +78,46 @@ cd firmware/daisy/host && make render
    ```
 6. **First boot:** the QSPI holds no saved presets yet, so the factory bank loads. Plug in headphones, turn up the pot, and you should hear preset 01.
 
+## Bluetooth music
+[bt_audio_rx.h](../firmware/daisy/src/bt_audio_rx.h) receives the ESP32's I2S on SAI2 block B as a clock slave (PA2 SCK, PG9 FS, PA0 SD), set up by register because libDaisy's SAI driver is always the clock master. A circular DMA (DMA2 stream 5, no interrupt) fills a ring in D2 SRAM. The audio callback measures the input rate from the DMA position (16/32/44.1/48 kHz), resamples to 48 kHz with Hermite interpolation, and adjusts its speed to keep the ring about 288 frames full, so the two crystals never drift apart. The music is mixed after the effects chain, before the master volume and limiter, at global 2 (−40 dB = off). The receiver starts 3 s after boot, and restarts itself (at most 10 times a second) if it loses frame sync.
+
+## USB serial commands
+With the USB log build, type a line into the Daisy's serial port:
+
+| Command | Effect |
+|---|---|
+| `dfu` | Reboot into the Daisy bootloader and stay there until flashed (`make program-dfu`) |
+| `esp-boot` / `esp-run` | Reset the ESP32 into its download mode / its firmware |
+| `bt-off` / `bt-on` | Stop / start the Bluetooth music receiver |
+| `preset N` | Load preset N (1-64) |
+| `param S I V` | Set parameter I of the block in slot S (1-8) to V, in the edit buffer (not saved) |
+| `test N` | Replace the guitar input with a test signal: 0 off, 1 sine 110 Hz, 2 noise -12 dBFS, 3 noise 0 dBFS, 4 strum-like bursts. The outputs are muted while a test signal runs |
+| `factory N` | Replace saved preset N with the current factory version (a saved bank overrides factory changes) |
+
+The status log also prints the level after each block (peak, RMS and DC), which shows where noise comes from.
+
+## Cab impulse responses
+
+The Cab block plays an uploaded impulse response when its `ir` parameter holds the file ID of one the amp has; otherwise (0, or a deleted file) it uses its built-in filter model. Low and high cut apply to both; the mic and cab-model controls only shape the model.
+
+- **Files** (`core/file_store.*`): QSPI 0x300000, a 4 KB directory then 32 slots of 64 KB. An upload writes a free slot (each 4 KB sector is erased when the first chunk reaches it) and joins the directory only once its CRC32 matches. The directory survives power-off; IRs are loaded at boot.
+- **Format** (`core/ir.h`): "PAIR" v1, 48 kHz mono float32, up to 2048 samples (43 ms). The app and `tools/amp_usb.py` convert WAV files (any rate, 8/16/24/32-bit or float, first channel).
+- **Level:** every IR is normalised to unit energy and trimmed by -3 dB, which lands within about 2 dB of the built-in model.
+- **Convolution:** uniformly partitioned overlap-save, 64-sample partitions, 128-point FFT: 1.3 ms of extra latency. Each Cab slot keeps its buffers in a 32 KB fast arena in the D2 SRAM (0x30008000 + 32 KB × slot, outside every linker section). Measured cost: about 11 % CPU for a 2048-sample IR (it was 33 % with the buffers in SDRAM).
+- **Over USB:** the Daisy's USB serial port also speaks the protocol: frames are sent as 0x00, COBS, 0x00, so they mix with the log text. `firmware/tools/amp_usb.py` uses it:
+
+```
+python firmware/tools/amp_usb.py ir-upload COM8 my_cab.wav --slot 3   # upload and select in slot 3
+python firmware/tools/amp_usb.py files COM8
+python firmware/tools/amp_usb.py delete COM8 2a3906
+```
+
+## Robustness
+- **ESP32 resets:** when the ESP32 resets, its UART line glitches. libDaisy then leaves an interrupt firing forever: the UART IDLE flag is only cleared in listener mode, and a DMA interrupt that arrives while the listener restarts is ignored without being cleared. Audio kept playing, but the main loop, USB and the app link stopped. The firmware puts a guard in front of the USART1 interrupt (a RAM copy of the vector table), restarts the UART listener with its DMA interrupt masked, and logs `uart restarts`.
+- **Hang detector:** TIM7, alone at the highest interrupt priority, resets the Daisy if the main loop stops for 5 s. It records what was running (16 PC samples, the interrupt number, audio callback and per-block cycle counts), and the next boot prints this with the crash report.
+
+[remote_flash.sh](../firmware/tools/remote_flash.sh) uses these to flash the Daisy and the ESP32 with no buttons: `firmware/tools/remote_flash.sh both COM8 COM3`.
+
 ## Factory presets
 | # | Name | Chain |
 |---|---|---|
@@ -102,7 +142,7 @@ This is what the app receives through `GET_CATALOG`. It was generated from [cata
 | `0x0302` | `amp.albion` | Albion JTM | no | 14.0 % | 0: Presence 0–10, default 5<br>1: Bass 0–10, default 5<br>2: Middle 0–10, default 6<br>3: Treble 0–10, default 6<br>4: Drive 0–10, default 6<br>5: Master 0–10, default 5<br>6: Level -20 to 10 dB, default 0 *(hidden)* |
 | `0x0303` | `amp.obsidian` | Obsidian HG | no | 16.0 % | 0: Channel (Clean / Crunch / Lead / Tight, default Lead)<br>1: Gain 0–10, default 7<br>2: Low 0–10, default 5<br>3: Mid 0–10, default 4<br>4: High 0–10, default 6<br>5: Master 0–10, default 5<br>6: Level -20 to 10 dB, default 0 *(hidden)* |
 | `0x0304` | `amp.velvet` | Velvet ODS | no | 14.0 % | 0: Gain 0–10, default 5<br>1: Bass 0–10, default 5<br>2: Mid 0–10, default 6<br>3: Treble 0–10, default 5<br>4: Presence 0–10, default 5<br>5: Master 0–10, default 5<br>6: Level -20 to 10 dB, default 0 *(hidden)* |
-| `0x0401` | `cab.ir` | Cab | no | 4.0 % | 0: Cab (1x12 Open / 2x12 Alnico / 4x12 Closed / 4x10 Tweed, default 1x12 Open)<br>1: IR set (file ID, 0 = built-in) *(hidden)*<br>2: Mic A position 0 to 100 %, default 20<br>3: Mic A distance 0 to 100 %, default 10<br>4: Mic B position 0 to 100 %, default 60<br>5: Mic B distance 0 to 100 %, default 40<br>6: Mic blend 0 to 100 %, default 65<br>7: Low cut 20 to 300 Hz, default 70<br>8: High cut 3000 to 16000 Hz, default 9000 |
+| `0x0401` | `cab.ir` | Cab | no | 4.0 % | 0: Cab (1x12 Open / 2x12 Alnico / 4x12 Closed / 4x10 Tweed, default 1x12 Open)<br>1: IR (file ID, 0 = built-in model) *(hidden; the app shows an IR picker)*<br>2: Mic A position 0 to 100 %, default 20<br>3: Mic A distance 0 to 100 %, default 10<br>4: Mic B position 0 to 100 %, default 60<br>5: Mic B distance 0 to 100 %, default 40<br>6: Mic blend 0 to 100 %, default 65<br>7: Low cut 20 to 300 Hz, default 70<br>8: High cut 3000 to 16000 Hz, default 9000 |
 | `0x0501` | `eq.5band` | 5-band EQ | no | 1.0 % | 0: 100 Hz -12 to 12 dB, default 0<br>1: 400 Hz -12 to 12 dB, default 0<br>2: 800 Hz -12 to 12 dB, default 0<br>3: 1.6 kHz -12 to 12 dB, default 0<br>4: 3.2 kHz -12 to 12 dB, default 0<br>5: Level -12 to 12 dB, default 0 |
 | `0x0601` | `mod.chorus` | Chorus | yes | 1.5 % | 0: Rate 0.1 to 5 Hz, default 0.8<br>1: Depth 0 to 100 %, default 50<br>2: Mix 0 to 100 %, default 50 |
 | `0x0603` | `mod.trem` | Tremolo | no | 0.5 % | 0: Rate 1 to 12 Hz, default 5<br>1: Depth 0 to 100 %, default 50<br>2: Shape 0 to 100 %, default 0 |

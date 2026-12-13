@@ -1,6 +1,6 @@
 /*
  * Pocket amp — ESP32 Bluetooth bridge (ESP-IDF 6.1, Bluedroid).
- * BLE GATT server (Nordic UART UUIDs) <-> UART2 at 921600 to the Daisy.
+ * BLE GATT server (Nordic UART UUIDs) <-> UART2 at 921600 to the Daisy, plus an A2DP sink for music (bt_audio.c).
  * All protocol logic is in ../core/pa_bridge.c (tested on a computer); this file is platform glue.
  *
  * Threading: Bluedroid callbacks run in the BT task and only copy data into a queue.
@@ -16,6 +16,7 @@
 #include "esp_bt.h"
 #include "esp_bt_main.h"
 #include "esp_gap_ble_api.h"
+#include "esp_gap_bt_api.h"
 #include "esp_gatts_api.h"
 #include "esp_gatt_common_api.h"
 #include "esp_log.h"
@@ -28,6 +29,7 @@
 #include "nvs_flash.h"
 #include "sdkconfig.h"
 #include "pa_bridge.h"
+#include "bt_audio.h"
 
 static const char *TAG = "pa";
 static const uint8_t kFwVersion[3] = {0, 1, 0};
@@ -38,6 +40,11 @@ static const uint8_t kFwVersion[3] = {0, 1, 0};
 #define PA_REQUIRE_PAIRING 0
 #endif
 
+/* The bridge task waits 2 ms per loop. At a 100 Hz tick that rounds to 0 ticks and the task spins
+ * on CPU 1 (task watchdog every 5 s, and the congestion retry in hook_notify stops waiting). */
+_Static_assert(CONFIG_FREERTOS_HZ >= 1000, "set CONFIG_FREERTOS_HZ=1000 (see sdkconfig.defaults)");
+#define PA_WAIT_MS(ms) (pdMS_TO_TICKS(ms) > 0 ? pdMS_TO_TICKS(ms) : 1)
+
 /* ------------------------------------------------------------------ pins (README pin map) */
 #define PA_UART      UART_NUM_2
 #define PA_UART_TX   17   /* -> Daisy D14 (USART1 RX) */
@@ -45,7 +52,7 @@ static const uint8_t kFwVersion[3] = {0, 1, 0};
 #define PA_UART_BAUD 921600
 
 /* ------------------------------------------------------------------ state shared with the BT task */
-typedef enum { EV_BLE_DATA, EV_CONNECT, EV_DISCONNECT, EV_MTU } ev_type_t;
+typedef enum { EV_BLE_DATA, EV_CONNECT, EV_DISCONNECT, EV_MTU, EV_BT_INFO } ev_type_t;
 typedef struct {
     uint8_t type;
     uint16_t len;      /* EV_BLE_DATA: bytes; EV_MTU: the MTU */
@@ -126,7 +133,7 @@ static bool hook_notify(void *ctx, const uint8_t *pkt, size_t len)
         if (!congested &&
             esp_ble_gatts_send_indicate(gattsIf, connId, handles[IDX_TX_VAL], (uint16_t)len, (uint8_t *)pkt, false) == ESP_OK)
             return true;
-        vTaskDelay(pdMS_TO_TICKS(2));
+        vTaskDelay(PA_WAIT_MS(2));
     }
     return false;
 }
@@ -148,6 +155,7 @@ static bool hook_set_name(void *ctx, const char n[24])
 static void hook_forget_all(void *ctx)
 {
     (void)ctx;
+    bt_audio_forget_all();   /* Classic (music) bonds too */
     int n = esp_ble_get_bond_device_num();
     if (n <= 0) return;
     esp_ble_bond_dev_t *list = calloc((size_t)n, sizeof *list);
@@ -157,18 +165,32 @@ static void hook_forget_all(void *ctx)
     free(list);
 }
 
-static void pairing_closed(void *arg) { (void)arg; pairingOpen = false; ESP_LOGI(TAG, "pairing window closed"); }
+
+static void post(uint8_t type, const uint8_t *data, uint16_t len);
+
+static void pairing_closed(void *arg)
+{
+    (void)arg;
+    pairingOpen = false;
+    bt_audio_set_pairing(false);
+    post(EV_BT_INFO, NULL, 0);   /* the Daisy's LED stops blinking */
+    ESP_LOGI(TAG, "pairing window closed");
+}
 
 static void hook_open_pairing(void *ctx, uint32_t seconds)
 {
     (void)ctx;
     esp_timer_stop(pairingTimer);
     pairingOpen = seconds > 0;
+    bt_audio_set_pairing(pairingOpen);   /* discoverable for music pairing too */
     if (seconds) esp_timer_start_once(pairingTimer, (uint64_t)seconds * 1000000ull);
+    post(EV_BT_INFO, NULL, 0);   /* the Daisy blinks its LED red/blue while the window is open */
     ESP_LOGI(TAG, "pairing window %s", seconds ? "open" : "closed");
 }
 
-static uint8_t hook_a2dp(void *ctx) { (void)ctx; return 0; }   /* A2DP sink: not in this version */
+static bool hook_pairing_open(void *ctx) { (void)ctx; return pairingOpen; }
+static uint8_t hook_a2dp(void *ctx) { (void)ctx; return bt_audio_state(); }
+static uint8_t hook_a2dp_codec(void *ctx) { (void)ctx; return bt_audio_codec(); }
 static int8_t hook_rssi(void *ctx) { (void)ctx; return 0; }
 
 /* OTA */
@@ -230,6 +252,61 @@ static void post(uint8_t type, const uint8_t *data, uint16_t len)
     if (xQueueSend(evq, &e, 0) != pdTRUE) free(e);
 }
 
+/* ---- BLE pairing by a phone already paired for music (see ESP_GAP_BLE_SEC_REQ_EVT) */
+static bool verifyPending;
+static esp_bd_addr_t leSnap[16];
+static int leSnapN;
+
+static int classic_bond_count(void) { return esp_bt_gap_get_bond_device_num(); }
+
+static void snapshot_le_bonds(void)
+{
+    esp_ble_bond_dev_t list[16];
+    int n = esp_ble_get_bond_device_num();
+    if (n > 16) n = 16;
+    if (n < 0) n = 0;
+    esp_ble_get_bond_device_list(&n, list);
+    leSnapN = n;
+    for (int i = 0; i < n; i++) memcpy(leSnap[i], list[i].bd_addr, sizeof(esp_bd_addr_t));
+}
+
+/* Keep the new BLE bond only if its identity address (the phone's public address, the same one it
+ * uses for Classic) belongs to a music-paired phone. Otherwise delete it and drop the link. */
+static void ble_pairing_verify(const uint8_t *linkAddr)
+{
+    esp_ble_bond_dev_t le[16];
+    esp_bd_addr_t bt[16];
+    int nl = esp_ble_get_bond_device_num(), nb = esp_bt_gap_get_bond_device_num();
+    if (nl > 16) nl = 16;
+    if (nb > 16) nb = 16;
+    if (nl < 0) nl = 0;
+    if (nb < 0) nb = 0;
+    esp_ble_get_bond_device_list(&nl, le);
+    esp_bt_gap_get_bond_device_list(&nb, bt);
+    for (int j = 0; j < nb; j++) ESP_LOGI(TAG, "music-paired: " ESP_BD_ADDR_STR, ESP_BD_ADDR_HEX(bt[j]));
+    bool ok = true;
+    for (int i = 0; i < nl; i++) {
+        bool old = false, music = false;
+        for (int j = 0; j < leSnapN; j++) old |= memcmp(le[i].bd_addr, leSnap[j], 6) == 0;
+        if (old) continue;
+        /* bd_addr can be the private address the phone connected with; its real (identity) address,
+         * the one it also uses for Classic, comes with its ID key. Compare both. */
+        const uint8_t *id = le[i].bond_key.pid_key.static_addr;
+        for (int j = 0; j < nb; j++) music |= memcmp(id, bt[j], 6) == 0 || memcmp(le[i].bd_addr, bt[j], 6) == 0;
+        ESP_LOGI(TAG, "new pairing: addr " ESP_BD_ADDR_STR " identity " ESP_BD_ADDR_STR " -> %s",
+                 ESP_BD_ADDR_HEX(le[i].bd_addr), ESP_BD_ADDR_HEX(id), music ? "music-paired phone" : "unknown");
+        if (music) continue;
+        ok = false;
+        esp_ble_remove_bond_device(le[i].bd_addr);
+    }
+    if (ok) {
+        ESP_LOGI(TAG, "pairing kept: this phone is paired for music");
+    } else {
+        ESP_LOGW(TAG, "pairing refused (not a music-paired phone, window closed)");
+        esp_ble_gap_disconnect((uint8_t *)linkAddr);
+    }
+}
+
 static void gap_cb(esp_gap_ble_cb_event_t event, esp_ble_gap_cb_param_t *param)
 {
     switch (event) {
@@ -239,12 +316,27 @@ static void gap_cb(esp_gap_ble_cb_event_t event, esp_ble_gap_cb_param_t *param)
         break;
     case ESP_GAP_BLE_SEC_REQ_EVT: {
         bool accept = !PA_REQUIRE_PAIRING || pairingOpen;
-        ESP_LOGI(TAG, "pairing request %s", accept ? "accepted" : "refused (pairing window closed)");
+        /* A phone paired for music (Classic) shares one device entry with the app's BLE link on the
+         * phone, and pairing one transport can drop the other's keys there. Let such a phone pair BLE
+         * again outside the window; ble_pairing_verify() checks on completion that it really is it. */
+        if (!accept && classic_bond_count() > 0) {
+            accept = true;
+            snapshot_le_bonds();
+            verifyPending = true;
+            ESP_LOGI(TAG, "pairing request accepted provisionally (a music-paired phone?)");
+        } else {
+            ESP_LOGI(TAG, "pairing request %s", accept ? "accepted" : "refused (pairing window closed)");
+        }
         esp_ble_gap_security_rsp(param->ble_security.ble_req.bd_addr, accept);
         break;
     }
     case ESP_GAP_BLE_AUTH_CMPL_EVT:
-        if (!param->ble_security.auth_cmpl.success) ESP_LOGW(TAG, "pairing failed");
+        if (param->ble_security.auth_cmpl.success) ESP_LOGI(TAG, "link encrypted");
+        else ESP_LOGW(TAG, "pairing failed (reason 0x%x)", param->ble_security.auth_cmpl.fail_reason);
+        if (verifyPending) {
+            verifyPending = false;
+            if (param->ble_security.auth_cmpl.success) ble_pairing_verify(param->ble_security.auth_cmpl.bd_addr);
+        }
         break;
     default:
         break;
@@ -274,7 +366,12 @@ static void gatts_cb(esp_gatts_cb_event_t event, esp_gatt_if_t ifc, esp_ble_gatt
         notifyOn = false;
         congested = false;
 #if PA_REQUIRE_PAIRING
-        esp_ble_set_encryption(param->connect.remote_bda, ESP_BLE_SEC_ENCRYPT_NO_MITM);
+        /* Start security ourselves only while the pairing window is open. Pairing that this side starts
+         * never raises ESP_GAP_BLE_SEC_REQ_EVT (Bluedroid smp_proc_pair_cmd), so it would bypass the window
+         * check in gap_cb, even for a device that only spoofs a bonded phone's address. Otherwise the phone
+         * gets "insufficient encryption" on its first write: a bonded phone re-encrypts with its stored key,
+         * any other phone starts pairing, which gap_cb accepts or refuses. */
+        if (pairingOpen) esp_ble_set_encryption(param->connect.remote_bda, ESP_BLE_SEC_ENCRYPT_NO_MITM);
 #endif
         post(EV_CONNECT, NULL, 0);
         break;
@@ -305,6 +402,8 @@ static void gatts_cb(esp_gatts_cb_event_t event, esp_gatt_if_t ifc, esp_ble_gatt
 }
 
 /* ------------------------------------------------------------------ bridge task */
+static void on_audio_changed(void) { post(EV_BT_INFO, NULL, 0); }
+
 static void bridge_task(void *arg)
 {
     (void)arg;
@@ -321,10 +420,13 @@ static void bridge_task(void *arg)
                 break;
             case EV_DISCONNECT: pa_bridge_ble_reset(&bridge); break;
             case EV_MTU: pa_bridge_set_mtu(&bridge, e->len); break;
+            case EV_BT_INFO:   /* music state changed: tell the Daisy (STATUS.a2dp) and the app */
+                pa_bridge_send_bt_info(&bridge, (1u << PA_SIDE_UART) | (1u << PA_SIDE_BLE));
+                break;
             }
             free(e);
         }
-        int n = uart_read_bytes(PA_UART, buf, sizeof buf, pdMS_TO_TICKS(2));
+        int n = uart_read_bytes(PA_UART, buf, sizeof buf, PA_WAIT_MS(2));
         if (n > 0) pa_bridge_uart_rx(&bridge, buf, (size_t)n);
 
         int64_t now = esp_timer_get_time();
@@ -381,14 +483,14 @@ void app_main(void)
     const pa_bridge_hooks_t hooks = {
         .ctx = NULL, .ble_notify = hook_notify, .uart_write = hook_uart_write, .ble_connected = hook_connected,
         .get_name = hook_get_name, .set_name = hook_set_name, .forget_all = hook_forget_all,
-        .open_pairing = hook_open_pairing, .a2dp_state = hook_a2dp, .a2dp_codec = hook_a2dp, .rssi = hook_rssi,
+        .open_pairing = hook_open_pairing, .pairing_open = hook_pairing_open, .a2dp_state = hook_a2dp, .a2dp_codec = hook_a2dp_codec, .rssi = hook_rssi,
         .ota_begin = hook_ota_begin, .ota_write = hook_ota_write, .ota_finish = hook_ota_finish,
         .ota_abort = hook_ota_abort, .reboot_later = hook_reboot_later,
     };
     pa_bridge_init(&bridge, &hooks, kFwVersion);
     evq = xQueueCreate(32, sizeof(ev_t *));
 
-    /* Bluetooth: dual-mode controller so A2DP (Classic) can be added later without a rebuild of this part */
+    /* Bluetooth: dual-mode controller, BLE for the app and Classic A2DP for music */
     esp_bt_controller_config_t bt = BT_CONTROLLER_INIT_CONFIG_DEFAULT();
     ESP_ERROR_CHECK(esp_bt_controller_init(&bt));
     ESP_ERROR_CHECK(esp_bt_controller_enable(ESP_BT_MODE_BTDM));
@@ -403,6 +505,8 @@ void app_main(void)
     esp_ble_gap_set_security_param(ESP_BLE_SM_MAX_KEY_SIZE, &keySize, 1);
     esp_ble_gap_set_security_param(ESP_BLE_SM_SET_INIT_KEY, &initKey, 1);
     esp_ble_gap_set_security_param(ESP_BLE_SM_SET_RSP_KEY, &rspKey, 1);
+
+    bt_audio_init(devName, on_audio_changed);   /* Bluetooth music (A2DP sink -> I2S to the Daisy) */
 
     ESP_ERROR_CHECK(esp_ble_gap_register_callback(gap_cb));
     ESP_ERROR_CHECK(esp_ble_gatts_register_callback(gatts_cb));

@@ -10,7 +10,8 @@ APP_TYPE = BOOT_SRAM
 
 CPP_SOURCES = src/main.cpp \
 	core/blocks.cpp core/catalog.cpp core/chain.cpp core/presets.cpp \
-	core/engine.cpp core/tuner.cpp core/protocol_server.cpp
+	core/engine.cpp core/tuner.cpp core/protocol_server.cpp \
+	core/file_store.cpp core/ir.cpp
 
 LIBDAISY_DIR ?= ../third_party/libDaisy
 DAISYSP_DIR ?= ../third_party/DaisySP
@@ -21,3 +22,7 @@ SYSTEM_FILES_DIR = $(LIBDAISY_DIR)/core
 include $(SYSTEM_FILES_DIR)/Makefile
 
 C_INCLUDES += -Icore -I../common
+
+# Debug log over the Daisy's micro-USB (USB serial port). Build without it: make PA_USB_LOG=0
+PA_USB_LOG ?= 1
+C_DEFS += -DPA_USB_LOG=$(PA_USB_LOG)

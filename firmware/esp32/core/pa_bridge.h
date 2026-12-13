@@ -34,6 +34,7 @@ typedef struct {
     bool (*set_name)(void *ctx, const char name[24]);                /* applied after reboot */
     void (*forget_all)(void *ctx);
     void (*open_pairing)(void *ctx, uint32_t seconds);               /* 0 = close */
+    bool (*pairing_open)(void *ctx);                                 /* BT_INFO byte 30 */
     uint8_t (*a2dp_state)(void *ctx);                                /* 0 off, 1 connected, 2 streaming */
     uint8_t (*a2dp_codec)(void *ctx);                                /* 0 none, 1 SBC */
     int8_t (*rssi)(void *ctx);

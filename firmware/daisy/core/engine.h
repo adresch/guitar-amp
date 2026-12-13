@@ -44,6 +44,8 @@ public:
         float sampleRate = 48000.f;
         void* const* arenas = nullptr;       // kSlots regions (SDRAM on the Daisy)
         size_t arenaBytes = 0;
+        void* const* fastArenas = nullptr;   // optional kSlots small fast regions (internal SRAM)
+        size_t fastArenaBytes = 0;
         Storage* storage = nullptr;          // may be null (nothing persisted)
         void (*sleepMs)(uint32_t) = nullptr; // used while waiting for audio to pause
         BoardCaps caps;
@@ -53,7 +55,10 @@ public:
     void SetAudioRunning(bool running) { audioRunning_ = running; }
 
     // ---- audio thread
-    void ProcessAudio(const float* in, float* outL, float* outR, size_t n);
+    // aux: optional stereo music (Bluetooth), mixed after the chain at the BT level global, before
+    // the master volume and the limiter. nullptr = none.
+    void ProcessAudio(const float* in, float* outL, float* outR, size_t n,
+                      const float* auxL = nullptr, const float* auxR = nullptr);
 
     // ---- main loop
     pa_status_t LoadPreset(int index);
@@ -85,6 +90,12 @@ public:
 
     // meters, read and reset by the main loop
     void TakeMeters(float& inPeak, float& outPeak, bool& clip);
+    // Current peaks without resetting them (debug log; TakeMeters stays the owner of the reset).
+    // Debug log meters: separate from TakeMeters (the app's), reset on every read.
+    void TakeLogMeters(float& inPeak, float& outPeak) { inPeak = logInPeak_; outPeak = logOutPeak_; logInPeak_ = logOutPeak_ = 0.f; }
+    uint32_t ChainFaults() const { return chainFaults_; }   // times the chain blew up and was rebuilt
+    const Chain& GetChain() const { return chain_; }
+    Chain& DebugChain() { return chain_; }
     bool TakeClipForLed() { bool c = clipLed_; clipLed_ = false; return c; }   // independent of TakeMeters
 
 private:
@@ -111,11 +122,14 @@ private:
     float globals_[kGlobalCount] = {};
 
     // values read by the audio thread
-    volatile float inGain_ = 1.f, presetGain_ = 1.f, masterGain_ = 1.f;
+    volatile float inGain_ = 1.f, presetGain_ = 1.f, masterGain_ = 1.f, btGain_ = 0.5f;
     volatile bool tunerOn_ = false;
     float masterSmooth_ = 1.f, presetSmooth_ = 1.f, smoothA_ = 0.01f;
     volatile float inPeak_ = 0.f, outPeak_ = 0.f;
+    volatile float logInPeak_ = 0.f, logOutPeak_ = 0.f;
     volatile bool clip_ = false, clipLed_ = false;
+    volatile bool chainFault_ = false;   // audio thread saw inf/NaN out of the chain
+    uint32_t chainFaults_ = 0;
 
     bool persistPending_ = false;
     uint32_t persistChangedMs_ = 0, lastTickMs_ = 0;

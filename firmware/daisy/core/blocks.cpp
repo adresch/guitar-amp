@@ -1,5 +1,6 @@
 // All effect blocks. Parameter indexes must match the order in catalog.cpp.
 #include "block.h"
+#include "ir.h"
 #include "catalog.h"
 
 namespace pa {
@@ -259,12 +260,23 @@ const CabVoicing kCabs[4] = {
 // Built-in cab simulation with two virtual mics (A dynamic, B ribbon).
 // 0 cab, 1 IR file (0 = built-in), 2 mic A position %, 3 mic A distance %,
 // 4 mic B position %, 5 mic B distance %, 6 blend % (A), 7 low cut Hz, 8 high cut Hz
+// Cab: an uploaded impulse response when the "ir" parameter names one the amp has (convolution,
+// see ir.h), otherwise the built-in filter model with its two virtual mics. Low/high cut apply to both.
 class Cab : public Block {
 public:
-    bool Init(float sr, Arena&) override { sr_ = sr; return true; }
+    bool Init(float sr, Arena& a) override { sr_ = sr; return conv_.Init(a); }
     void Process(float* l, float*, size_t n) override
     {
         CheckUpdate();
+        const IrLibrary* lib = GetIrLibrary();
+        const IrSpectra* ir = (lib && irId_) ? lib->Get(irId_) : nullptr;
+        if (ir) {
+            if (!usingIr_) { conv_.Reset(); usingIr_ = true; }
+            for (size_t i = 0; i < n; i++)
+                l[i] = hiCut_.Process(loCut_.Process(conv_.Process(l[i], *ir))) * kIrTrim;
+            return;
+        }
+        usingIr_ = false;
         for (size_t i = 0; i < n; i++) {
             float x = notch_.Process(peak_.Process(shelf_.Process(res_.Process(l[i]))));
             x = lp_[1].Process(lp_[0].Process(x));
@@ -293,12 +305,17 @@ protected:
         bLp_.Lowpass(sr_, 7000.f * lerpf(1.f, 0.6f, bp), 0.6f);
         bProx_.LowShelf(sr_, 150.f, lerpf(8.f, 0.f, bd));
         blend_ = clampf(p_[6], 0, 100) * .01f;
+        irId_ = uint32_t(clampf(p_[1], 0.f, 16777215.f) + 0.5f);
         loCut_.Highpass(sr_, clampf(p_[7], 20.f, 300.f), 0.7f);
         hiCut_.Lowpass(sr_, clampf(p_[8], 3000.f, 16000.f), 0.7f);
     }
 private:
     Biquad res_, shelf_, peak_, notch_, lp_[2], aPres_, aLp_, aProx_, bPres_, bLp_, bProx_, loCut_, hiCut_;
     float blend_ = 0.65f;
+    static constexpr float kIrTrim = 0.7f;   // IRs are unit-energy; this lands them within ~2 dB of the model
+    Convolver conv_;
+    uint32_t irId_ = 0;
+    bool usingIr_ = false;
 };
 
 // ---------------------------------------------------------------- eq / utility
@@ -479,10 +496,12 @@ private:
 
 // ---------------------------------------------------------------- reverbs
 // Freeverb-style network, 8 combs + 4 allpasses per side, three voicings.
-struct ReverbVoicing { float scale, fbMin, fbMax, inHp, dampMin, dampMax; bool spring; };
-const ReverbVoicing vSpring = {0.45f, 0.60f, 0.86f, 300.f, 0.15f, 0.6f, true};
-const ReverbVoicing vPlate = {0.80f, 0.75f, 0.95f, 150.f, 0.05f, 0.45f, false};
-const ReverbVoicing vHall = {1.40f, 0.80f, 0.97f, 120.f, 0.10f, 0.60f, false};
+// gain: wet level trim so every voicing is about as loud at the same mix. Measured on the board with
+// noise at -12 dBFS, decay 5, tone 5: the short spring network came out 14 dB above the plate.
+struct ReverbVoicing { float scale, fbMin, fbMax, inHp, dampMin, dampMax; bool spring; float gain; };
+const ReverbVoicing vSpring = {0.45f, 0.60f, 0.86f, 300.f, 0.15f, 0.6f, true, 0.2f};   // -14 dB
+const ReverbVoicing vPlate = {0.80f, 0.75f, 0.95f, 150.f, 0.05f, 0.45f, false, 1.f};
+const ReverbVoicing vHall = {1.40f, 0.80f, 0.97f, 120.f, 0.10f, 0.60f, false, 1.f};
 
 class Reverb : public Block {   // stereo. 0 decay, 1 tone, 2 mix %, 3 predelay ms
 public:
@@ -526,7 +545,7 @@ protected:
     {
         fb_ = lerpf(v_.fbMin, v_.fbMax, knob(p_[0]));
         damp_ = lerpf(v_.dampMax, v_.dampMin, knob(p_[1]));
-        wet_ = clampf(p_[2], 0, 100) * .01f * 3.f;
+        wet_ = clampf(p_[2], 0, 100) * .01f * 3.f * v_.gain;
         predelay_ = 1.f + clampf(p_[3], 0.f, 100.f) * 0.001f * sr_;
     }
 private:

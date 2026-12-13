@@ -71,13 +71,14 @@ static void ack(pa_bridge_t *b, pa_side_t side, uint8_t seq, pa_status_t st, uin
 
 void pa_bridge_send_bt_info(pa_bridge_t *b, unsigned sides)
 {
-    uint8_t p[30];
+    uint8_t p[31];
     memset(p, 0, sizeof p);
     if (b->h.get_name) b->h.get_name(b->h.ctx, (char *)p);
     p[24] = b->h.a2dp_state ? b->h.a2dp_state(b->h.ctx) : 0;
     p[25] = b->h.a2dp_codec ? b->h.a2dp_codec(b->h.ctx) : 0;
     p[26] = (uint8_t)(b->h.rssi ? b->h.rssi(b->h.ctx) : 0);
     memcpy(p + 27, b->fw, 3);
+    p[30] = b->h.pairing_open && b->h.pairing_open(b->h.ctx) ? 1 : 0;
     if (sides & (1u << PA_SIDE_BLE)) pa_bridge_send(b, PA_SIDE_BLE, PA_BT_INFO, 0, p, sizeof p);
     if (sides & (1u << PA_SIDE_UART)) pa_bridge_send(b, PA_SIDE_UART, PA_BT_INFO, 0, p, sizeof p);
 }

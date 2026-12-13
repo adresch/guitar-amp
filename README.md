@@ -25,7 +25,7 @@ The full battery version (charger, two converters, USB-C port controller, microS
  Guitar 1/4" ─► 1.1 MΩ buffer (MCP6022) ─► Daisy AUDIO_IN_L ┐
                                                             │  Daisy Seed (STM32H750 + codec)
  ESP32-WROOM-32E ── BLE (phone app) ── UART ─► USART1 ──────┤   amp models / IRs / FX
-                 └─ I2S (BCK/WS/DATA) ─► SAI2 (wired, for later A2DP audio)
+                 └─ I2S (BCK/WS/DATA) ─► SAI2 (Bluetooth music, A2DP)
  Vol pot, 2 buttons, RGB LED ──────────────────────────────┘
  Daisy AUDIO_OUT L/R ─► TPA6138A2 (DirectPath, gain −1) ─► 3.5 mm jack: headphones or line input (plug detect)
  USB-C ─ VBUS ─► SS14 Schottky ─► +5V ─┬─► Daisy VIN
@@ -50,7 +50,7 @@ There is no QFN left: the smallest package is the TSSOP-14 headphone amp (0.65 m
 - **Guitar input.** About 1.1 MΩ input impedance, a C0G coupling cap (no microphonics), a BAV99 clamp and a CMOS op-amp with picoamp input bias. Gain is ×1; fit R12 for ×2. The tip is shorted to ground when nothing is plugged in.
 - **Headphone amp (TPA6138A2).** Wired from TI's datasheet (SLOS704B): inverting gain −1 with 10 kΩ / 10 kΩ, 100 pF across the feedback resistor (roll-off around 160 kHz), + inputs to ground, 2.2 µF input coupling, 1 µF flying cap, 2.2 µF on VSS, 2.2 µF + 10 µF on VDD behind a ferrite (TI recommends an LC filter in noise-sensitive designs). UVP is left open (internal pull-up). MUTE is active-low and pulled down, so the amp stays silent until the Daisy drives `HP_EN` high. The outputs are ground-referenced: no output capacitors and no pop.
 - **Plug detect.** The jack's tip switch pulls `HP_DET` low when nothing is plugged in; firmware should keep the amp muted then.
-- **Bluetooth.** The ESP32 runs BLE for the phone app and sends settings to the Daisy over UART. The I2S lines to SAI2 are wired, so Bluetooth audio (A2DP) can be added later in firmware with no hardware change; for that, the ESP32 is the I2S master at 44.1 kHz and the H7 resamples to 48 kHz. The Daisy can reset the ESP32 (`ESP_EN`, open-drain) and hold `ESP_IO0`. The ESP32's built-in bootloader only listens on UART0, which goes to J4, not to the Daisy, so firmware is flashed through J4 (see below). Updating the ESP32 through the Daisy or over Bluetooth later needs an OTA routine in the ESP32 firmware itself.
+- **Bluetooth.** The ESP32 runs BLE for the phone app and sends settings to the Daisy over UART. The ESP32 also receives Bluetooth music (A2DP) from the phone and sends it over I2S to SAI2: the ESP32 is the I2S master (usually 44.1 kHz) and the H7 resamples to 48 kHz and mixes it with the guitar at the "Bluetooth music level" setting. Pair for music in the phone's own Bluetooth settings while the pairing window is open. The Daisy can reset the ESP32 (`ESP_EN`, open-drain) and hold `ESP_IO0`. The ESP32's built-in bootloader only listens on UART0, which goes to J4, not to the Daisy, so firmware is flashed through J4 (see below). Updating the ESP32 through the Daisy or over Bluetooth later needs an OTA routine in the ESP32 firmware itself.
 - **Flashing the ESP32 (J4).** Use a 3.3 V USB-serial adapter (CP2102 / CH340 / FT232 set to 3.3 V) and power the board from USB-C (J4 has no 3.3 V pin). Wire adapter GND → J4-1, adapter RX → J4-2 (ESP TX), adapter TX → J4-3 (ESP RX). Hold BOOT (SW3), tap RESET (SW4), release BOOT, then flash with Arduino / PlatformIO / esptool and press RESET. The Daisy must leave pins 29/30 as inputs while you do this.
 
 ### Daisy Seed pin map (checked against Daisy Seed datasheet v1.0.5)
