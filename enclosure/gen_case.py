@@ -60,12 +60,15 @@ Z_SPLIT = Z_PCB + JACK_Z               # split plane goes through the guitar jac
 DAISY_USB = True
 DAISY_USB_Z = Z_PCB + PCB_T + 8.5 + PCB_T + 1.4
 
-POT_WELL_R = 8.0                       # knob well (use a knob of 14 mm diameter or less)
+POT_WELL_R = 8.0                       # knob well at its floor (use a knob of 14 mm diameter or less)
+POT_FLARE_RX, POT_FLARE_RY = 12.0, 12.0  # well opening at the lid surface: a 24 mm circle (was 16 mm)
+POT_FLARE_DX = -2.5                    # opening shifted away from the LED tube (13.45 mm to the right of the shaft)
+POT_FLARE_DY = -4.0                    # and away from the Daisy Seed above the pot: that side of the well stays vertical
 POT_WELL_FLOOR = Z_PCB + 10.0          # underside of the well floor (bushing top +0.7)
 POT_WELL_WALL = 1.2
 PILLAR_R = 3.25
 PILLAR_HOLE = 2.6                      # M3 self-tapping pilot; 4.0 for heat-set inserts
-LIP_T, LIP_H, FIT = 1.2, 2.0, 0.2
+# (no locating lip: it printed in mid-air, and the four screws line the halves up)
 
 
 def rbox(x0, x1, y0, y1, z0, z1, r=0.0):
@@ -80,6 +83,13 @@ def cyl(r, h, base, direction=(0, 0, 1)):
 
 def cone(r1, r2, h, base):
     return cq.Workplane("XY").add(cq.Solid.makeCone(r1, r2, h, cq.Vector(*base), cq.Vector(0, 0, 1)))
+
+
+def flare(r0, z0, z1, rx, ry):
+    """Pot well: circle of radius r0 around the shaft at z0, lofted to an rx x ry oval at z1."""
+    px, py = POT
+    return (cq.Workplane("XY").workplane(offset=z0).center(px, py).circle(r0)
+            .workplane(offset=z1 - z0).center(POT_FLARE_DX, POT_FLARE_DY).ellipse(rx, ry).loft(combine=True))
 
 
 def wall_slot_x(y, z, width, height, r, x0, x1):
@@ -118,20 +128,17 @@ def bottom():
 def lid():
     l = rbox(OX0, OX1, OY0, OY1, Z_SPLIT, Z_TOP, CORNER_R)
     l = l.cut(rbox(IX0, IX1, IY0, IY1, Z_SPLIT - 1, Z_CEIL, IN_R))
-    # locating lip that drops inside the bottom shell's wall
-    lip = rbox(IX0 + FIT, IX1 - FIT, IY0 + FIT, IY1 - FIT, Z_SPLIT - LIP_H, Z_SPLIT + 0.01, max(IN_R - FIT, 0.3))
-    lip = lip.cut(rbox(IX0 + FIT + LIP_T, IX1 - FIT - LIP_T, IY0 + FIT + LIP_T, IY1 - FIT - LIP_T,
-                       Z_SPLIT - LIP_H - 1, Z_SPLIT + 1, 0.3))
-    lip = lip.cut(cyl(8.4, 4, (IX0, JACK_Y, Z_SPLIT), (1, 0, 0)))                # clear J2's housing
-    l = l.union(lip)
     # screw pillars pressing the PCB down
     for x, y in HOLES:
         l = l.union(cyl(PILLAR_R, Z_CEIL - Z_PCB_TOP - 0.1 + 0.5, (x, y, Z_PCB_TOP + 0.1)))
         l = l.cut(cyl(PILLAR_HOLE / 2, Z_CEIL - Z_PCB_TOP - 1.0, (x, y, Z_PCB_TOP)))
     # recessed well around the volume pot so the shaft stands ~9.5 mm proud for a knob
     px, py = POT
-    l = l.union(cyl(POT_WELL_R + POT_WELL_WALL, Z_TOP - POT_WELL_FLOOR, (px, py, POT_WELL_FLOOR)))
-    l = l.cut(cyl(POT_WELL_R, 20, (px, py, POT_WELL_FLOOR + 1.6)))
+    # The well flares out to an oval at the lid surface so fingers reach the side of the knob.
+    # Its top is shifted away from the LED (+X side) and the Daisy Seed (+Y side), so it opens left and down.
+    l = l.union(flare(POT_WELL_R + POT_WELL_WALL, POT_WELL_FLOOR, Z_TOP,
+                      POT_FLARE_RX + POT_WELL_WALL, POT_FLARE_RY + POT_WELL_WALL))
+    l = l.cut(flare(POT_WELL_R, POT_WELL_FLOOR + 1.6, Z_TOP + 0.01, POT_FLARE_RX, POT_FLARE_RY))
     l = l.cut(cyl(3.6, 20, (px, py, POT_WELL_FLOOR - 1)))
     # light tube over the status LED
     lx, ly = LED
