@@ -143,15 +143,17 @@ vcap = MCU["VCAP"]; mcu[vcap[0]] = "VCAP1"; mcu[vcap[1]] = "VCAP2"
 mcu[pin("NRST")] = "NRST"; mcu[pin("BOOT0")] = "BOOT0"
 mcu[pin("PH0")] = "OSC_IN"; mcu[pin("PH1")] = "OSC_OUT"
 mcu[pin("PA11")] = "USB_DM"; mcu[pin("PA12")] = "USB_DP"
-mcu[pin("PA13")] = "SWDIO"; mcu[pin("PA14")] = "SWCLK"; mcu[pin("PB3")] = "SWO"
+mcu[pin("PA13")] = "SWDIO"; mcu[pin("PA14")] = "SWCLK"   # no SWO: optional trace pin, and it costs a long route
 mcu[pin("PC7")] = "LED_USER"
 mcu[pin("PD4")] = "BOARD_ID"          # low = "Daisy Seed 2 DFM" (PCM3060) in libDaisy CheckBoardVersion()
 mcu[pin("PH6")] = "BRAIN_ID"          # low (with PD4 low) = this board: 16-bit SDRAM. libDaisy stops at PD4, so it's ignored there
 # Seed header GPIOs (libDaisy seed::D0..D30)
 SEED_D = ["PB12", "PC11", "PC10", "PC9", "PC8", "PD2", "PC12", "PG10", "PG11", "PB4", "PB5", "PB8", "PB9", "PB6", "PB7",
           "PC0", "PA3", "PB1", "PA7", "PA6", "PC1", "PC4", "PA5", "PA4", "PA1", "PA0", "PD11", "PG9", "PA2", "PB14", "PB15"]
+SEED_UNUSED = {0, 1, 2, 3, 4, 5, 6, 11, 12, 16, 20, 21, 24, 29, 30}   # header pins Proto 1 leaves unconnected: not wired here
 for i, pn in enumerate(SEED_D):
-    mcu[pin(pn)] = f"D{i}"
+    if i not in SEED_UNUSED:
+        mcu[pin(pn)] = f"D{i}"
 # Codec (SAI1) and its de-emphasis pin
 for pn, net in {"PE2": "SAI1_MCLK", "PE5": "SAI1_SCK", "PE4": "SAI1_FS", "PE6": "SAI1_SD_A", "PE3": "SAI1_SD_B",
                 "PB11": "CODEC_DEMP"}.items():
@@ -195,7 +197,7 @@ P("D2", "Device:LED", "LED", "LED_SMD:LED_0603_1608Metric", {2: "LED_USER_A", 1:
 Rn("0", "BOARD_ID", "GND", S, note="PD4 low: libDaisy uses the PCM3060 (Seed 2 DFM) setup. Remove for other codecs")
 Rn("0", "BRAIN_ID", "GND", S, note="PH6 low: our firmware sets the FMC to a 16-bit SDRAM bus (one chip, 32 MB)")
 P("J3", "Connector:Conn_ARM_JTAG_SWD_10", "SWD", "Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical_SMD",
-  {1: "+3V3", 2: "SWDIO", 3: "GND", 4: "SWCLK", 5: "GND", 6: "SWO", 9: "GND", 10: "NRST"}, S,
+  {1: "+3V3", 2: "SWDIO", 3: "GND", 4: "SWCLK", 5: "GND", 9: "GND", 10: "NRST"}, S,
   mpn="", desc="Cortex debug 2x5 1.27 mm (ST-Link / J-Link): optional, DFU over USB is enough",
   note="Not needed for flashing; for debugging only. Can be left unpopulated")
 # The Seed header (same numbering as Proto 1's DaisySeed symbol)
@@ -204,6 +206,8 @@ hdr.update({16: "AUDIO_IN_L", 17: "AUDIO_IN_R", 18: "AUDIO_OUT_L", 19: "AUDIO_OU
             38: "+3V3", 39: "+5V", 40: "GND"})
 for i, d in enumerate(range(15, 31)):
     hdr[22 + i] = f"D{d}"
+for d in SEED_UNUSED:
+    hdr.pop(d + 1 if d < 15 else d + 7)
 P("J1", "guitar_amp:DaisySeed", "Seed header", "seed_module:SeedModule_Header", hdr, S,
   mpn="", desc="2 x 1x20 male pin headers 2.54 mm, rows 15.24 mm apart: plugs into Proto 1's Daisy sockets",
   note="Pin 38 (3V3D) and 21 (3V3A) are outputs, as on the Daisy; pin 39 (VIN) is the 5 V input")

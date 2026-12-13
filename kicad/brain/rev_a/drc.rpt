@@ -1,0 +1,86 @@
+** Drc report for seed_module.kicad_pcb **
+** Created on 2026-12-13T15:03:20 **
+** Report includes: Errors, Warnings **
+
+** Found 0 DRC violations **
+
+** Found 16 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(101.2250 mm, 79.6500 mm): Track [+3V3A] on F.Cu, length 0.0559 mm
+    @(106.8000 mm, 77.0000 mm): Track [+3V3A] on F.Cu, length 0.1000 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(115.2500 mm, 56.1250 mm): Pad 166 [/MCU: STM32H750, clock, boot, Seed header/BOOT0] of U3 on F.Cu
+    @(140.1500 mm, 80.1000 mm): Track [/MCU: STM32H750, clock, boot, Seed header/BOOT0] on F.Cu, length 0.0500 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(117.2500 mm, 56.1250 mm): Pad 162 [/MCU: STM32H750, clock, boot, Seed header/D9] of U3 on F.Cu
+    @(121.1400 mm, 92.5000 mm): Track [/MCU: STM32H750, clock, boot, Seed header/D9] on F.Cu, length 0.0400 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(116.0600 mm, 107.7400 mm): Track [/MCU: STM32H750, clock, boot, Seed header/D22] on B.Cu, length 0.0566 mm
+    @(113.2500 mm, 81.4750 mm): Pad 51 [/MCU: STM32H750, clock, boot, Seed header/D22] of U3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.3250 mm, 65.5500 mm): Pad 16 [FMC_A0] of U3 on F.Cu
+    @(128.2000 mm, 47.1500 mm): Track [FMC_A0] on F.Cu, length 0.0500 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.3250 mm, 66.0500 mm): Pad 17 [FMC_A1] of U3 on F.Cu
+    @(129.0000 mm, 47.1500 mm): Track [FMC_A1] on F.Cu, length 0.0500 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.3250 mm, 67.5500 mm): Pad 20 [FMC_A4] of U3 on F.Cu
+    @(130.6000 mm, 35.6500 mm): Track [FMC_A4] on F.Cu, length 0.0500 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.3250 mm, 70.0500 mm): Pad 25 [QSPI_IO2] of U3 on F.Cu
+    @(91.9125 mm, 77.6850 mm): Track [QSPI_IO2] on F.Cu, length 0.0195 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.3250 mm, 79.0500 mm): Pad 43 [FMC_SDCKE0] of U3 on F.Cu
+    @(124.2000 mm, 35.6500 mm): Track [FMC_SDCKE0] on F.Cu, length 0.0500 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(110.7500 mm, 81.4750 mm): Pad 46 [FMC_SDNWE] of U3 on F.Cu
+    @(122.6000 mm, 47.1500 mm): Track [FMC_SDNWE] on F.Cu, length 0.0500 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(117.7500 mm, 81.4750 mm): Pad 60 [FMC_A6] of U3 on F.Cu
+    @(129.0000 mm, 35.6500 mm): Track [FMC_A6] on F.Cu, length 0.0500 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(119.2500 mm, 81.4750 mm): Pad 63 [FMC_A7] of U3 on F.Cu
+    @(128.2000 mm, 35.6500 mm): Track [FMC_A7] on F.Cu, length 0.0500 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(118.6000 mm, 35.6500 mm): Track [FMC_D9] on F.Cu, length 0.0500 mm
+    @(125.2500 mm, 81.4750 mm): Pad 75 [FMC_D9] of U3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(111.4000 mm, 47.1500 mm): Track [FMC_D0] on F.Cu, length 0.0500 mm
+    @(133.6750 mm, 72.0500 mm): Pad 104 [FMC_D0] of U3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(125.0000 mm, 35.6500 mm): Track [FMC_A12] on F.Cu, length 0.0500 mm
+    @(133.6750 mm, 71.0500 mm): Pad 106 [FMC_A12] of U3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(83.2500 mm, 73.9000 mm): Track [/Codec: PCM3060 (hardware mode)/CODEC_VCOM] on F.Cu, length 0.0500 mm
+    @(85.7000 mm, 57.2000 mm): Track [/Codec: PCM3060 (hardware mode)/CODEC_VCOM] on F.Cu, length 1.7000 mm
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Silkscreen clearance
+    - Silkscreen clipped by solder mask
+    - Silkscreen clipped by board edge
+    - Footprint component type doesn't match footprint pads
+    - Footprint doesn't match copy in library
+
+** End of Report **

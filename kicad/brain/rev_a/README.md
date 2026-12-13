@@ -1,8 +1,12 @@
-# Seed module SM1: chip-down Daisy Seed replacement (schematic stage)
+# Seed module SM1: chip-down Daisy Seed replacement (placed and routed, bench-only)
 
 A small board that plugs into Proto 1's two 1×20 Daisy Seed sockets in place of the Daisy Seed. It exists to prove that our own STM32H750 board can replace the Daisy **with the same firmware binary** (one binary runs on both; it detects this board at boot), before the next full revision puts the chips directly on the main board.
 
-Status: **parked, schematic only.** Superseded by [rev B](../rev_b/README.md) (STM32H723 + PSRAM). Kept as the fallback "known to work" option. Generated from [design.py](design.py), connectivity verified, ERC clean. No PCB layout, no part stock check yet.
+Status: **parked; PCB placed and auto-routed, 16 connections left to route by hand.** Superseded by [rev B](../rev_b/README.md) (STM32H723 + PSRAM). Kept as the fallback "known to work" option. Generated from [design.py](design.py), connectivity verified, ERC clean. No part stock check yet.
+
+- **PCB:** [placement.py](placement.py), 4 layers (F.Cu / GND plane / +3V3 plane / B.Cu), [top](seed_module_top.png) / [bottom](seed_module_bottom.png) renders. Bench-only: the LQFP-176 and the SDRAM above it make the board overhang Proto 1's top edge by 38.8 mm. The Daisy pinout spreads the FMC bus over all four sides of the MCU, so the SDRAM lines are the hard part on two signal layers. DRC: 0 violations; unrouted (best of 32 net orders, seed 2): CODEC_VCOM, QSPI_IO2, D22, FMC_A1, FMC_A7, FMC_D0, FMC_SDNWE, FMC_A0, BOOT0, D9, FMC_A6, FMC_A12, FMC_A4, +3V3A, FMC_D9, FMC_SDCKE0.
+- **Header signals Proto 1 doesn't use** (D0-D6, D11, D12, D16, D20, D21, D24, D29, D30) are not wired on this board; their header pins stay. SWO is not wired either (optional trace pin).
+- Rebuild: `AMP_DESIGN_DIR=kicad/brain/rev_a` + KiCad python: `tools/pcb_place.py`, `SEED=2 tools/pcb_route.py`, `tools/pcb_finish.py`. `pcb_place.py` rebuilds the board from scratch, so don't re-run it after hand routing.
 
 ## What's on it
 
