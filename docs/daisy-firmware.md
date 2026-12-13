@@ -78,6 +78,20 @@ cd firmware/daisy/host && make render
    ```
 6. **First boot:** the QSPI holds no saved presets yet, so the factory bank loads. Plug in headphones, turn up the pot, and you should hear preset 01.
 
+## Bluetooth music
+[bt_audio_rx.h](../firmware/daisy/src/bt_audio_rx.h) receives the ESP32's I2S on SAI2 block B as a clock slave (PA2 SCK, PG9 FS, PA0 SD), set up by register because libDaisy's SAI driver is always the clock master. A circular DMA (DMA2 stream 5, no interrupt) fills a ring in D2 SRAM. The audio callback measures the input rate from the DMA position (16/32/44.1/48 kHz), resamples to 48 kHz with Hermite interpolation, and adjusts its speed to keep the ring about 288 frames full, so the two crystals never drift apart. The music is mixed after the effects chain, before the master volume and limiter, at global 2 (−40 dB = off). The receiver starts 3 s after boot, and restarts itself (at most 10 times a second) if it loses frame sync.
+
+## USB serial commands
+With the USB log build, type a line into the Daisy's serial port:
+
+| Command | Effect |
+|---|---|
+| `dfu` | Reboot into the Daisy bootloader and stay there until flashed (`make program-dfu`) |
+| `esp-boot` / `esp-run` | Reset the ESP32 into its download mode / its firmware |
+| `bt-off` / `bt-on` | Stop / start the Bluetooth music receiver |
+
+[remote_flash.sh](../firmware/tools/remote_flash.sh) uses these to flash the Daisy and the ESP32 with no buttons: `firmware/tools/remote_flash.sh both COM8 COM3`.
+
 ## Factory presets
 | # | Name | Chain |
 |---|---|---|

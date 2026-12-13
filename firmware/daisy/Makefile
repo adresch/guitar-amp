@@ -21,3 +21,7 @@ SYSTEM_FILES_DIR = $(LIBDAISY_DIR)/core
 include $(SYSTEM_FILES_DIR)/Makefile
 
 C_INCLUDES += -Icore -I../common
+
+# Debug log over the Daisy's micro-USB (USB serial port). Build without it: make PA_USB_LOG=0
+PA_USB_LOG ?= 1
+C_DEFS += -DPA_USB_LOG=$(PA_USB_LOG)

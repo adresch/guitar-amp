@@ -35,10 +35,15 @@ void Engine::Init(const Config& cfg)
 
     if (cfg.storage && cfg.storage->Load(img_) && img_.magic == kPersistMagic &&
         img_.version == kPersistVersion && img_.crc == ImageCrc(img_)) {
-        memcpy(bank_, img_.presets, sizeof bank_);
+        // Saved presets win, except slots still holding an untouched Init preset: those keep the
+        // factory preset, so factory presets added by a firmware update show up on existing units.
+        for (unsigned i = 0; i < PA_PRESET_COUNT; i++) {
+            pa_preset_t& saved = img_.presets[i];
+            SanitizePreset(saved);
+            if (!IsInitPreset(saved)) bank_[i] = saved;
+        }
         for (int k = 1; k < kGlobalCount; k++) globals_[k] = img_.globals[k];
         current_ = img_.current < PA_PRESET_COUNT ? img_.current : 0;
-        for (auto& p : bank_) SanitizePreset(p);
     }
     ApplyGlobalsToAudio();
     edit_ = bank_[current_];
@@ -50,7 +55,7 @@ void Engine::Init(const Config& cfg)
 }
 
 // ------------------------------------------------------------------ audio thread
-void Engine::ProcessAudio(const float* in, float* outL, float* outR, size_t n)
+void Engine::ProcessAudio(const float* in, float* outL, float* outR, size_t n, const float* auxL, const float* auxR)
 {
     if (n > kMaxBlockSize) n = kMaxBlockSize;
     int st = state_.load(std::memory_order_acquire);
@@ -65,10 +70,24 @@ void Engine::ProcessAudio(const float* in, float* outL, float* outR, size_t n)
         if (a > ip) ip = a;
     }
     inPeak_ = ip;
+    { float lp = logInPeak_; for (size_t i = 0; i < n; i++) { float a = fabsf(outL[i]); if (a > lp) lp = a; } logInPeak_ = lp; }
     if (ip > 0.98f) clip_ = clipLed_ = true;
     tuner_.Feed(outL, n);
 
     chain_.Process(outL, outR, n);
+
+    // A block whose state ran away (inf/NaN) would otherwise stay stuck at full scale through
+    // the limiter, at any volume. Mute the block and let Tick() rebuild the chain with fresh state.
+    float sum = 0.f;
+    for (size_t i = 0; i < n; i++) sum += fabsf(outL[i]) + fabsf(outR[i]);
+    if (!(sum < 1e6f)) {   // also catches NaN
+        for (size_t i = 0; i < n; i++) outL[i] = outR[i] = 0.f;
+        chainFault_ = true;
+    }
+    if (auxL && auxR) {   // music: not through the amp, but under the master volume and the limiter
+        const float g = btGain_;
+        for (size_t i = 0; i < n; i++) { outL[i] += auxL[i] * g; outR[i] += auxR[i] * g; }
+    }
 
     float op = outPeak_;
     const float target = tunerOn_ ? 0.f : masterGain_;
@@ -89,6 +108,7 @@ void Engine::ProcessAudio(const float* in, float* outL, float* outR, size_t n)
         if (a > op) op = a;
     }
     outPeak_ = op;
+    if (op > logOutPeak_) logOutPeak_ = op;
     if (op > 0.97f) clip_ = clipLed_ = true;
     if (st == FADE_OUT && fade_ <= 0.f) state_.store(PAUSED, std::memory_order_release);
     else if (st == FADE_IN && fade_ >= 1.f) state_.store(RUN, std::memory_order_release);
@@ -318,6 +338,7 @@ void Engine::SetMasterKnob(float v01)
 void Engine::ApplyGlobalsToAudio()
 {
     inGain_ = globals_[PA_G_INPUT_GAIN] != 0.f ? 2.f : 1.f;
+    btGain_ = globals_[PA_G_BT_LEVEL] <= -40.f ? 0.f : dbToLin(globals_[PA_G_BT_LEVEL]);   // slider bottom = off
 }
 
 // ------------------------------------------------------------------ tuner
@@ -347,6 +368,13 @@ void Engine::TakeMeters(float& in, float& out, bool& clip)
 void Engine::Tick(uint32_t nowMs)
 {
     lastTickMs_ = nowMs;
+    if (chainFault_) {   // set by the audio thread: rebuild every block so its state starts from zero
+        Pause();
+        RebuildAll();
+        chainFault_ = false;
+        chainFaults_++;
+        Resume();
+    }
     if (persistPending_ && nowMs - persistChangedMs_ > 1500) SaveNow();
 }
 
