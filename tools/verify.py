@@ -2,13 +2,14 @@
 import os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sexp import parse, find, find1
-import design as D
+from kicad_paths import KICAD_CLI as K, load_design
 
-K = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
-KD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kicad")
-NET = os.path.join(KD, "guitar_amp.net")
+D = load_design()
+KD = getattr(D, "OUT", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kicad", "amp_board", "rev_a"))
+PROJECT = getattr(D, "PROJECT", "guitar_amp")
+NET = os.path.join(KD, PROJECT + ".net")
 subprocess.run([K, "sch", "export", "netlist", "--format", "kicadsexpr", "-o", NET,
-                os.path.join(KD, "guitar_amp.kicad_sch")], check=True, capture_output=True)
+                os.path.join(KD, PROJECT + ".kicad_sch")], check=True, capture_output=True)
 nl = parse(open(NET).read())[0]
 actual = {}   # (ref, pin) -> kicad net code
 names = {}

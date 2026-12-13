@@ -8,7 +8,7 @@ import pcbnew
 import placement as PL
 import project_rules
 
-KD = os.path.normpath(os.path.join(HERE, "..", "kicad"))
+KD = os.path.normpath(os.path.join(HERE, "..", "kicad", "amp_board", "rev_a"))
 PCB = os.path.join(KD, "guitar_amp.kicad_pcb")
 B = os.path.join(HERE, "build")
 mm, MM = pcbnew.FromMM, pcbnew.ToMM

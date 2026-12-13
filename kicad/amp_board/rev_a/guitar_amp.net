@@ -1,8 +1,8 @@
 (export
 	(version "E")
 	(design
-		(source "/Users/antoinedresch/Documents/Guitar amp/kicad/guitar_amp.kicad_sch")
-		(date "2026-11-12T19:39:16")
+		(source "C:\\Users\\antoi\\Desktop\\project\\guitar-amp\\kicad\\amp_board\\rev_a\\guitar_amp.kicad_sch")
+		(date "2026-12-13T11:19:22")
 		(tool "Eeschema 10.0.0")
 		(sheet
 			(number "1")
@@ -6227,10 +6227,10 @@
 							(num "38")
 						)
 						(pin
-							(num "15")
+							(num "39")
 						)
 						(pin
-							(num "39")
+							(num "15")
 						)
 						(pin
 							(num "25")
@@ -7531,39 +7531,39 @@
 	(libraries
 		(library
 			(logical "Amplifier_Operational")
-			(uri "${KICAD9_SYMBOL_DIR}/Amplifier_Operational.kicad_sym")
+			(uri "${KICAD10_SYMBOL_DIR}/Amplifier_Operational.kicad_sym")
 		)
 		(library
 			(logical "Connector")
-			(uri "${KICAD9_SYMBOL_DIR}/Connector.kicad_sym")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector.kicad_sym")
 		)
 		(library
 			(logical "Connector_Audio")
-			(uri "${KICAD9_SYMBOL_DIR}/Connector_Audio.kicad_sym")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector_Audio.kicad_sym")
 		)
 		(library
 			(logical "Connector_Generic")
-			(uri "${KICAD9_SYMBOL_DIR}/Connector_Generic.kicad_sym")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_sym")
 		)
 		(library
 			(logical "Device")
-			(uri "${KICAD9_SYMBOL_DIR}/Device.kicad_sym")
+			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
 		)
 		(library
 			(logical "Diode")
-			(uri "${KICAD9_SYMBOL_DIR}/Diode.kicad_sym")
+			(uri "${KICAD10_SYMBOL_DIR}/Diode.kicad_sym")
 		)
 		(library
 			(logical "RF_Module")
-			(uri "${KICAD9_SYMBOL_DIR}/RF_Module.kicad_sym")
+			(uri "${KICAD10_SYMBOL_DIR}/RF_Module.kicad_sym")
 		)
 		(library
 			(logical "Regulator_Linear")
-			(uri "${KICAD9_SYMBOL_DIR}/Regulator_Linear.kicad_sym")
+			(uri "${KICAD10_SYMBOL_DIR}/Regulator_Linear.kicad_sym")
 		)
 		(library
 			(logical "Switch")
-			(uri "${KICAD9_SYMBOL_DIR}/Switch.kicad_sym")
+			(uri "${KICAD10_SYMBOL_DIR}/Switch.kicad_sym")
 		)
 		(library
 			(logical "guitar_amp")

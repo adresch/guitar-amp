@@ -6,12 +6,13 @@ or a no-connect flag. Connectivity is verified afterwards by verify.py via kicad
 import copy, math, os, sys, uuid
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sexp import parse, dumps, Sym, find, find1
-import design as D
+from kicad_paths import KLIB, KFP, load_design
 
-KLIB = "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/"
-KFP = "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints/"
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kicad")
-PROJECT = "guitar_amp"
+# AMP_DESIGN_DIR selects another board's design.py (default: this folder = Proto 1); that design
+# can set OUT (kicad folder), PROJECT, TITLE and BLURB.
+D = load_design()
+OUT = getattr(D, "OUT", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kicad", "amp_board", "rev_a"))
+PROJECT = getattr(D, "PROJECT", "guitar_amp")
 G = 2.54
 NS = uuid.UUID("6f1c3a52-6a51-4a3f-9d47-3c1f0b7e2a10")
 
@@ -80,6 +81,8 @@ def custom_lib():
              "3V3D", "VIN", "DGND"]
     ptype = {16: "passive", 17: "passive", 18: "passive", 19: "passive", 20: "power_in", 21: "power_out",
              38: "power_out", 39: "power_in", 40: "power_in"}
+    if getattr(D, "DAISY_SYMBOL_AS_CONNECTOR", False):   # the Seed module: the header is just a connector
+        ptype = {n: "passive" for n in range(1, 41)}
     pins = []
     for i, nm in enumerate(left):
         n = i + 1; y = 24.13 - i * G
@@ -92,7 +95,7 @@ def custom_lib():
              [Sym("stroke"), [Sym("width"), 0.254], [Sym("type"), Sym("default")]], [Sym("fill"), [Sym("type"), Sym("background")]]]]
     pinunit = [Sym("symbol"), "DaisySeed_1_1"]
     for n, nm, x, y, a in pins:
-        pinunit.append([Sym("pin"), Sym(ptype.get(n, "bidirectional")), Sym("line"), [Sym("at"), x, y, a],
+        pinunit.append([Sym("pin"), Sym(ptype.get(n, "passive" if getattr(D, "DAISY_SYMBOL_AS_CONNECTOR", False) else "bidirectional")), Sym("line"), [Sym("at"), x, y, a],
                         [Sym("length"), 5.08], [Sym("name"), nm, eff(1.016)], [Sym("number"), str(n), eff(1.016)]])
     def prop(k, v, x, y, hide=False, j=None):
         return [Sym("property"), k, v, [Sym("at"), x, y, 0], eff(1.27, j, hide)]
@@ -389,7 +392,7 @@ def write_sch(path, uuid_, paper, title, libsyms, items, extra=()):
            [Sym("title_block"), [Sym("title"), title], [Sym("date"), "2026-11-05"], [Sym("rev"), "P1"],
             [Sym("company"), "Pocket guitar amp - Proto 1 (simplified Daisy Seed carrier)"]],
            [Sym("lib_symbols")] + list(libsyms)] + list(items) + list(extra)
-    open(path, "w").write(dumps(doc) + "\n")
+    open(path, "w", newline="\n").write(dumps(doc) + "\n")
 
 ROOT_UUID = uid("root")
 
@@ -423,25 +426,25 @@ def main():
             [Sym("property"), "Sheetname", s.title, [Sym("at"), x, y - 0.7, 0], eff(1.27, "left bottom")],
             [Sym("property"), "Sheetfile", f"{s.name}.kicad_sch", [Sym("at"), x, y + 26, 0], eff(1.27, "left top")],
             [Sym("instances"), [Sym("project"), PROJECT, [Sym("path"), f"/{ROOT_UUID}", [Sym("page"), str(i + 2)]]]]])
-    blurb = ["POCKET GUITAR HEADPHONE AMP / MODELER - Proto 1 (simplified Daisy Seed carrier)",
+    blurb = getattr(D, "BLURB", None) or ["POCKET GUITAR HEADPHONE AMP / MODELER - Proto 1 (simplified Daisy Seed carrier)",
              "Guitar 1/4in -> 1 MOhm buffer -> Daisy Seed (STM32H750 + codec) -> TPA6138A2 -> 3.5 mm headphones / line",
              "ESP32-WROOM-32E: Bluetooth LE control (amp model / settings) over UART; I2S wired for later A2DP",
              "Power: USB-C 5 V only (no battery) -> Schottky -> Daisy VIN ; AP2112K LDO -> 3.3 V",
-             "Full battery version (charger, converters, microSD, line out): see revA_full/"]
+             "Full battery version (charger, converters, microSD, line out): see kicad/full_board/"]
     for i, line in enumerate(blurb):
         items.append([Sym("text"), line, [Sym("exclude_from_sim"), N], [Sym("at"), 30, 150 + i * 6, 0],
                       eff(2.0 if i == 0 else 1.6, "left bottom"), [Sym("uuid"), uid("roottxt", i)]])
-    write_sch(os.path.join(OUT, f"{PROJECT}.kicad_sch"), ROOT_UUID, "A4", "Pocket guitar amp - top", [], items,
+    write_sch(os.path.join(OUT, f"{PROJECT}.kicad_sch"), ROOT_UUID, "A4", getattr(D, "TITLE", "Pocket guitar amp - top"), [], items,
               extra=[[Sym("sheet_instances"), [Sym("path"), "/", [Sym("page"), "1"]]]])
     # custom symbol library + tables + project
     lib = [Sym("kicad_symbol_lib"), [Sym("version"), 20241209], [Sym("generator"), "gen_sch.py"]] + \
-          [CUSTOM[k] for k in ("DaisySeed", "TPA6138A2", "+5VA", "+3V3A")]
-    open(os.path.join(OUT, "guitar_amp.kicad_sym"), "w").write(dumps(lib) + "\n")
+          [CUSTOM[k] for k in getattr(D, "CUSTOM_SYMBOLS", ("DaisySeed", "TPA6138A2", "+5VA", "+3V3A"))]
+    open(os.path.join(OUT, "guitar_amp.kicad_sym"), "w", newline="\n").write(dumps(lib) + "\n")
     open(os.path.join(OUT, "sym-lib-table"), "w").write(
         '(sym_lib_table\n\t(version 7)\n\t(lib (name "guitar_amp") (type "KiCad") (uri "${KIPRJMOD}/guitar_amp.kicad_sym") (options "") (descr "Daisy Seed + extra power symbols"))\n)\n')
     pro = os.path.join(OUT, f"{PROJECT}.kicad_pro")
     if not os.path.exists(pro):
-        open(pro, "w").write('{\n  "meta": {"filename": "guitar_amp.kicad_pro", "version": 3},\n  "sheets": []\n}\n')
+        open(pro, "w").write('{\n  "meta": {"filename": "%s.kicad_pro", "version": 3},\n  "sheets": []\n}\n' % PROJECT)
     print("wrote", [s.name + ":" + s.paper for s in sheets])
 
 if __name__ == "__main__":

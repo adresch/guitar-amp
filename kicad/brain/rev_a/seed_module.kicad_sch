@@ -1,0 +1,242 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "46bc165c-7bb3-5966-bdf0-7efe050649f7")
+	(paper "A4")
+	(title_block
+		(title "Seed module SM1 - top")
+		(date "2026-11-05")
+		(rev "P1")
+		(company "Pocket guitar amp - Proto 1 (simplified Daisy Seed carrier)")
+	)
+	(lib_symbols)
+	(sheet
+		(at 30 40)
+		(size 60.96 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "4dd34271-3b7e-5244-98fe-cda8d9222d1a")
+		(property "Sheetname" "Power: VIN / USB-C, 3.3 V digital + analog, 5 V analog"
+			(at 30 39.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 30 66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "seed_module"
+				(path "/46bc165c-7bb3-5966-bdf0-7efe050649f7"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 110 40)
+		(size 60.96 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "593e757e-d308-56f9-a398-6a3466811941")
+		(property "Sheetname" "MCU: STM32H750, clock, boot, Seed header"
+			(at 110 39.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 110 66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "seed_module"
+				(path "/46bc165c-7bb3-5966-bdf0-7efe050649f7"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 190 40)
+		(size 60.96 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "b0f0185c-2d76-5188-b01a-39ba92fd6d27")
+		(property "Sheetname" "Memory: 64 MB SDRAM (2 x 16-bit), 8 MB QSPI"
+			(at 190 39.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "memory.kicad_sch"
+			(at 190 66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "seed_module"
+				(path "/46bc165c-7bb3-5966-bdf0-7efe050649f7"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30 90)
+		(size 60.96 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "cc20e03e-0b04-592b-a62a-d3a1d66444b6")
+		(property "Sheetname" "Codec: PCM3060 (hardware mode)"
+			(at 30 89.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "codec.kicad_sch"
+			(at 30 116 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "seed_module"
+				(path "/46bc165c-7bb3-5966-bdf0-7efe050649f7"
+					(page "5")
+				)
+			)
+		)
+	)
+	(text "SEED MODULE SM1 - chip-down Daisy Seed replacement for the Proto 1 carrier"
+		(exclude_from_sim no)
+		(at 30 150 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "4ab60542-fcef-5f5c-9fd3-4093fe5b3f19")
+	)
+	(text "STM32H750IBT6 (LQFP176) + 2x 256 Mbit SDRAM (32-bit, 64 MB) + 8 MB QSPI + PCM3060 codec"
+		(exclude_from_sim no)
+		(at 30 156 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "45d1705d-a262-56ad-9a13-5d72029831ea")
+	)
+	(text "Plugs into Proto 1's 2x20 Daisy sockets; same pinout, same firmware binary (libDaisy 'Seed 2 DFM' codec path)"
+		(exclude_from_sim no)
+		(at 30 162 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "7c4385fc-595b-5366-a749-bcc5f1520597")
+	)
+	(text "Power: VIN 5 V from the carrier (or this board's USB-C through a Schottky) -> AP7361C 3.3 V digital, LP5907 3.3 V analog"
+		(exclude_from_sim no)
+		(at 30 168 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "c4c452b3-827c-5ab0-8382-3716db5272fa")
+	)
+	(text "See module/README.md"
+		(exclude_from_sim no)
+		(at 30 174 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "5478a9c2-89e9-5576-bd47-faf921ffaf36")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

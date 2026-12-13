@@ -2,7 +2,7 @@
 Pocket guitar headphone amp - Proto 1: simplified Daisy Seed carrier.
   guitar in -> 1.1 MOhm buffer -> Daisy Seed -> TPA6138A2 headphone amp -> 3.5 mm jack
   ESP32-WROOM-32E for Bluetooth LE control (UART to the Daisy; I2S lines wired for later A2DP audio)
-  Powered from USB-C 5 V only (no battery). The full battery version is kept in revA_full/.
+  Powered from USB-C 5 V only (no battery). The full battery version is kept in kicad/full_board/.
 Single source of truth: every part, every pin->net assignment, footprint and sourcing info.
 gen_sch.py turns this into KiCad schematic sheets; gen_bom.py turns it into the BOM.
 

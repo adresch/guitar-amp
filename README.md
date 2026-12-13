@@ -2,13 +2,13 @@
 
 Proto 1 is a stripped-down **carrier board for the Daisy Seed**, built to prove the three things that matter first: **guitar in, audio out on a jack, and Bluetooth control** of the amp settings. The Seed plugs into two 1×20 sockets and supplies the STM32H750, the 24-bit codec, 64 MB SDRAM and 8 MB QSPI flash. The carrier adds the guitar input buffer, a headphone amp, an ESP32 for Bluetooth LE, the controls, and 5 V power from USB-C.
 
-The full battery version (charger, two converters, USB-C port controller, microSD, separate line out) is kept unchanged in [revA_full/](revA_full/README.md).
+The full battery version (charger, two converters, USB-C port controller, microSD, separate line out) is kept unchanged in [kicad/full_board/](kicad/full_board/README.md).
 
 | What | Where |
 |---|---|
-| KiCad 10 project (open this) | [kicad/guitar_amp.kicad_pro](kicad/guitar_amp.kicad_pro) |
-| Schematic PDF | [kicad/guitar_amp_schematic.pdf](kicad/guitar_amp_schematic.pdf) |
-| PCB (88 × 60 mm, 4 layers, routed) | [kicad/guitar_amp.kicad_pcb](kicad/guitar_amp.kicad_pcb) |
+| KiCad 10 project (open this) | [kicad/guitar_amp.kicad_pro](kicad/amp_board/rev_a/guitar_amp.kicad_pro) |
+| Schematic PDF | [kicad/guitar_amp_schematic.pdf](kicad/amp_board/rev_a/guitar_amp_schematic.pdf) |
+| PCB (88 × 60 mm, 4 layers, routed) | [kicad/guitar_amp.kicad_pcb](kicad/amp_board/rev_a/guitar_amp.kicad_pcb) |
 | DigiKey part numbers | [bom/guitar_amp_DigiKey.csv](bom/guitar_amp_DigiKey.csv) |
 | Order list (Excel, with live qty/cost formulas) | [bom/guitar_amp_BOM.xlsx](bom/guitar_amp_BOM.xlsx) |
 | Same as CSV | [bom/guitar_amp_BOM.csv](bom/guitar_amp_BOM.csv) |
@@ -83,7 +83,7 @@ The board is generated too: footprint positions come from [tools/placement.py](t
 
 ```bash
 KPY=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
-python3 tools/make_fps.py        # project footprints (kicad/guitar_amp.pretty)
+python3 tools/make_fps.py        # project footprints (kicad/amp_board/rev_a/guitar_amp.pretty)
 $KPY tools/pcb_place.py          # place parts, assign nets (this wipes the routing)
 tools/route_all.sh               # route; retries with different net orders until nothing is left open
 $KPY tools/pcb_finish.py         # tracks, vias, planes, silkscreen, zone fill (only on a freshly placed board)
@@ -102,7 +102,7 @@ Things to know about this layout:
 - About a dozen reference designators did not fit on the silkscreen and are on the F.Fab layer only; print F.Fab as the assembly drawing.
 - 4 layers is kept for the solid ground plane under the 1 MΩ guitar input and next to the ESP32 radio. For 5 small boards it typically costs only a few dollars more than 2 layers.
 - Once you edit the board by hand in KiCad, stop running these scripts on it, or your edits are overwritten.
-- **3D models.** `kicad/guitar_amp.3dshapes/` holds the manufacturer STEP models for the Neutrik NMJ4HCD2 guitar jack and the Alps RK09K1130A5R pot (downloaded through SamacSys: fine to use in your own boards, not to redistribute as a library). The project footprints `guitar_amp:Jack_6.35mm_Neutrik_NMJ4HCD2_Horizontal` and `guitar_amp:Potentiometer_Alps_RK09K_Single_Vertical` are KiCad's footprints with these models attached; pads are unchanged. The pot model's pins line up, but its frame legs don't match Alps's 7 mm slot spacing, so treat the pot model as approximate.
+- **3D models.** `kicad/amp_board/rev_a/guitar_amp.3dshapes/` holds the manufacturer STEP models for the Neutrik NMJ4HCD2 guitar jack and the Alps RK09K1130A5R pot (downloaded through SamacSys: fine to use in your own boards, not to redistribute as a library). The project footprints `guitar_amp:Jack_6.35mm_Neutrik_NMJ4HCD2_Horizontal` and `guitar_amp:Potentiometer_Alps_RK09K_Single_Vertical` are KiCad's footprints with these models attached; pads are unchanged. The pot model's pins line up, but its frame legs don't match Alps's 7 mm slot spacing, so treat the pot model as approximate.
 
 ## ⚠️ Before you order PCBs
 1. **Buy the connectors first and measure them.** The footprints are standard KiCad ones (GCT USB4135-GF-A surface-mount USB-C, CUI SJ1-3525N, Neutrik NMJ4HCD2, 5 mm RGB LED with staggered pins). Lookalikes often have different pinouts or pad layouts.

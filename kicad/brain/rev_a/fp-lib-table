@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "seed_module") (type "KiCad") (uri "${KIPRJMOD}/seed_module.pretty") (options "") (descr "Seed module footprints"))
+)

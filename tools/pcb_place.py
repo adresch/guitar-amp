@@ -11,7 +11,7 @@ from sexp import parse, find, find1
 import placement as PL
 
 KFP = "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints/"
-KD = os.path.normpath(os.path.join(HERE, "..", "kicad"))
+KD = os.path.normpath(os.path.join(HERE, "..", "kicad", "amp_board", "rev_a"))
 BUILD = os.path.join(HERE, "build")
 PCB = os.path.join(KD, "guitar_amp.kicad_pcb")
 mm, MM = pcbnew.FromMM, pcbnew.ToMM

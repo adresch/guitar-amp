@@ -1,6 +1,6 @@
 """Design rules + net classes written into guitar_amp.kicad_pro (pure JSON, any python)."""
 import json, os
-PRO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kicad", "guitar_amp.kicad_pro"))
+PRO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kicad", "amp_board", "rev_a", "guitar_amp.kicad_pro"))
 CLEARANCE, TRACK, TRACK_PWR, VIA_D, VIA_DRILL, EDGE = 0.15, 0.2, 0.5, 0.6, 0.3, 0.3
 POWER_NETS = ["GND", "VBUS", "+5V", "+5VA", "+3V3", "*+3V3_HP"]
 MIN_VIA_D, MIN_VIA_RING = 0.5, 0.1        # hand-placed stitching vias are 0.5 / 0.3 mm (fine for JLCPCB 4-layer)

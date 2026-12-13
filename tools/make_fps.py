@@ -7,7 +7,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sexp import parse, dumps, Sym, find1
 KFP = "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints/"
-OUT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kicad", "guitar_amp.pretty"))
+OUT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kicad", "amp_board", "rev_a", "guitar_amp.pretty"))
 os.makedirs(OUT, exist_ok=True)
 
 def layer_of(e):

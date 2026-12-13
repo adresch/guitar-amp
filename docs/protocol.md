@@ -7,7 +7,7 @@ This is the contract between the three pieces of software:
  Laptop app ─────────USB (vendor HID, phase 2)────► Daisy's own micro-USB
 ```
 
-Written for **Proto 1** (USB-powered, no battery, no microSD, one headphone/line jack). Fields for the battery and the microSD stay in the protocol so the full board ([revA_full/](../revA_full/README.md)) needs no protocol change; Proto 1 reports them as "not present" (§4.7).
+Written for **Proto 1** (USB-powered, no battery, no microSD, one headphone/line jack). Fields for the battery and the microSD stay in the protocol so the full board ([kicad/full_board/](../kicad/full_board/README.md)) needs no protocol change; Proto 1 reports them as "not present" (§4.7).
 
 - **The Daisy owns all the state:** presets, the edit buffer, global settings and files. The app and the ESP32 never keep their own copy as the truth.
 - **The ESP32 relays frames without reading them.** It only handles the few `0xE*` messages that concern itself (Bluetooth status, its own firmware).
