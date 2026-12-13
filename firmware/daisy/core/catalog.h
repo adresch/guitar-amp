@@ -31,7 +31,7 @@ struct BlockDesc {
     uint16_t typeId;
     const char* key;
     const char* name;
-    uint16_t cpuCost;      // tenths of a percent; PLACEHOLDER until measured on the Daisy
+    uint16_t cpuCost;      // tenths of a percent, measured on the Daisy (Cab: with an IR)
     bool stereo;
     uint8_t paramCount;
     ParamDesc params[10];

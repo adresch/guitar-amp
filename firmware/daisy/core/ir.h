@@ -52,6 +52,12 @@ private:
     IrSpectra* mem_ = nullptr;
 };
 
+// Fast memory for the convolver's 33 KB of buffers (Daisy: the otherwise unused ITCM). A preset
+// has at most one Cab, so one region is enough: the Cab created last takes it over. Without it,
+// the buffers come from the slot's fast arena. Needs ConvolverPoolBytes().
+void SetConvolverPool(void* mem, size_t bytes);
+constexpr size_t ConvolverPoolBytes() { return (4 * kIrMaxParts * kIrBins + 2 * kIrFft) * sizeof(float); }
+
 // The library the Cab blocks use (set by the platform; null on the host = model only).
 void SetIrLibrary(IrLibrary* lib);
 const IrLibrary* GetIrLibrary();
@@ -68,10 +74,11 @@ private:
     float* fdlIm_ = nullptr;
     float* irRe_ = nullptr;    // copy of the current IR's spectra (fast memory)
     float* irIm_ = nullptr;
+    float* re_ = nullptr;      // FFT work arrays, kIrFft each (shared through the pool: blocks run one at a time)
+    float* im_ = nullptr;
     uint32_t irId_ = 0;
     int irParts_ = 0;
     float in_[kIrFft] = {}, out_[kIrPart] = {};
-    float re_[kIrFft] = {}, im_[kIrFft] = {};
     int k_ = 0, pos_ = 0;
 };
 

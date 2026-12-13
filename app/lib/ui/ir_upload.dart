@@ -68,7 +68,8 @@ class IrSelector extends StatelessWidget {
       if (current != 0 && !c.irs.any((f) => f.id == current))
         DropdownMenuItem(value: current, child: Text(c.irName(current))),
     ];
-    return Row(children: [
+    final missing = c.irMissing(current);
+    final selector = Row(children: [
       const SizedBox(width: 110, child: Text('Speaker IR', style: TextStyle(color: Palette.muted))),
       Expanded(
         child: DropdownButton<int>(
@@ -88,7 +89,29 @@ class IrSelector extends StatelessWidget {
         onPressed: () => pickAndUploadIr(context, c, selectInSlot: slot),
       ),
     ]);
+    if (!missing) return selector;
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      selector,
+      const MissingIrNote(text: 'This IR is no longer on the amp, so the built-in cab model plays instead. '
+          'Upload the file again or pick another IR.'),
+    ]);
   }
+}
+
+/// Amber warning line for presets whose cab IR was deleted.
+class MissingIrNote extends StatelessWidget {
+  const MissingIrNote({super.key, required this.text});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Icon(Icons.warning_amber_rounded, size: 16, color: Color(0xFFE0A040)),
+          const SizedBox(width: 6),
+          Expanded(child: Text(text, style: const TextStyle(color: Color(0xFFE0A040), fontSize: 12))),
+        ]),
+      );
 }
 
 String formatIrSize(AmpFile f) => '${(f.size / 1024).toStringAsFixed(1)} KB';

@@ -44,6 +44,26 @@ class AmpClient extends ChangeNotifier {
   /// Cab IRs on the amp (empty on firmware without file transfer).
   List<AmpFile> irs = [];
   bool filesSupported = false;
+  /// From the last PRESET_DATA: file parameters (IRs) pointing at files the amp no longer has.
+  int missingFiles = 0;
+
+  /// The IR ID is set but the file isn't on the amp: that Cab plays its built-in model.
+  bool irMissing(int id) => id != 0 && filesSupported && !irs.any((f) => f.id == id);
+
+  /// Cabs in the edit buffer whose IR is missing (checked against the file list when known).
+  int get missingIrCount {
+    final e = edit;
+    if (e == null) return 0;
+    if (!filesSupported) return missingFiles;
+    var n = 0;
+    for (final s in e.slots) {
+      final d = block(s.typeId);
+      final i = d?.paramIndex('ir') ?? -1;
+      if (i >= 0 && irMissing(s.values[i].round())) n++;
+    }
+    return n;
+  }
+
   String irName(int id) => irs.where((f) => f.id == id).firstOrNull?.name ?? 'Missing IR ${id.toRadixString(16)}';
 
   /// The knob currently under a finger: echoes from the amp don't move it.
@@ -198,7 +218,7 @@ class AmpClient extends ChangeNotifier {
   void _applyPresetData(ByteReader r) {
     current = r.u8();
     dirty = r.u8() != 0;
-    r.u8();
+    missingFiles = r.u8();
     edit = Preset.decode(r);
   }
 

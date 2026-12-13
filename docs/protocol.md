@@ -136,7 +136,7 @@ Each slot is 60 bytes. Any `values` beyond the block's parameter count are 0.
 
 **Proto 1 storage (Daisy firmware 0.2):** a simple file table in QSPI, not littlefs: 32 files of up to 64 KB each (2 MB). `storage_free_mb` is the free slots × 64 KB, rounded up.
 
-A file is identified by a **24-bit file ID** (sent as u32, top byte 0): the low 24 bits of the CRC32 (zlib/IEEE) of its contents (never 0), so it fits exactly in a float parameter. Presets therefore keep pointing at the right file even if it is renamed. When a referenced file is missing, the block falls back to the first built-in model or IR and reports the missing ID in `PRESET_DATA.flags`.
+A file is identified by a **24-bit file ID** (sent as u32, top byte 0): the low 24 bits of the CRC32 (zlib/IEEE) of its contents (never 0), so it fits exactly in a float parameter. Presets therefore keep pointing at the right file even if it is renamed. When a referenced file is missing, the block falls back to its built-in model (the Cab: the cab model selected by its `cab` parameter), and `PRESET_DATA.missing_files` counts the file parameters of that preset that point at a missing file. The app also checks each ID against its `FILE_LIST`, which stays current after a delete.
 
 **Cab mic placement (cab screen):** the cab block exposes `mic_a_pos`, `mic_a_dist`, `mic_b_pos`, `mic_b_dist` (0–100 %, cap → edge and close → far) and `blend`. The firmware picks the closest positions in the IR set and crossfades between the two nearest, so dragging a mic sounds smooth.
 
@@ -268,6 +268,5 @@ The ESP32 consumes every `0xE*` frame, whichever side it comes from, and answers
 
 ## 6. Open points (decide before v1.0 is final)
 - Firmware update (§4.9) is not implemented in the Daisy firmware yet; it answers `ACK UNKNOWN_TYPE`. File transfer (§4.8) works from Daisy firmware 0.2 (cab IRs).
-- Exact `cpu_cost` values: measure each block on the Daisy and fill them into the catalog.
 - Neural capture format and size limit: depends on which capture size runs in real time on the H7 (to measure).
 - Whether "Tuner monitoring" (hear yourself while tuning) is needed.

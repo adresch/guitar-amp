@@ -21,32 +21,32 @@ const BlockDesc kCatalog[] = {
     {kGate, "dyn.gate", "Gate", 5, false, 2, {
         {"threshold", "Threshold", DB, LIN, MAIN, -90.f, -20.f, -60.f, 0, nullptr},
         {"release", "Release", MS, LOG, 0, 5.f, 500.f, 80.f, 0, nullptr}}},
-    {kSqueeze, "dyn.comp", "Squeeze", 10, false, 4, {
+    {kSqueeze, "dyn.comp", "Squeeze", 42, false, 4, {
         KNOB("sustain", "Sustain", 5.f),
         {"attack", "Attack", MS, LOG, 0, 1.f, 50.f, 8.f, 0, nullptr},
         {"level", "Level", DB, LIN, MAIN, -12.f, 12.f, 0.f, 0, nullptr},
         {"blend", "Blend", PCT, LIN, MAIN, 0.f, 100.f, 100.f, 0, nullptr}}},
-    {kBoost, "drv.boost", "Clean boost", 5, false, 2, {
+    {kBoost, "drv.boost", "Clean boost", 6, false, 2, {
         {"gain", "Gain", DB, LIN, MAIN, 0.f, 20.f, 6.f, 0, nullptr},
         KNOB("tone", "Tone", 5.f)}},
-    {kEmber, "drv.ember", "Ember OD", 15, false, 3, {
+    {kEmber, "drv.ember", "Ember OD", 12, false, 3, {
         KNOB("drive", "Drive", 5.f), KNOB("tone", "Tone", 5.f),
         {"level", "Level", DB, LIN, MAIN, -20.f, 10.f, 0.f, 0, nullptr}}},
-    {kRanchero, "amp.ranchero57", "Ranchero 57", 120, false, 5, {
+    {kRanchero, "amp.ranchero57", "Ranchero 57", 128, false, 5, {
         KNOB("volume", "Volume", 4.f), KNOB("tone", "Tone", 6.f), KNOB("sag", "Sag", 5.f),
         KNOB("master", "Master", 6.f), LEVEL_HIDDEN}},
-    {kAlbion, "amp.albion", "Albion JTM", 140, false, 7, {
+    {kAlbion, "amp.albion", "Albion JTM", 153, false, 7, {
         KNOB("presence", "Presence", 5.f), KNOB("bass", "Bass", 5.f), KNOB("middle", "Middle", 6.f),
         KNOB("treble", "Treble", 6.f), KNOB("drive", "Drive", 6.f), KNOB("master", "Master", 5.f), LEVEL_HIDDEN}},
-    {kObsidian, "amp.obsidian", "Obsidian HG", 160, false, 7, {
+    {kObsidian, "amp.obsidian", "Obsidian HG", 175, false, 7, {
         {"channel", "Channel", EN, STEP, MAIN, 0.f, 3.f, 2.f, 4, kChannels},
         KNOB("gain", "Gain", 7.f), KNOB("low", "Low", 5.f), KNOB("mid", "Mid", 4.f),
         KNOB("high", "High", 6.f), KNOB("master", "Master", 5.f), LEVEL_HIDDEN}},
-    {kVelvet, "amp.velvet", "Velvet ODS", 140, false, 7, {
+    {kVelvet, "amp.velvet", "Velvet ODS", 160, false, 7, {
         KNOB("gain", "Gain", 5.f), KNOB("bass", "Bass", 5.f), KNOB("mid", "Mid", 6.f),
         KNOB("treble", "Treble", 5.f), KNOB("presence", "Presence", 5.f), KNOB("master", "Master", 5.f),
         LEVEL_HIDDEN}},
-    {kCab, "cab.ir", "Cab", 40, false, 9, {
+    {kCab, "cab.ir", "Cab", 90, false, 9, {
         {"cab", "Cab", EN, STEP, MAIN, 0.f, 3.f, 0.f, 4, kCabNames},
         {"ir", "IR set", FILE_, STEP, HIDDEN, 0.f, 16777215.f, 0.f, 0, nullptr},
         {"mic_a_pos", "Mic A position", PCT, LIN, 0, 0.f, 100.f, 20.f, 0, nullptr},
@@ -56,44 +56,44 @@ const BlockDesc kCatalog[] = {
         {"blend", "Mic blend", PCT, LIN, MAIN, 0.f, 100.f, 65.f, 0, nullptr},
         {"low_cut", "Low cut", HZ, LOG, 0, 20.f, 300.f, 70.f, 0, nullptr},
         {"high_cut", "High cut", HZ, LOG, 0, 3000.f, 16000.f, 9000.f, 0, nullptr}}},
-    {kEq5, "eq.5band", "5-band EQ", 10, false, 6, {
+    {kEq5, "eq.5band", "5-band EQ", 16, false, 6, {
         {"b100", "100 Hz", DB, LIN, MAIN, -12.f, 12.f, 0.f, 0, nullptr},
         {"b400", "400 Hz", DB, LIN, MAIN, -12.f, 12.f, 0.f, 0, nullptr},
         {"b800", "800 Hz", DB, LIN, MAIN, -12.f, 12.f, 0.f, 0, nullptr},
         {"b1k6", "1.6 kHz", DB, LIN, MAIN, -12.f, 12.f, 0.f, 0, nullptr},
         {"b3k2", "3.2 kHz", DB, LIN, MAIN, -12.f, 12.f, 0.f, 0, nullptr},
         {"level", "Level", DB, LIN, 0, -12.f, 12.f, 0.f, 0, nullptr}}},
-    {kChorus, "mod.chorus", "Chorus", 15, true, 3, {
+    {kChorus, "mod.chorus", "Chorus", 42, true, 3, {
         {"rate", "Rate", HZ, LOG, MAIN, 0.1f, 5.f, 0.8f, 0, nullptr},
         {"depth", "Depth", PCT, LIN, MAIN, 0.f, 100.f, 50.f, 0, nullptr},
         {"mix", "Mix", PCT, LIN, MAIN, 0.f, 100.f, 50.f, 0, nullptr}}},
-    {kTremolo, "mod.trem", "Tremolo", 5, false, 3, {
+    {kTremolo, "mod.trem", "Tremolo", 21, false, 3, {
         {"rate", "Rate", HZ, LOG, MAIN | SYNC, 1.f, 12.f, 5.f, 0, nullptr},
         {"depth", "Depth", PCT, LIN, MAIN, 0.f, 100.f, 50.f, 0, nullptr},
         {"shape", "Shape", PCT, LIN, MAIN, 0.f, 100.f, 0.f, 0, nullptr}}},
-    {kDigitalDelay, "dly.digital", "Digital delay", 15, true, 4, {
+    {kDigitalDelay, "dly.digital", "Digital delay", 13, true, 4, {
         {"time", "Time", MS, LOG, MAIN | SYNC, 20.f, 2000.f, 380.f, 0, nullptr},
         {"repeats", "Repeats", PCT, LIN, MAIN, 0.f, 95.f, 30.f, 0, nullptr},
         {"mix", "Mix", PCT, LIN, MAIN, 0.f, 100.f, 25.f, 0, nullptr},
         KNOB("tone", "Tone", 7.f)}},
-    {kTapeEcho, "dly.tape", "Tape echo", 25, true, 4, {
+    {kTapeEcho, "dly.tape", "Tape echo", 55, true, 4, {
         {"time", "Time", MS, LOG, MAIN | SYNC, 50.f, 1000.f, 420.f, 0, nullptr},
         {"repeats", "Repeats", PCT, LIN, MAIN, 0.f, 100.f, 38.f, 0, nullptr},
         {"mix", "Mix", PCT, LIN, MAIN, 0.f, 100.f, 24.f, 0, nullptr},
         KNOB("wobble", "Wobble", 4.f)}},
-    {kSpring, "rev.spring", "Spring", 45, true, 4, {
+    {kSpring, "rev.spring", "Spring", 192, true, 4, {
         KNOB("decay", "Decay", 5.f), KNOB("tone", "Tone", 5.f),
         {"mix", "Mix", PCT, LIN, MAIN, 0.f, 100.f, 25.f, 0, nullptr},
         {"predelay", "Pre-delay", MS, LIN, 0, 0.f, 100.f, 0.f, 0, nullptr}}},
-    {kPlate, "rev.plate", "Plate", 40, true, 4, {
+    {kPlate, "rev.plate", "Plate", 167, true, 4, {
         KNOB("decay", "Decay", 5.f), KNOB("tone", "Tone", 6.f),
         {"mix", "Mix", PCT, LIN, MAIN, 0.f, 100.f, 25.f, 0, nullptr},
         {"predelay", "Pre-delay", MS, LIN, 0, 0.f, 100.f, 10.f, 0, nullptr}}},
-    {kHall, "rev.hall", "Hall", 40, true, 4, {
+    {kHall, "rev.hall", "Hall", 167, true, 4, {
         KNOB("decay", "Decay", 6.f), KNOB("tone", "Tone", 5.f),
         {"mix", "Mix", PCT, LIN, MAIN, 0.f, 100.f, 25.f, 0, nullptr},
         {"predelay", "Pre-delay", MS, LIN, 0, 0.f, 100.f, 30.f, 0, nullptr}}},
-    {kVolume, "utl.volume", "Volume", 1, false, 1, {
+    {kVolume, "utl.volume", "Volume", 2, false, 1, {
         {"level", "Level", DB, LIN, MAIN, -40.f, 12.f, 0.f, 0, nullptr}}},
 };
 constexpr size_t kCount = sizeof(kCatalog) / sizeof(kCatalog[0]);

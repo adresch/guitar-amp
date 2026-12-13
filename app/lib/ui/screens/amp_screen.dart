@@ -6,6 +6,7 @@ import '../knob.dart';
 import '../skins.dart';
 import 'cab_screen.dart';
 import 'pedalboard_screen.dart';
+import '../ir_upload.dart';
 
 class AmpScreen extends StatelessWidget {
   const AmpScreen({super.key});
@@ -282,6 +283,11 @@ class _ChainStrip extends StatelessWidget {
           const Spacer(),
           Text('DSP ${(c.cpuCost / 10).round()}% of 90%', style: const TextStyle(color: Palette.faint, fontSize: 11)),
         ]),
+        if (c.missingIrCount > 0)
+          const Padding(
+            padding: EdgeInsets.only(top: 6),
+            child: MissingIrNote(text: 'The cab IR of this preset is missing on the amp: the built-in cab model plays instead.'),
+          ),
         const SizedBox(height: 10),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,

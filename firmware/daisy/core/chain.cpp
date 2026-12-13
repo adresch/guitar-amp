@@ -97,7 +97,14 @@ void Chain::Process(float* l, float* r, size_t n)
         }
         const uint32_t c0 = cycles_ ? cycles_() : 0;
         sl.block->Process(l, stereo ? r : nullptr, n);
-        if (cycles_) lastCyc_[&sl - slots_] = cycles_() - c0;
+        if (cycles_) {
+            const uint32_t c = cycles_() - c0;
+            const int si = int(&sl - slots_);
+            lastCyc_[si] = c;
+            cycSum_[si] += c;   // read and cleared by TakeCycles (debug, races are harmless)
+            if (c > cycMax_[si]) cycMax_[si] = c;
+            cycN_[si]++;
+        }
         if (!blewUp) {
             float sum = 0.f, dc = 0.f, sq = 0.f, pk = 0.f;
             for (size_t i = 0; i < n; i++) {

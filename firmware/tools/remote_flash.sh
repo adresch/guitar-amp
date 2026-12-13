@@ -45,7 +45,13 @@ flash_daisy() {
         dfu-util -l 2>/dev/null | grep -q "0x90000000" && break
         sleep 0.5
     done
-    (cd "$fw/daisy" && make program-dfu)
+    # The bootloader sometimes lists itself before it accepts a download: retry a few times.
+    for attempt in 1 2 3; do
+        (cd "$fw/daisy" && make program-dfu) && return 0
+        echo "== DFU download failed (attempt $attempt), retrying"
+        sleep 2
+    done
+    return 1
 }
 
 case "$what" in

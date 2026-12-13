@@ -40,6 +40,7 @@ private:
     void Broadcast(uint8_t type, const void* payload, uint16_t len, int except = -1);
     void Ack(int t, uint8_t seq, pa_status_t st, uint16_t detail = 0);
     void SendPresetData(int t, uint8_t seq, uint8_t type, int index, int except = -1);
+    int MissingFiles(const pa_preset_t& pr) const;
     void SendCatalogEntry(int t, uint8_t seq, uint16_t index);
     void SendPresetChanged();
     void SendStatus();

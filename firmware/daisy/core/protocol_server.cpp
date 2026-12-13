@@ -152,6 +152,24 @@ void ProtocolServer::Ack(int t, uint8_t seq, pa_status_t st, uint16_t detail)
     Send(t, PA_ACK, seq, &a, sizeof a);
 }
 
+// File parameters (cab IRs) that point at a file no longer stored: those blocks fall back to
+// their built-in model.
+int ProtocolServer::MissingFiles(const pa_preset_t& pr) const
+{
+    if (!files_) return 0;
+    int n = 0;
+    for (const pa_slot_t& s : pr.slots) {
+        const BlockDesc* d = s.type_id ? FindBlock(s.type_id) : nullptr;
+        if (!d) continue;
+        for (int i = 0; i < d->paramCount; i++) {
+            if (d->params[i].unit != PA_UNIT_FILE) continue;
+            const uint32_t id = uint32_t(s.values[i] + 0.5f);
+            if (id != 0 && !files_->Find(id)) n++;
+        }
+    }
+    return n;
+}
+
 void ProtocolServer::SendPresetData(int t, uint8_t seq, uint8_t type, int index, int except)
 {
     // Built byte by byte: in pa_preset_data_t the preset sits at offset 3, which is not
@@ -161,7 +179,7 @@ void ProtocolServer::SendPresetData(int t, uint8_t seq, uint8_t type, int index,
     const uint16_t len = uint16_t(3 + sizeof(pa_preset_t));
     payload_[0] = uint8_t(edit ? e_->Current() : index);
     payload_[1] = edit ? (e_->Dirty() ? 1 : 0) : 0;
-    payload_[2] = 0;   // missing_files
+    payload_[2] = uint8_t(MissingFiles(pr));
     memcpy(payload_ + 3, &pr, sizeof pr);
     if (t >= 0) Send(t, type, seq, payload_, len);
     else Broadcast(type, payload_, len, except);

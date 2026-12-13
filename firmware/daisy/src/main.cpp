@@ -445,6 +445,9 @@ int main()
     cfg.fastArenaBytes = 0x8000u;
     cfg.storage = &storage;
     cfg.sleepMs = SleepMs;
+    // ITCM (0x00000000, 64 KB) holds no code or data in this build: the Cab's convolution buffers
+    // go there (0-wait, no cache misses). Start at 0x1000 so no pointer is near null.
+    pa::SetConvolverPool(reinterpret_cast<void*>(0x00001000u), pa::ConvolverPoolBytes());
     engine.Init(cfg);
     engine.SetMasterKnob(hw.adc.GetFloat(0));
 
@@ -548,8 +551,14 @@ int main()
                 float pk, dc, rms;
                 if (!engine.DebugChain().TakeSlotStats(s, pk, dc, rms)) continue;
                 const pa::BlockDesc* d = pa::FindBlock(engine.GetChain().TypeAt(s));
-                ulog.Printf("%6lu   after slot %d %-12s peak %d rms %d dc %c%d dBFS", now, s + 1, d ? d->name : "?",
-                            PeakDb(pk), PeakDb(rms), dc < 0 ? '-' : '+', PeakDb(fabsf(dc)));
+                uint32_t cavg, cmax;
+                engine.DebugChain().TakeCycles(s, cavg, cmax);
+                // CPU in tenths of a percent of one 48-sample buffer (1 ms = 480 000 cycles at 480 MHz)
+                const uint32_t budget = uint32_t(480000000.f / hw.AudioSampleRate() * hw.AudioBlockSize());
+                ulog.Printf("%6lu   after slot %d %-12s peak %d rms %d dc %c%d dBFS cpu %lu/%lu permille",
+                            now, s + 1, d ? d->name : "?", PeakDb(pk), PeakDb(rms), dc < 0 ? '-' : '+',
+                            PeakDb(fabsf(dc)), (unsigned long)(cavg * 1000ull / budget),
+                            (unsigned long)(cmax * 1000ull / budget));
             }
             if ((now / 5000) % 6 == 0) LogCrash();
         }
@@ -588,6 +597,16 @@ int main()
                         st = engine.SavePreset(p - 1, &factory[p - 1]);
                     }
                     ulog.Printf("cmd: preset %d reset to factory: status %d", p, int(st));
+                } else if (strcmp(cmd, "reboot") == 0) {
+                    ulog.Printf("cmd: rebooting");
+                    for (uint32_t t0 = System::GetNow(); System::GetNow() - t0 < 100;) ulog.Flush();
+                    NVIC_SystemReset();
+                } else if (strcmp(cmd, "irs") == 0) {
+                    for (int i = 0; i < files.Count(2); i++) {
+                        const pa::FileStore::Entry* e = files.At(2, i);
+                        ulog.Printf("cmd: IR %06lx \"%s\" %lu B %s", (unsigned long)e->id, e->name,
+                                    (unsigned long)e->size, irLib.Get(e->id) ? "loaded" : "NOT LOADED");
+                    }
                 } else if (strncmp(cmd, "param ", 6) == 0) {   // param SLOT INDEX VALUE (slot 1-8)
                     int sl = 0, pi = 0; float v = 0.f, got = 0.f;
                     sl = atoi(cmd + 6);

@@ -27,6 +27,13 @@ public:
     // Debug: which block's output went inf/NaN (or absurdly large) first in a processing pass.
     void SetCycleCounter(uint32_t (*f)()) { cycles_ = f; }   // debug: per-block cost
     uint32_t LastCycles(int slot) const { return (slot >= 0 && slot < kSlots) ? lastCyc_[slot] : 0; }
+    // Average and worst cycles per buffer since the last call (debug).
+    void TakeCycles(int slot, uint32_t& avg, uint32_t& max)
+    {
+        avg = cycN_[slot] ? uint32_t(cycSum_[slot] / cycN_[slot]) : 0;
+        max = cycMax_[slot];
+        cycSum_[slot] = 0; cycN_[slot] = 0; cycMax_[slot] = 0;
+    }
     uint32_t Blowups(int slot) const { return (slot >= 0 && slot < kSlots) ? blowups_[slot] : 0; }
     // Debug: level after a block since the last call (left channel): peak, mean (DC) and RMS. False if
     // the block did not run. Not synchronized with the audio thread: values are approximate.
@@ -54,6 +61,8 @@ private:
     volatile uint32_t blowups_[kSlots] = {};
     uint32_t (*cycles_)() = nullptr;
     volatile uint32_t lastCyc_[kSlots] = {};
+    volatile uint64_t cycSum_[kSlots] = {};
+    volatile uint32_t cycN_[kSlots] = {}, cycMax_[kSlots] = {};
     volatile float stPk_[kSlots] = {}, stDc_[kSlots] = {}, stSq_[kSlots] = {};
     volatile uint32_t stN_[kSlots] = {};
 };
