@@ -32,7 +32,7 @@ JACK_Y, JACK_Z = -79.61, 9.52          # J2 6.35 mm jack axis (Z above PCB under
 JACK_FLANGE_X = 53.68                  # J2's housing starts here (tapered); its 11 x 12.8 mm nose is in front
 PHONES_X, PHONES_Z = 132.0, 4.09       # J3 3.5 mm jack axis, nose at Y = -47.7
 USBC_Y, USBC_Z = -96.45, 3.22          # J1 USB-C centre, flush with the right board edge
-DAISY_USB_Y = -80.12                   # Daisy Seed micro-USB, centred on the right end of A1
+DAISY_USB_Y = -80.9                    # Daisy Seed USB-C, measured from a photo of the printed case (+-0.5 mm)
 POT = (71.8, -96.9)                    # RV1 shaft; bushing top at 9.3, shaft top at 21.3
 LED = (85.25, -96.75)                  # D3 5 mm LED; dome top at 13.2
 BUTTONS = [(94.05, -95.45), (94.05, -103.75)]   # SW1 (UP), SW2 (DOWN); actuator top 5.8
@@ -43,7 +43,8 @@ FLOOR = 2.0
 STANDOFF = 4.0                         # clearance under the PCB for THT leads (longest: 2.6)
 CORNER_R = 3.0
 LID_T = 2.0
-HEADROOM = 24.0 - (FLOOR + STANDOFF)   # PCB underside to lid ceiling (jack top is at 17.3)
+HEADROOM = 26.5 - (FLOOR + STANDOFF)   # PCB underside to lid ceiling (jack top is at 17.3); +2.5 mm so the
+                                       # Daisy USB-C plug slot keeps 2.6 mm of lid above it
 
 # Inner cavity. Left: wall sits right in front of J2's flange. Top: just past J3's nose.
 # Right: 0.5 mm past the USB-C. Bottom: clears the ESP32 antenna (overhangs to Y = -116.44).
@@ -56,9 +57,13 @@ Z_CEIL = Z_PCB + HEADROOM              # lid inner ceiling
 Z_TOP = Z_CEIL + LID_T
 Z_SPLIT = Z_PCB + JACK_Z               # split plane goes through the guitar jack axis
 
-# Daisy Seed micro-USB: Seed on 8.5 mm female headers -> its USB is ~19 mm above the floor.
+# Daisy Seed USB-C. The Seed sits on 8.5 mm female sockets plus the ~2.5 mm plastic spacer of its own
+# male pins. Measured from a photo of the first print, the shell centre is at ~22.1 mm (+-0.5 mm).
 DAISY_USB = True
-DAISY_USB_Z = Z_PCB + PCB_T + 8.5 + PCB_T + 1.4
+SOCKET_H, PIN_SPACER = 8.5, 2.5
+USBC_SHELL_H = 3.2                     # USB-C receptacle shell height, top-mounted on the Seed
+DAISY_USB_Z = Z_PCB + PCB_T + SOCKET_H + PIN_SPACER + PCB_T + USBC_SHELL_H / 2 + 0.3   # +0.3: fitted to the photo
+DAISY_USB_W, DAISY_USB_H = 13.0, 7.6   # room for a cable plug with its overmold (J1's slot is 12.6 x 7.0)
 
 POT_WELL_R = 8.0                       # knob well at its floor (use a knob of 14 mm diameter or less)
 POT_FLARE_RX, POT_FLARE_RY = 12.0, 12.0  # well opening at the lid surface: a 24 mm circle (was 16 mm)
@@ -68,6 +73,9 @@ POT_WELL_FLOOR = Z_PCB + 10.0          # underside of the well floor (bushing to
 POT_WELL_WALL = 1.2
 PILLAR_R = 3.25
 PILLAR_HOLE = 2.6                      # M3 self-tapping pilot; 4.0 for heat-set inserts
+PILLAR_WALL_GAP = 1.5                  # min. gap between a lid pillar and the bottom shell's wall below the split
+                                       # (the USB-C side pillars were 0.75 mm off it and jammed when the halves shifted)
+JACK_HOLE_R = 7.1                      # guitar jack nose hole (was 6.6: too tight on the first print)
 # (no locating lip: it printed in mid-air, and the four screws line the halves up)
 
 
@@ -104,11 +112,11 @@ IN_R = max(CORNER_R - WALL, 0.5)
 
 def openings():
     """Holes shared by both halves of the wall."""
-    cut = cyl(6.6, 12, (IX0 - 10, JACK_Y, Z_SPLIT), (1, 0, 0))                    # guitar jack nose
+    cut = cyl(JACK_HOLE_R, 12, (IX0 - 10, JACK_Y, Z_SPLIT), (1, 0, 0))            # guitar jack nose
     cut = cut.union(cyl(4.0, 10, (PHONES_X, IY1 - 1, Z_PCB + PHONES_Z), (0, 1, 0)))  # phones plug
     cut = cut.union(wall_slot_x(USBC_Y, Z_PCB + USBC_Z, 12.6, 7.0, 2.5, IX1 - 1, OX1 + 1))
     if DAISY_USB:
-        cut = cut.union(wall_slot_x(DAISY_USB_Y, DAISY_USB_Z, 12.0, 8.0, 2.0, IX1 - 1, OX1 + 1))
+        cut = cut.union(wall_slot_x(DAISY_USB_Y, DAISY_USB_Z, DAISY_USB_W, DAISY_USB_H, 2.5, IX1 - 1, OX1 + 1))
     return cut
 
 
@@ -132,6 +140,11 @@ def lid():
     for x, y in HOLES:
         l = l.union(cyl(PILLAR_R, Z_CEIL - Z_PCB_TOP - 0.1 + 0.5, (x, y, Z_PCB_TOP + 0.1)))
         l = l.cut(cyl(PILLAR_HOLE / 2, Z_CEIL - Z_PCB_TOP - 1.0, (x, y, Z_PCB_TOP)))
+    # where a pillar runs down inside the bottom shell, flatten the side that faces a wall too closely
+    keep = rbox(IX0 + PILLAR_WALL_GAP, IX1 - PILLAR_WALL_GAP, IY0 + PILLAR_WALL_GAP, IY1 - PILLAR_WALL_GAP,
+                Z_PCB_TOP - 1, Z_SPLIT)
+    below = rbox(OX0 - 1, OX1 + 1, OY0 - 1, OY1 + 1, Z_PCB_TOP - 1, Z_SPLIT)
+    l = l.cut(below.cut(keep))
     # recessed well around the volume pot so the shaft stands ~9.5 mm proud for a knob
     px, py = POT
     # The well flares out to an oval at the lid surface so fingers reach the side of the knob.

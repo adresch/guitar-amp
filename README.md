@@ -42,13 +42,13 @@ Our own DSP module to replace the Daisy Seed is in [kicad/brain/](kicad/brain/re
 | FUSB302B port controller | Two 5.1 kΩ resistors on CC make any USB-C source supply 5 V |
 | microSD | Impulse responses / presets live in the Daisy's 8 MB QSPI flash |
 | Line out jack | The headphone jack drives line inputs too (turn the volume down) |
-| USB data to the Daisy's USB HS pins | The Daisy's own micro-USB is still there for flashing and USB audio |
+| USB data to the Daisy's USB HS pins | The Daisy's own USB-C is still there for flashing and USB audio |
 | Power switch | Unplug USB to turn it off |
 
 There is no QFN left: the smallest package is the TSSOP-14 headphone amp (0.65 mm pitch), so the whole board can be hand-soldered with an iron and flux.
 
 ## Key design decisions
-- **Power.** USB-C VBUS goes through an SS14 Schottky to +5V, which feeds the Daisy VIN (about 4.6 V after the diode; the Daisy's own regulator makes its 3.3 V). The diode stops the Daisy's micro-USB from back-feeding the USB-C port when both are plugged in. An AP2112K LDO makes +3V3 for the ESP32, the headphone amp and the pull-ups.
+- **Power.** USB-C VBUS goes through an SS14 Schottky to +5V, which feeds the Daisy VIN (about 4.6 V after the diode; the Daisy's own regulator makes its 3.3 V). The diode stops the Daisy's own USB-C from back-feeding the USB-C port when both are plugged in. An AP2112K LDO makes +3V3 for the ESP32, the headphone amp and the pull-ups.
 - **Guitar input.** About 1.1 MΩ input impedance, a C0G coupling cap (no microphonics), a BAV99 clamp and a CMOS op-amp with picoamp input bias. Gain is ×1; fit R12 for ×2. The tip is shorted to ground when nothing is plugged in.
 - **Headphone amp (TPA6138A2).** Wired from TI's datasheet (SLOS704B): inverting gain −1 with 10 kΩ / 10 kΩ, 100 pF across the feedback resistor (roll-off around 160 kHz), + inputs to ground, 2.2 µF input coupling, 1 µF flying cap, 2.2 µF on VSS, 2.2 µF + 10 µF on VDD behind a ferrite (TI recommends an LC filter in noise-sensitive designs). UVP is left open (internal pull-up). MUTE is active-low and pulled down, so the amp stays silent until the Daisy drives `HP_EN` high. The outputs are ground-referenced: no output capacitors and no pop.
 - **Plug detect.** The jack's tip switch pulls `HP_DET` low when nothing is plugged in; firmware should keep the amp muted then.
