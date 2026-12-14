@@ -12,7 +12,7 @@
 /* Called (from a Bluetooth task) whenever bt_audio_state() / bt_audio_codec() change. */
 typedef void (*bt_audio_changed_fn)(void);
 
-/* Called (from a Bluetooth task) when a phone finishes Classic pairing (or reconnecting) successfully. */
+/* Called (from a Bluetooth task) when a phone finishes Classic pairing successfully. */
 typedef void (*bt_audio_paired_fn)(void);
 
 /* After esp_bluedroid_enable(). name: the Classic device name (same as the BLE one). */

@@ -177,17 +177,10 @@ static void pairing_closed(void *arg)
     ESP_LOGI(TAG, "pairing window closed");
 }
 
-/* Bond counts when the window opened: a higher count later means a new phone paired. */
-static int leBondsAtOpen, btBondsAtOpen;
-
 static void hook_open_pairing(void *ctx, uint32_t seconds)
 {
     (void)ctx;
     esp_timer_stop(pairingTimer);
-    if (seconds) {
-        leBondsAtOpen = esp_ble_get_bond_device_num();
-        btBondsAtOpen = esp_bt_gap_get_bond_device_num();
-    }
     pairingOpen = seconds > 0;
     bt_audio_set_pairing(pairingOpen);   /* discoverable for music pairing too */
     if (seconds) esp_timer_start_once(pairingTimer, (uint64_t)seconds * 1000000ull);
@@ -197,17 +190,17 @@ static void hook_open_pairing(void *ctx, uint32_t seconds)
 
 static bool hook_pairing_open(void *ctx) { (void)ctx; return pairingOpen; }
 
-/* After a successful BLE or Classic authentication (BT task): if it stored a new bond, a phone has just
- * paired, so close the window now instead of waiting out the 60 s (the Daisy's LED stops blinking).
- * A bonded phone that only reconnects stores nothing new and leaves the window open. A phone paired
- * for music can still pair the app afterwards: see ESP_GAP_BLE_SEC_REQ_EVT. */
-static void close_pairing_if_new_bond(void)
+/* A phone paired, or connected (music, or the app's encrypted link), while the window was open (BT
+ * task): close it now instead of waiting out the 60 s, so the Daisy's LED stops blinking. Re-pairing
+ * a phone the amp already knows counts too. A phone paired for music can still pair the app
+ * afterwards, outside the window: see ESP_GAP_BLE_SEC_REQ_EVT. */
+static void close_pairing_window(const char *why)
 {
     if (!pairingOpen) return;
-    if (esp_ble_get_bond_device_num() <= leBondsAtOpen && esp_bt_gap_get_bond_device_num() <= btBondsAtOpen) return;
-    ESP_LOGI(TAG, "a new phone paired: closing the pairing window");
+    ESP_LOGI(TAG, "%s: closing the pairing window", why);
     hook_open_pairing(NULL, 0);
 }
+static void on_music_paired(void) { close_pairing_window("phone paired for music"); }
 static uint8_t hook_a2dp(void *ctx) { (void)ctx; return bt_audio_state(); }
 static uint8_t hook_a2dp_codec(void *ctx) { (void)ctx; return bt_audio_codec(); }
 static int8_t hook_rssi(void *ctx) { (void)ctx; return 0; }
@@ -352,7 +345,7 @@ static void gap_cb(esp_gap_ble_cb_event_t event, esp_ble_gap_cb_param_t *param)
     case ESP_GAP_BLE_AUTH_CMPL_EVT:
         if (param->ble_security.auth_cmpl.success) {
             ESP_LOGI(TAG, "link encrypted");
-            close_pairing_if_new_bond();
+            close_pairing_window("phone paired or connected over BLE");
         } else ESP_LOGW(TAG, "pairing failed (reason 0x%x)", param->ble_security.auth_cmpl.fail_reason);
         if (verifyPending) {
             verifyPending = false;
@@ -423,7 +416,11 @@ static void gatts_cb(esp_gatts_cb_event_t event, esp_gatt_if_t ifc, esp_ble_gatt
 }
 
 /* ------------------------------------------------------------------ bridge task */
-static void on_audio_changed(void) { post(EV_BT_INFO, NULL, 0); }
+static void on_audio_changed(void)
+{
+    if (bt_audio_state() > 0) close_pairing_window("phone connected for music");
+    post(EV_BT_INFO, NULL, 0);
+}
 
 static void bridge_task(void *arg)
 {
@@ -527,7 +524,7 @@ void app_main(void)
     esp_ble_gap_set_security_param(ESP_BLE_SM_SET_INIT_KEY, &initKey, 1);
     esp_ble_gap_set_security_param(ESP_BLE_SM_SET_RSP_KEY, &rspKey, 1);
 
-    bt_audio_init(devName, on_audio_changed, close_pairing_if_new_bond);   /* Bluetooth music (A2DP sink -> I2S to the Daisy) */
+    bt_audio_init(devName, on_audio_changed, on_music_paired);   /* Bluetooth music (A2DP sink -> I2S to the Daisy) */
 
     ESP_ERROR_CHECK(esp_ble_gap_register_callback(gap_cb));
     ESP_ERROR_CHECK(esp_ble_gatts_register_callback(gatts_cb));
