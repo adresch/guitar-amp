@@ -4,7 +4,7 @@ This is the contract between the three pieces of software:
 
 ```
  Phone / laptop app ──BLE──► ESP32 ──UART 921600──► Daisy (STM32H7)   ← owns all state
- Laptop app ─────────USB (vendor HID, phase 2)────► Daisy's own micro-USB
+ Laptop app ─────────USB (vendor HID, phase 2)────► Daisy's own USB-C
 ```
 
 Written for **Proto 1** (USB-powered, no battery, no microSD, one headphone/line jack). Fields for the battery and the microSD stay in the protocol so the full board ([kicad/full_board/](../kicad/full_board/README.md)) needs no protocol change; Proto 1 reports them as "not present" (§4.7).
@@ -49,7 +49,7 @@ GATT service `6E400001-B5A3-F393-E0A9-E50E24DCCA9E`. These are the Nordic UART U
 - Security: "just works" bonding (LE Secure Connections). Pairing is only accepted while the amp is in pairing mode (hold both preset buttons for 3 s), which also starts A2DP pairing.
 
 ### 1.4 USB (phase 2)
-On Proto 1 this is the Daisy's own micro-USB port (the carrier's USB-C only supplies power). A vendor-defined HID interface alongside the USB audio class, with 64-byte reports carrying the same frames with the BLE fragmentation header. Laptops reach it through WebHID in Chrome or Edge, and no driver is needed.
+On Proto 1 this is the Daisy's own USB-C port (the carrier's USB-C only supplies power). A vendor-defined HID interface alongside the USB audio class, with 64-byte reports carrying the same frames with the BLE fragmentation header. Laptops reach it through WebHID in Chrome or Edge, and no driver is needed.
 
 ---
 
@@ -254,7 +254,7 @@ Over Bluetooth Low Energy this gives roughly 5–20 KB/s, so a 40 KB capture tak
 | `0xE5` → | `ESP_FW_CHUNK` | Same as `FILE_CHUNK` |
 | `0xE6` → | `ESP_FW_END` | → `ACK`, then the ESP32 verifies, switches partitions and reboots |
 | `0xE7` ⇠ | `ESP_FW_PROGRESS` | Same as `FW_PROGRESS` (`target = 2`) |
-| `0xE8` → | `BT_PAIRING` | `on u8` — sent by the **Daisy** when both preset buttons are held for 3 s; the ESP32 opens pairing for 60 s |
+| `0xE8` → | `BT_PAIRING` | `on u8` — sent by the **Daisy** when both preset buttons are held for 3 s; the ESP32 opens pairing for 60 s, or until a new phone pairs |
 
 The ESP32 consumes every `0xE*` frame, whichever side it comes from, and answers it on that side. It also sends `BT_INFO` as an event (`seq = 0`) **to both sides** whenever the Bluetooth state changes, which is how the Daisy fills `STATUS.a2dp`.
 

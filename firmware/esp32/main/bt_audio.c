@@ -29,6 +29,7 @@ static volatile bool pairingOpen, mono;
 static volatile uint8_t state;      /* 0 off, 1 connected, 2 streaming */
 static volatile uint8_t codec;
 static bt_audio_changed_fn changed;
+static bt_audio_paired_fn paired;
 static uint32_t sampleRate = 44100;
 
 static void set_state(uint8_t s)
@@ -161,8 +162,10 @@ static void gap_cb(esp_bt_gap_cb_event_t event, esp_bt_gap_cb_param_t *p)
         break;
     }
     case ESP_BT_GAP_AUTH_CMPL_EVT:
-        if (p->auth_cmpl.stat == ESP_BT_STATUS_SUCCESS) ESP_LOGI(TAG, "music: paired with %s", p->auth_cmpl.device_name);
-        else ESP_LOGW(TAG, "music: pairing failed (%d)", p->auth_cmpl.stat);
+        if (p->auth_cmpl.stat == ESP_BT_STATUS_SUCCESS) {
+            ESP_LOGI(TAG, "music: paired with %s", p->auth_cmpl.device_name);
+            if (paired) paired();
+        } else ESP_LOGW(TAG, "music: pairing failed (%d)", p->auth_cmpl.stat);
         break;
     default:
         break;
@@ -189,9 +192,10 @@ void bt_audio_forget_all(void)
 uint8_t bt_audio_state(void) { return state; }
 uint8_t bt_audio_codec(void) { return codec; }
 
-void bt_audio_init(const char *name, bt_audio_changed_fn on_change)
+void bt_audio_init(const char *name, bt_audio_changed_fn on_change, bt_audio_paired_fn on_paired)
 {
     changed = on_change;
+    paired = on_paired;
     ring = xRingbufferCreate(RING_BYTES, RINGBUF_TYPE_BYTEBUF);
     i2s_setup();
     xTaskCreatePinnedToCore(i2s_task, "bt_i2s", 3072, NULL, configMAX_PRIORITIES - 3, NULL, 1);

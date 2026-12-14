@@ -45,7 +45,7 @@ The Daisy side is complete for everything below. This is implemented in the ESP3
 1. **Advertise** the BLE service and characteristics in protocol §1.3 and accept MTU up to 247.
 2. **Phone → Daisy:** reassemble BLE fragments into a frame, then COBS-encode it with a trailing `0x00` and write it to UART2 (IO17 → Daisy RX) at 921600 baud. Frames are at most 1030 bytes; a preset save is the largest common one at 529 bytes.
 3. **Daisy → phone:** split the UART stream on `0x00`, COBS-decode each frame, then send it as notifications with the 1-byte fragment header. A burst can be 4 frames at once: the response plus events.
-4. **Not forward** `0xE0–0xEF`. Answer them itself (`BT_GET_INFO`, `BT_SET_NAME`, `BT_FORGET_ALL`, `ESP_FW_*`), and handle `BT_PAIRING` from the Daisy by opening pairing for 60 s.
+4. **Not forward** `0xE0–0xEF`. Answer them itself (`BT_GET_INFO`, `BT_SET_NAME`, `BT_FORGET_ALL`, `ESP_FW_*`), and handle `BT_PAIRING` from the Daisy by opening pairing for 60 s (closed early once a new phone pairs).
 5. **Send `BT_INFO` as an event (`seq 0`)** to the Daisy at boot and whenever the Bluetooth state changes. Payload: `name[24] · a2dp · codec · rssi · fw[3]`, 30 bytes. The Daisy uses it for `STATUS.a2dp` and the ESP32 version in `HELLO_RESP`.
 6. **Never check CRCs or interpret frames.** The Daisy drops corrupt frames, and the app retries on timeout.
 
