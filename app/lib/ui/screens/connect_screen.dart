@@ -70,8 +70,10 @@ class _ConnectScreenState extends State<ConnectScreen> {
     final busy = c.state == LinkState.connecting;
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
+        child: MaxWidth(
+          maxWidth: 480,
+          child: Padding(
+            padding: const EdgeInsets.all(20),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             const Spacer(),
             Center(
@@ -87,7 +89,7 @@ class _ConnectScreenState extends State<ConnectScreen> {
             const SizedBox(height: 8),
             const Text('Turn the amp on and connect over Bluetooth. A new phone pairs while pairing mode is open: hold both preset buttons for 3 seconds.',
                 textAlign: TextAlign.center, style: TextStyle(color: Palette.muted)),
-            const Spacer(),
+            if (isWide(context)) const SizedBox(height: 40) else const Spacer(),
             if (busy) ...[
               LinearProgressIndicator(value: c.connectProgress, color: accent),
               const SizedBox(height: 8),
@@ -137,7 +139,9 @@ class _ConnectScreenState extends State<ConnectScreen> {
               onPressed: busy ? null : _demo,
               child: const Text('Try the demo amp'),
             ),
+            if (isWide(context)) const Spacer(),
           ]),
+          ),
         ),
       ),
     );

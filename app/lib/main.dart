@@ -68,6 +68,7 @@ class _HomeShellState extends State<HomeShell> {
       const LibraryScreen(),
       DeviceScreen(onDisconnect: c.disconnect),
     ];
+    if (isWide(context)) return _wide(context, c, pages);
     return Scaffold(
       body: SafeArea(child: pages[tab]),
       bottomNavigationBar: NavigationBar(
@@ -82,6 +83,46 @@ class _HomeShellState extends State<HomeShell> {
           NavigationDestination(icon: Icon(Icons.library_music_outlined), label: 'Library'),
           NavigationDestination(icon: Icon(Icons.settings_outlined), label: 'Device'),
         ],
+      ),
+    );
+  }
+
+  /// Computer layout: a navigation rail on the left. "Presets" and "Amp" become one page, with the
+  /// preset list as a fixed column next to the amp; the other pages are capped in width and centred.
+  Widget _wide(BuildContext context, AmpClient c, List<Widget> pages) {
+    final rail = tab == 0 ? 0 : tab - 1;   // rail: 0 Amp (with presets), 1 Tuner, 2 Library, 3 Device
+    final extended = MediaQuery.sizeOf(context).width >= 1280;
+    final Widget body = rail == 0
+        ? Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            SizedBox(width: 360, child: PresetsScreen(onOpened: () {})),
+            const VerticalDivider(width: 1, color: Palette.card),
+            Expanded(child: MaxWidth(maxWidth: 1000, child: Padding(padding: const EdgeInsets.only(top: 12), child: pages[1]))),
+          ])
+        : MaxWidth(maxWidth: 820, child: Padding(padding: const EdgeInsets.only(top: 12), child: pages[tab]));
+    return Scaffold(
+      body: SafeArea(
+        child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          NavigationRail(
+            backgroundColor: const Color(0xFF0C0B0A),
+            indicatorColor: c.accent.withValues(alpha: 0.2),
+            extended: extended,
+            minExtendedWidth: 200,
+            labelType: extended ? NavigationRailLabelType.none : NavigationRailLabelType.all,
+            leading: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              child: Icon(Icons.graphic_eq, color: c.accent, size: 28),
+            ),
+            selectedIndex: rail,
+            onDestinationSelected: (i) => setState(() => tab = i + 1),
+            destinations: const [
+              NavigationRailDestination(icon: Icon(Icons.tune), label: Text('Amp & presets')),
+              NavigationRailDestination(icon: Icon(Icons.music_note_outlined), label: Text('Tuner')),
+              NavigationRailDestination(icon: Icon(Icons.library_music_outlined), label: Text('Library')),
+              NavigationRailDestination(icon: Icon(Icons.settings_outlined), label: Text('Device')),
+            ],
+          ),
+          Expanded(child: body),
+        ]),
       ),
     );
   }

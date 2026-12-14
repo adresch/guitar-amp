@@ -86,7 +86,7 @@ class AmpPanel extends StatelessWidget {
           child: Column(children: [
             // grille + logo
             Container(
-              height: 132,
+              height: isWide(context) ? 190 : 132,
               decoration: BoxDecoration(color: skin.grilleColor, borderRadius: BorderRadius.circular(10)),
               clipBehavior: Clip.antiAlias,
               child: CustomPaint(

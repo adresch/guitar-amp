@@ -45,7 +45,7 @@ class CabScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Cab and mics')),
-      body: ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 24), children: [
+      body: ListView(padding: centredPadding(context, 820, const EdgeInsets.fromLTRB(16, 4, 16, 24)), children: [
         IrSelector(slot: slot),
         if (irOn)
           const Padding(

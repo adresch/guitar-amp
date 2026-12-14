@@ -5,6 +5,29 @@ import '../protocol/protocol.dart';
 import 'knob.dart';
 import 'skins.dart';
 
+/// Windows at least this wide (a computer, a tablet in landscape) get the desktop layout:
+/// a side rail instead of the bottom bar, and the preset list next to the amp.
+const double wideLayoutWidth = 1000;
+
+bool isWide(BuildContext context) => MediaQuery.sizeOf(context).width >= wideLayoutWidth;
+
+/// Centres [child] and keeps it from stretching past [maxWidth] on big screens.
+class MaxWidth extends StatelessWidget {
+  const MaxWidth({super.key, this.maxWidth = 960, required this.child});
+  final double maxWidth;
+  final Widget child;
+  @override
+  Widget build(BuildContext context) =>
+      Center(child: ConstrainedBox(constraints: BoxConstraints(maxWidth: maxWidth), child: child));
+}
+
+/// [base] padding, widened on the sides so a scrolling page's content stays [maxWidth] wide and centred.
+EdgeInsets centredPadding(BuildContext context, double maxWidth, EdgeInsets base) {
+  final extra = (MediaQuery.sizeOf(context).width - maxWidth) / 2;
+  if (extra <= 0) return base;
+  return base.copyWith(left: base.left + extra, right: base.right + extra);
+}
+
 class Palette {
   static const bg = Color(0xFF0F0E0C);
   static const card = Color(0xFF1B1916);

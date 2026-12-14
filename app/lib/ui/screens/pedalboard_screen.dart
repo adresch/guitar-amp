@@ -34,7 +34,7 @@ class _PedalboardScreenState extends State<PedalboardScreen> {
             TextButton(onPressed: () => showSaveSheet(context), child: Text('Save', style: TextStyle(color: c.accent))),
         ],
       ),
-      body: ListView(padding: const EdgeInsets.fromLTRB(14, 4, 14, 24), children: [
+      body: ListView(padding: centredPadding(context, 1200, const EdgeInsets.fromLTRB(14, 4, 14, 24)), children: [
         Row(children: [
           const Text('IN', style: TextStyle(color: Palette.faint, fontSize: 11, fontWeight: FontWeight.w700)),
           const SizedBox(width: 8),
@@ -51,7 +51,7 @@ class _PedalboardScreenState extends State<PedalboardScreen> {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(color: const Color(0xFF1A1816), borderRadius: BorderRadius.circular(16)),
           child: GridView.count(
-            crossAxisCount: 4,
+            crossAxisCount: isWide(context) ? 8 : 4,   // a computer shows the whole chain in one row
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             mainAxisSpacing: 10,
