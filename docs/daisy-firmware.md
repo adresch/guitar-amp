@@ -45,7 +45,7 @@ The Daisy side is complete for everything below. This is implemented in the ESP3
 1. **Advertise** the BLE service and characteristics in protocol §1.3 and accept MTU up to 247.
 2. **Phone → Daisy:** reassemble BLE fragments into a frame, then COBS-encode it with a trailing `0x00` and write it to UART2 (IO17 → Daisy RX) at 921600 baud. Frames are at most 1030 bytes; a preset save is the largest common one at 529 bytes.
 3. **Daisy → phone:** split the UART stream on `0x00`, COBS-decode each frame, then send it as notifications with the 1-byte fragment header. A burst can be 4 frames at once: the response plus events.
-4. **Not forward** `0xE0–0xEF`. Answer them itself (`BT_GET_INFO`, `BT_SET_NAME`, `BT_FORGET_ALL`, `ESP_FW_*`), and handle `BT_PAIRING` from the Daisy by opening pairing for 60 s (closed early once a new phone pairs).
+4. **Not forward** `0xE0–0xEF`. Answer them itself (`BT_GET_INFO`, `BT_SET_NAME`, `BT_FORGET_ALL`, `ESP_FW_*`), and handle `BT_PAIRING` from the Daisy by opening pairing for 60 s (closed early once a phone pairs or connects).
 5. **Send `BT_INFO` as an event (`seq 0`)** to the Daisy at boot and whenever the Bluetooth state changes. Payload: `name[24] · a2dp · codec · rssi · fw[3]`, 30 bytes. The Daisy uses it for `STATUS.a2dp` and the ESP32 version in `HELLO_RESP`.
 6. **Never check CRCs or interpret frames.** The Daisy drops corrupt frames, and the app retries on timeout.
 
@@ -114,13 +114,14 @@ The Cab block plays an uploaded impulse response when its `ir` parameter holds t
 python firmware/tools/amp_usb.py ir-upload COM8 my_cab.wav --slot 3   # upload and select in slot 3
 python firmware/tools/amp_usb.py files COM8
 python firmware/tools/amp_usb.py delete COM8 2a3906
+python firmware/tools/amp_usb.py esp-flash COM8 firmware/esp32/build/pocket_amp_esp32.bin   # update the ESP32 through the Daisy
 ```
 
 ## Robustness
 - **ESP32 resets:** when the ESP32 resets, its UART line glitches. libDaisy then leaves an interrupt firing forever: the UART IDLE flag is only cleared in listener mode, and a DMA interrupt that arrives while the listener restarts is ignored without being cleared. Audio kept playing, but the main loop, USB and the app link stopped. The firmware puts a guard in front of the USART1 interrupt (a RAM copy of the vector table), restarts the UART listener with its DMA interrupt masked, and logs `uart restarts`.
 - **Hang detector:** TIM7, alone at the highest interrupt priority, resets the Daisy if the main loop stops for 5 s. It records what was running (16 PC samples, the interrupt number, audio callback and per-block cycle counts), and the next boot prints this with the crash report.
 
-[remote_flash.sh](../firmware/tools/remote_flash.sh) uses these to flash the Daisy and the ESP32 with no buttons: `firmware/tools/remote_flash.sh both COM8 COM3`.
+[remote_flash.sh](../firmware/tools/remote_flash.sh) uses these to flash the Daisy and the ESP32 with no buttons: `firmware/tools/remote_flash.sh both` (ports found automatically, or `both COM8 COM3`), or `remote_flash.sh esp-usb` to update the ESP32 through the Daisy alone. `amp_usb.py` and `dual_log.py` also take `auto` as the port.
 
 ## Factory presets
 | # | Name | Chain |

@@ -241,7 +241,7 @@ Over Bluetooth Low Energy this gives roughly 5–20 KB/s, so a 40 KB capture tak
 | `0x83` ⇠ | `FW_PROGRESS` | `target u8 · stage u8 (1 receiving, 2 verifying, 3 installing, 4 done, 255 failed) · pct u8` |
 
 - **Daisy:** the image is staged in the second half of the QSPI flash. A small bootloader copies it into place after reboot and keeps the old image if the SHA-256 doesn't match.
-- **ESP32:** updated by the ESP32 itself (§4.10), not through the Daisy. On this board the ESP32's ROM bootloader listens only on UART0, which goes to the J4 header rather than the Daisy, so the Daisy can't flash it. The ESP32 firmware therefore uses the standard ESP-IDF OTA scheme: two app partitions in its 4 MB flash, the new image written to the inactive one, then a reboot. Bluetooth drops during the reboot, so the app shows "Reconnecting…" and waits for the ESP32 to come back. A failed image rolls back automatically.
+- **ESP32:** updated by the ESP32 itself (§4.10). On this board the ESP32's ROM bootloader listens only on UART0, which goes to the J4 header rather than the Daisy, so the Daisy can't flash a blank ESP32. It can pass an update through to the running ESP32 firmware, though: `0xE*` frames that reach the Daisy over USB go to the ESP32 unchanged, and the ESP32's replies (`ACK`, `BT_INFO` with a seq, `ESP_FW_PROGRESS`) come back to USB (`firmware/tools/amp_usb.py esp-flash`). The ESP32 firmware therefore uses the standard ESP-IDF OTA scheme: two app partitions in its 4 MB flash, the new image written to the inactive one, then a reboot. Bluetooth drops during the reboot, so the app shows "Reconnecting…" and waits for the ESP32 to come back. A failed image rolls back automatically.
 
 ### 4.10 ESP32-local messages (handled by the ESP32, not forwarded)
 | Type | Name | Payload |
@@ -254,7 +254,7 @@ Over Bluetooth Low Energy this gives roughly 5–20 KB/s, so a 40 KB capture tak
 | `0xE5` → | `ESP_FW_CHUNK` | Same as `FILE_CHUNK` |
 | `0xE6` → | `ESP_FW_END` | → `ACK`, then the ESP32 verifies, switches partitions and reboots |
 | `0xE7` ⇠ | `ESP_FW_PROGRESS` | Same as `FW_PROGRESS` (`target = 2`) |
-| `0xE8` → | `BT_PAIRING` | `on u8` — sent by the **Daisy** when both preset buttons are held for 3 s; the ESP32 opens pairing for 60 s, or until a new phone pairs |
+| `0xE8` → | `BT_PAIRING` | `on u8` — sent by the **Daisy** when both preset buttons are held for 3 s; the ESP32 opens pairing for 60 s, or until a phone pairs or connects |
 
 The ESP32 consumes every `0xE*` frame, whichever side it comes from, and answers it on that side. It also sends `BT_INFO` as an event (`seq = 0`) **to both sides** whenever the Bluetooth state changes, which is how the Daisy fills `STATUS.a2dp`.
 

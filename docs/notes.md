@@ -23,6 +23,16 @@ Ideas agreed on but not started yet.
 
 **Later:** flash the Daisy firmware from the web page through its DFU bootloader (WebUSB), as Betaflight does, so users can update the amp with no tools installed.
 
+## Next revision: flash the ESP32 through the Daisy (UART0 pass-through)
+
+**Problem on Proto 1:** the ESP32's ROM bootloader only listens on UART0 (TX0 = IO1, RX0 = IO3), and that goes to the J4 header only. The Daisy is wired to UART2 (IO16/IO17), which only the running ESP32 firmware uses. So the Daisy can update a working ESP32 (`amp_usb.py esp-flash`, through the firmware's own update code), but a blank or broken ESP32 still needs a USB-serial adapter on J4.
+
+**Change for the next carrier:** also wire the ESP32's UART0 to the Daisy, on two free pins with a hardware UART (for example D0–D6, which are unused on Proto 1; pick a pair that maps to a USART/UART on the H750, or on the H723 for the brain module).
+- The Daisy already drives `ESP_EN` (open-drain reset) and `ESP_IO0` (boot strap), so it can put the ESP32 into download mode itself.
+- Daisy firmware: a "bridge" mode that turns its USB serial port into a plain serial link to UART0 (baud rate set by the computer), so `esptool` / `idf.py flash` work through the Daisy's USB like through any USB-serial adapter.
+- Keep J4 (or test pads) as a fallback, with 1 kΩ series resistors on the Daisy's TX0/RX0 lines so an adapter on J4 can override them without fighting the Daisy.
+- Result: first flashes, recovery of a broken ESP32 and updates all go through the one USB cable, with no adapter and no buttons.
+
 ## Battery for the next revision: two 18650 cells in parallel (1S2P)
 
 **Decision:** two cells in parallel, not in series. The energy is the same either way (about 22–25 Wh with 3.4–3.5 Ah cells), but parallel is simpler, cheaper and safer:

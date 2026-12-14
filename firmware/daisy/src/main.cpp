@@ -368,7 +368,8 @@ void LogFrame(void*, bool rx, const uint8_t* f, size_t len)
     if (len < PA_FRAME_OVERHEAD) return;
     const uint8_t type = f[0];
     // Skip the chatty ones: meters, tuner data and the knob stream would flood the port.
-    if (type == PA_LEVEL_METER || type == PA_TUNER_DATA || type == PA_SET_PARAM || type == PA_PARAM_CHANGED) return;
+    if (type == PA_LEVEL_METER || type == PA_TUNER_DATA || type == PA_SET_PARAM || type == PA_PARAM_CHANGED ||
+        type == PA_ESP_FW_CHUNK) return;
     const unsigned plen = unsigned(f[2] | (f[3] << 8));
     if (type == PA_ACK && plen >= 1)
         ulog.Printf("%6lu %s %s seq=%u status=%u", System::GetNow(), rx ? "ESP>" : ">ESP", MsgName(type), f[1], f[4]);
@@ -455,6 +456,7 @@ int main()
     MakeSerial(info.serial);
     server.Init(&engine, info);
     espLink.Init(&server, UartWrite, nullptr);
+    server.SetEspTransport(espLink.Transport());   // USB -> ESP32 pass-through (ESP32 updates)
 #if PA_USB_LOG
     espLink.SetTap(LogFrame, nullptr);
 #endif

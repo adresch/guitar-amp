@@ -21,6 +21,10 @@ public:
     void Init(Engine* engine, const DeviceInfo& info);
     int AddTransport(SendFn fn, void* ctx);                     // returns its id
     void OnFrame(int transport, const uint8_t* buf, size_t len);
+    // The transport that leads to the ESP32 (the UART). ESP32-local messages (0xE*) arriving on any
+    // other transport (USB) are passed through to it unchanged, and its answers come back: this is
+    // how a computer updates the ESP32 firmware through the Daisy's USB port (tools/amp_usb.py esp-flash).
+    void SetEspTransport(int t) { espT_ = t; }
     void Poll(uint32_t nowMs);                                  // periodic events
 
     // Files (§4.8). onChange runs on the main loop after a file is stored (added) or deleted.
@@ -56,6 +60,10 @@ private:
 
     pa_status_msg_t status_ = {}, lastSent_ = {};
     uint8_t espFw_[3] = {0, 0, 0};
+    int espT_ = -1;               // transport to the ESP32
+    int proxyT_ = -1;             // transport whose ESP32-local requests were passed through last
+    uint32_t proxyMs_ = 0;        // when (answers go back to it for kProxyMs after that)
+    static constexpr uint32_t kProxyMs = 30000;   // ESP_FW_BEGIN erases the update slot first: seconds
     bool btPairing_ = false;
     uint32_t lastStatusMs_ = 0, lastTunerMs_ = 0, lastMeterMs_ = 0, nowMs_ = 0;
     uint8_t mySeq_ = 0;

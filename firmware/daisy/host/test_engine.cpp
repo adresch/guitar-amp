@@ -294,6 +294,43 @@ int main()
         CHECK(dn && pa_frame_parse(dec, dn, &f) == PA_OK && f.type == PA_ACK && f.seq == 77 && f.payload[0] == PA_OK);
     }
 
+    {
+        // ---- USB -> ESP32 pass-through: 0xE* requests from USB go to the ESP32 unchanged, and its
+        //      replies (ACK, BT_INFO with a seq, ESP_FW_PROGRESS) come back to USB
+        MemStorage st;
+        Rig rig(&st);
+        const int tEsp = rig.tApp, tUsb = rig.tOther;   // here transport 0 plays the ESP32's UART
+        rig.server.SetEspTransport(tEsp);
+        uint8_t begin[36] = {0x00, 0x10, 0x00, 0x00};   // size 4096, sha all zero
+        uint8_t fr[PA_MAX_FRAME];
+        size_t n = pa_frame_build(fr, sizeof fr, PA_ESP_FW_BEGIN, 41, begin, sizeof begin);
+        rig.app.Clear(); rig.other.Clear();
+        rig.server.OnFrame(tUsb, fr, n);
+        CHECK(rig.app.frames.size() == 1 && rig.app.frames[0] == std::vector<uint8_t>(fr, fr + n));
+        CHECK(rig.other.frames.empty());                 // the Daisy doesn't answer it itself
+        // the ESP32's ACK and progress event go back to USB
+        uint8_t ack[3] = {PA_OK, 0xFC, 0x03};
+        n = pa_frame_build(fr, sizeof fr, PA_ACK, 41, ack, 3);
+        rig.server.OnFrame(tEsp, fr, n);
+        uint8_t prog[3] = {2, 1, 0};
+        n = pa_frame_build(fr, sizeof fr, PA_ESP_FW_PROGRESS, 0, prog, 3);
+        rig.server.OnFrame(tEsp, fr, n);
+        pa_frame_t f;
+        CHECK(rig.other.Find(PA_ACK, f) && f.seq == 41 && f.payload[0] == PA_OK);
+        CHECK(rig.other.Find(PA_ESP_FW_PROGRESS, f));
+        // a BT_INFO event (seq 0) is not a reply: the Daisy uses it but doesn't forward it
+        rig.other.Clear();
+        uint8_t bt[31] = {};
+        n = pa_frame_build(fr, sizeof fr, PA_BT_INFO, 0, bt, 31);
+        rig.server.OnFrame(tEsp, fr, n);
+        CHECK(rig.other.frames.empty());
+        // without an ESP32 transport set, 0xE* from USB is still refused as before
+        Rig rig2(&st);
+        n = pa_frame_build(fr, sizeof fr, PA_ESP_FW_BEGIN, 7, begin, sizeof begin);
+        rig2.server.OnFrame(rig2.tOther, fr, n);
+        CHECK(rig2.other.Find(PA_ACK, f) && f.payload[0] == PA_ERR_UNKNOWN_TYPE);
+    }
+
     printf(fails ? "%d of %d checks FAILED\n" : "all %d engine/protocol checks passed\n", fails ? fails : checks, checks);
     return fails != 0;
 }

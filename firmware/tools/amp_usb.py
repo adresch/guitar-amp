@@ -6,10 +6,18 @@
                                                  the Cab block in slot N (1-8) of the edit buffer
   amp_usb.py files COM8                          list the files on the amp
   amp_usb.py delete COM8 ID                      delete a file (ID in hex, as listed)
+  amp_usb.py esp-flash COM8 pocket_amp_esp32.bin update the ESP32 firmware through the Daisy
+                                                 (needs Daisy firmware with the pass-through and a
+                                                 running ESP32 firmware; J4 is still the way to
+                                                 flash a blank or broken ESP32)
 
-Needs pyserial. The amp keeps printing its log on the same port; it is shown with -v.
+PORT is the Daisy's serial port (COM8, /dev/cu.usbmodem...), or "auto" to find it.
+Needs pyserial: `pip install pyserial`, or run it with ESP-IDF's Python, which has it
+(~/.espressif/python_env/idf6.1_py3.12_env/bin/python). The amp keeps printing its log on the same
+port; it is shown with -v.
 """
 import argparse
+import hashlib
 import math
 import struct
 import sys
@@ -114,6 +122,8 @@ def file_id(data):
 
 FILE_LIST, FILE_LIST_RESP, FILE_BEGIN, FILE_CHUNK, FILE_END, FILE_DELETE, FILE_ADDED = range(0x70, 0x77)
 SET_PARAM, ACK = 0x30, 0x7F
+BT_GET_INFO, BT_INFO, ESP_FW_BEGIN, ESP_FW_CHUNK, ESP_FW_END = 0xE0, 0xE1, 0xE4, 0xE5, 0xE6
+OTA_ACK_EVERY = 8   # the ESP32 ACKs every 8th chunk (pa_bridge.h PA_OTA_ACK_EVERY)
 STATUS = {0: 'OK', 1: 'BAD_FRAME', 2: 'UNKNOWN_TYPE', 3: 'BAD_ARG', 4: 'BUSY', 5: 'NOT_FOUND',
           6: 'CPU_LIMIT', 7: 'STORAGE_FULL', 8: 'STORAGE', 9: 'CRC_MISMATCH', 10: 'WRONG_STATE',
           11: 'VERSION_MISMATCH'}
@@ -160,9 +170,29 @@ def cobs_decode(b):
     return bytes(out)
 
 
+# Port names differ per computer (COM8 on Windows, /dev/cu.usbmodem... on a Mac): "auto" picks the
+# Daisy (STMicro USB ID) or a USB-serial adapter on J4 (FTDI, CP210x, CH340) by its USB vendor ID.
+DAISY_VIDS, ADAPTER_VIDS = (0x0483,), (0x0403, 0x10C4, 0x1A86)
+
+
+def find_port(name, vids, what):
+    if name != 'auto':
+        return name
+    from serial.tools import list_ports
+    found = [p.device for p in list_ports.comports() if p.vid in vids]
+    if not found:
+        raise SystemExit(f'no {what} found: plug it in, or give its port name instead of "auto"')
+    return found[0]
+
+
 class Amp:
     def __init__(self, port, verbose=False):
-        import serial
+        try:
+            import serial
+        except ImportError:
+            raise SystemExit('pyserial is missing: pip install pyserial, or run this with ESP-IDF\'s Python '
+                             '(~/.espressif/python_env/idf6.1_py3.12_env/bin/python)')
+        port = find_port(port, DAISY_VIDS, 'Daisy')
         self.s = serial.Serial(port, 115200, timeout=0.05)
         self.verbose = verbose
         self.buf, self.in_frame, self.text = bytearray(), False, bytearray()
@@ -269,6 +299,45 @@ class Amp:
             raise RuntimeError('FILE_END: ' + STATUS.get(st, str(st)))
         return file_id(data)
 
+    def esp_info(self, timeout=2.0):
+        """(name, firmware version) of the ESP32, asked through the Daisy, or None."""
+        seq = self.send(BT_GET_INFO)
+        t, p = self.wait(seq, timeout, (BT_INFO,))
+        if t is None or len(p) < 30:
+            return None
+        return p[:24].split(b'\0')[0].decode(errors='replace'), '.'.join(str(v) for v in p[27:30])
+
+    def esp_flash(self, image, chunk=512):
+        """ESP32 OTA update over the Daisy's pass-through (docs/protocol.md 4.10)."""
+        # BEGIN erases the ESP32's update slot first, which takes several seconds: no retry, it would restart.
+        st, maxchunk = self.request(ESP_FW_BEGIN, struct.pack('<I', len(image)) + hashlib.sha256(image).digest(),
+                                    timeout=30.0, retries=0)
+        if st != 0:
+            raise RuntimeError('ESP_FW_BEGIN: ' + STATUS.get(st, str(st)))
+        chunk = min(chunk, maxchunk or chunk)   # 512 B: an 8-chunk window fits the Daisy's and ESP32's buffers
+        offsets = list(range(0, len(image), chunk))
+        t0 = time.time()
+        for w in range(0, len(offsets), OTA_ACK_EVERY):
+            window = offsets[w:w + OTA_ACK_EVERY]
+            for attempt in range(4):
+                seqs = [self.send(ESP_FW_CHUNK, struct.pack('<I', o) + image[o:o + chunk]) for o in window]
+                if len(window) < OTA_ACK_EVERY:   # the last, partial window has no ACK: END checks it
+                    st = 0
+                    break
+                st, _ = self.ack(seqs[-1], 3.0)   # a resent chunk that was already written is ignored
+                if st == 0:
+                    break
+                if st is not None:
+                    raise RuntimeError('ESP_FW_CHUNK: ' + STATUS.get(st, str(st)) + ' (start again)')
+            else:
+                raise TimeoutError('chunks not acknowledged')
+            done = min(len(image), (w + OTA_ACK_EVERY) * chunk)
+            print(f'\r  {done}/{len(image)} bytes  {100 * done // len(image)} %', end='', flush=True)
+        st, _ = self.request(ESP_FW_END, timeout=20.0, retries=0)   # the ESP32 checks the SHA-256 first
+        print(f'  ({time.time() - t0:.1f} s)')
+        if st != 0:
+            raise RuntimeError('ESP_FW_END: ' + STATUS.get(st, str(st)))
+
     def set_param(self, slot, param, value):
         self.send(SET_PARAM, struct.pack('<BBf', slot, param, value))
 
@@ -283,6 +352,7 @@ def main():
     c.add_argument('--name', help='name shown in the app (default: the file name)')
     c = sub.add_parser('files'); c.add_argument('port')
     c = sub.add_parser('delete'); c.add_argument('port'); c.add_argument('id')
+    c = sub.add_parser('esp-flash'); c.add_argument('port'); c.add_argument('bin', help='ESP-IDF app image (build/pocket_amp_esp32.bin)')
     a = ap.parse_args()
 
     if a.cmd == 'ir-convert':
@@ -302,6 +372,22 @@ def main():
         elif a.cmd == 'delete':
             st, _ = amp.request(FILE_DELETE, struct.pack('<I', int(a.id, 16)))
             print('deleted' if st == 0 else 'error: ' + STATUS.get(st, str(st)))
+        elif a.cmd == 'esp-flash':
+            image = open(a.bin, 'rb').read()
+            if not image or image[0] != 0xE9:
+                raise SystemExit(f'{a.bin} is not an ESP32 app image (expected build/pocket_amp_esp32.bin)')
+            before = amp.esp_info()
+            if before is None:
+                raise SystemExit('no answer from the ESP32 through the Daisy: is the Daisy firmware new enough '
+                                 '(USB pass-through), and is the ESP32 running?')
+            print(f'ESP32 "{before[0]}" firmware {before[1]}: sending {len(image)} bytes')
+            amp.esp_flash(image)
+            print('verified; the ESP32 is rebooting into the new firmware')
+            after, t_end = None, time.time() + 20
+            time.sleep(3)
+            while after is None and time.time() < t_end:
+                after = amp.esp_info(1.0)
+            print(f'ESP32 back: firmware {after[1]}' if after else 'the ESP32 did not answer within 20 s')
         elif a.cmd == 'ir-upload':
             data = open(a.file, 'rb').read()
             if data[:4] != b'PAIR':

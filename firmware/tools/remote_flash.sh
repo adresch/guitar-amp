@@ -1,19 +1,56 @@
 #!/usr/bin/env bash
-# Flash the Daisy and/or the ESP32 without pressing any buttons.
+# Flash the Daisy and/or the ESP32 without pressing any buttons. Works on macOS, Linux and Windows
+# (Git Bash).
 #
+#   firmware/tools/remote_flash.sh daisy   [DAISY_PORT]             Daisy over its USB (DFU)
+#   firmware/tools/remote_flash.sh esp-usb [DAISY_PORT]             ESP32 through the Daisy's USB:
+#                                                                   no adapter on J4 (needs a running
+#                                                                   ESP32 firmware)
+#   firmware/tools/remote_flash.sh esp     [DAISY_PORT] [ESP_PORT]  ESP32 through an adapter on J4,
+#                                                                   the Daisy resets it into download mode
+#   firmware/tools/remote_flash.sh both    [DAISY_PORT] [ESP_PORT]  ESP32 (J4) first, then the Daisy
+#
+# Ports default to "auto": the Daisy and a USB-serial adapter (FTDI, CP210x, CH340) are found by their
+# USB IDs. Give them by name otherwise (COM8, /dev/cu.usbmodem..., /dev/cu.usbserial-...).
 # Needs a Daisy already running firmware with the USB serial commands (main.cpp: dfu / esp-boot /
-# esp-run), the Daisy's micro-USB plugged in, and for the ESP32 the USB-serial adapter on J4.
-#
-#   firmware/tools/remote_flash.sh daisy COM8
-#   firmware/tools/remote_flash.sh esp   COM8 COM3
-#   firmware/tools/remote_flash.sh both  COM8 COM3     (ESP32 first: it needs the Daisy running)
-#
-# Run from Git Bash with the Arm toolchain, make and dfu-util on PATH (see docs/daisy-firmware.md).
+# esp-run), the Arm toolchain, make and dfu-util (see docs/daisy-firmware.md), and the ESP-IDF build in
+# firmware/esp32/build for the ESP32 modes.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 fw="$(cd "$here/.." && pwd)"
-PY="${PY:-/c/Espressif/tools/python/v6.1.1/venv/Scripts/python.exe}"
-what="${1:?daisy|esp|both}"; daisy_port="${2:?Daisy USB serial port, e.g. COM8}"; esp_port="${3:-COM3}"
+
+# Python with pyserial and esptool: ESP-IDF's own (Windows or macOS/Linux layout), else python3.
+if [ -z "${PY:-}" ]; then
+    for c in /c/Espressif/tools/python/v6.1.1/venv/Scripts/python.exe "$HOME"/.espressif/python_env/idf6.1_*_env/bin/python; do
+        if [ -x "$c" ]; then PY="$c"; break; fi
+    done
+    PY="${PY:-python3}"
+fi
+# Arm toolchain: use the one in ~/toolchains if it isn't on PATH already (docs/daisy-firmware.md).
+if ! command -v arm-none-eabi-gcc >/dev/null 2>&1; then
+    for d in "$HOME"/toolchains/arm-gnu-toolchain-*/bin; do
+        if [ -x "$d/arm-none-eabi-gcc" ]; then PATH="$d:$PATH"; break; fi
+    done
+fi
+
+port() {   # port NAME|auto daisy|adapter -> device name
+    [ "$1" != auto ] && { echo "$1"; return; }
+    "$PY" -I - "$2" <<'EOF'
+import sys
+from serial.tools import list_ports
+vids = {"daisy": (0x0483,), "adapter": (0x0403, 0x10C4, 0x1A86)}[sys.argv[1]]
+found = [p.device for p in list_ports.comports() if p.vid in vids]
+if not found:
+    sys.exit("no %s found: plug it in or give its port name" % ("Daisy" if sys.argv[1] == "daisy" else "USB-serial adapter"))
+print(found[0])
+EOF
+}
+
+what="${1:?daisy|esp-usb|esp|both}"
+daisy_port="$(port "${2:-auto}" daisy)"
+esp_port=""
+if [ "$what" = esp ] || [ "$what" = both ]; then esp_port="$(port "${3:-auto}" adapter)"; fi
+echo "== Daisy on $daisy_port${esp_port:+, ESP32 adapter on $esp_port}"
 
 send() {   # send one command line to the Daisy and echo what it answers for a moment
     "$PY" -I - "$daisy_port" "$1" <<'EOF'
@@ -38,6 +75,11 @@ flash_esp() {
     send esp-run
 }
 
+flash_esp_usb() {
+    echo "== ESP32: update through the Daisy's USB"
+    "$PY" -I "$here/amp_usb.py" esp-flash "$daisy_port" "$fw/esp32/build/pocket_amp_esp32.bin"
+}
+
 flash_daisy() {
     echo "== Daisy: reboot into its bootloader"
     send dfu || true          # the port vanishes as the Daisy reboots
@@ -57,7 +99,8 @@ flash_daisy() {
 case "$what" in
     daisy) flash_daisy ;;
     esp)   flash_esp ;;
+    esp-usb) flash_esp_usb ;;
     both)  flash_esp; flash_daisy ;;
-    *) echo "usage: $0 daisy|esp|both DAISY_PORT [ESP_PORT]"; exit 2 ;;
+    *) echo "usage: $0 daisy|esp-usb|esp|both [DAISY_PORT] [ESP_PORT]"; exit 2 ;;
 esac
 echo "== done"

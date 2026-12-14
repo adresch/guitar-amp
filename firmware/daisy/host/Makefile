@@ -4,7 +4,7 @@
 CXX ?= c++
 CXXFLAGS = -std=c++17 -O2 -Wall -Wextra -Wno-unused-parameter
 CORE = ../core/blocks.cpp ../core/catalog.cpp ../core/chain.cpp ../core/presets.cpp \
-       ../core/engine.cpp ../core/tuner.cpp ../core/protocol_server.cpp
+       ../core/engine.cpp ../core/tuner.cpp ../core/protocol_server.cpp ../core/ir.cpp ../core/file_store.cpp
 BUILD ?= build
 
 all: test

@@ -275,6 +275,19 @@ void ProtocolServer::OnFrame(int t, const uint8_t* buf, size_t len)
     const uint8_t seq = f.seq;
     auto need = [&](uint16_t k) { if (n < k) { Ack(t, seq, PA_ERR_BAD_ARG); return false; } return true; };
 
+    // Pass-through to the ESP32 (see SetEspTransport). BT_INFO is the ESP32's own event, not a request.
+    if (espT_ >= 0 && t != espT_ && t < txCount_ && pa_is_esp_local(f.type) && f.type != PA_BT_INFO) {
+        proxyT_ = t;
+        proxyMs_ = nowMs_;
+        tx_[espT_].fn(tx_[espT_].ctx, buf, len);
+        return;
+    }
+    // ...and the ESP32's answers back: ACKs and BT_INFO with a sequence number (replies, not events)
+    // and update progress. The Daisy still handles them below (its own ACKs are ignored anyway).
+    if (t == espT_ && proxyT_ >= 0 && nowMs_ - proxyMs_ < kProxyMs &&
+        (f.type == PA_ESP_FW_PROGRESS || (seq != 0 && (f.type == PA_ACK || f.type == PA_BT_INFO))))
+        tx_[proxyT_].fn(tx_[proxyT_].ctx, buf, len);
+
     switch (f.type) {
     case PA_HELLO: {
         if (!need(2)) return;

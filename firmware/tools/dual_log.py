@@ -2,6 +2,7 @@
 """Show the Daisy's USB log and the ESP32's UART log side by side, with one clock.
 
     python dual_log.py [--daisy COM6] [--esp COM3] [--seconds 120] [--out both.log]
+Ports default to "auto": the Daisy and a USB-serial adapter on J4 are found by their USB IDs.
 
 Daisy: its micro-USB serial port (firmware built with PA_USB_LOG=1, the default).
 ESP32: a 3.3 V USB-serial adapter on J4 (115200 baud). Leave either port out with "-".
@@ -14,6 +15,21 @@ import threading
 import time
 
 import serial
+
+# Port names differ per computer (COM8 on Windows, /dev/cu.usbmodem... on a Mac): "auto" picks the
+# Daisy (STMicro USB ID) or a USB-serial adapter on J4 (FTDI, CP210x, CH340) by its USB vendor ID.
+DAISY_VIDS, ADAPTER_VIDS = (0x0483,), (0x0403, 0x10C4, 0x1A86)
+
+
+def find_port(name, vids, what):
+    if name != 'auto':
+        return name
+    from serial.tools import list_ports
+    found = [p.device for p in list_ports.comports() if p.vid in vids]
+    if not found:
+        raise SystemExit(f'no {what} found: plug it in, or give its port name instead of "auto"')
+    return found[0]
+
 
 ANSI = re.compile(rb"\x1b\[[0-9;]*m")
 lock = threading.Lock()
@@ -53,15 +69,21 @@ def emit(out, name, text):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--daisy", default="COM6")
-    ap.add_argument("--esp", default="COM3")
+    ap.add_argument("--daisy", default="auto")
+    ap.add_argument("--esp", default="auto")
     ap.add_argument("--seconds", type=float, default=120)
     ap.add_argument("--out")
     a = ap.parse_args()
     out = open(a.out, "w", encoding="utf-8") if a.out else None
     stop = threading.Event()
     threads = []
-    for name, port, baud in (("DAISY", a.daisy, 115200), ("ESP32", a.esp, 115200)):
+    for name, port, baud, vids in (("DAISY", a.daisy, 115200, DAISY_VIDS), ("ESP32", a.esp, 115200, ADAPTER_VIDS)):
+        if port == "auto":   # with auto, show whichever of the two is plugged in
+            try:
+                port = find_port(port, vids, name)
+            except SystemExit as e:
+                print(f"{name}: {e}")
+                continue
         if port != "-":
             th = threading.Thread(target=reader, args=(name, port, baud, stop, out), daemon=True)
             th.start()

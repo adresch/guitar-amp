@@ -29,7 +29,7 @@ The ESP32 connects the phone app to the Daisy. It is a Bluetooth Low Energy (BLE
 ### Pairing and security
 - **"Just works" pairing:** the amp has no screen, so there's no PIN to show. LE Secure Connections with bonding are used, and the characteristics require encryption.
 - **New phones can only pair** during the 60 s after both preset buttons are held for 3 s. The Daisy sends `BT_PAIRING`, the ESP32 opens the window, and a phone that's already bonded reconnects at any time.
-- **The window closes as soon as a new phone pairs** (BLE or music), so the Daisy's LED stops blinking right away. A bonded phone that only reconnects doesn't close it. Pair for music first: a music-paired phone can then pair the app outside the window, but a phone that paired the app first needs another 3 s button hold to pair for music.
+- **The window closes as soon as a phone pairs or connects** while it's open (music, or the app's encrypted BLE link; re-pairing a phone the amp already knows counts too), so the Daisy's LED stops blinking right away. A paired phone that reconnects for music on its own right after the window opens closes it too, so turn Bluetooth off on that phone if you're pairing a second one. Pair for music first: a music-paired phone can then pair the app outside the window, but a phone that paired the app first needs another 3 s button hold to pair for music.
 - **The window check needs the phone to start pairing.** Bluedroid raises `ESP_GAP_BLE_SEC_REQ_EVT` (where the window is checked) only for a Pairing Request from the phone, not for pairing the ESP32 starts with `esp_ble_set_encryption()`. So the ESP32 requests security on connect only while the window is open. Otherwise the phone's first write gets "insufficient encryption/authentication": a bonded phone re-encrypts with its stored key, and a new phone starts pairing, which is refused.
 - **During development**, switch this off in `idf.py menuconfig` → Pocket amp → "Only accept new phones while pairing mode is open". Any phone can then connect without pairing, which also makes testing with generic BLE apps easier.
 - **`BT_FORGET_ALL`** removes every bonded phone.
@@ -64,8 +64,13 @@ cd firmware/esp32/host && make test && make e2e
      ```
    - The log shows `PocketAmp-XXXX ready`.
    - J4 has no DTR/RTS, so esptool can't reset the chip itself. If `idf.py flash` says "Wrong boot mode" or "Invalid head of packet", the chip is often already waiting in download mode: flash again from `build/` with `python -m esptool --chip esp32 -p COM3 -b 460800 --before no-reset --after no-reset write-flash @flash_args`, then press RESET to start the firmware.
-   - **Without buttons:** once the Daisy runs its current firmware, it can reset the ESP32 into download mode itself (it drives `ESP_EN` and `ESP_IO0`). With the Daisy's USB and the J4 adapter both plugged in, run `firmware/tools/remote_flash.sh esp COM8 COM3` from Git Bash (Daisy port first).
-4. **Later updates** can go over Bluetooth from the app (`ESP_FW_*`), or again through J4.
+   - **Without buttons:** once the Daisy runs its current firmware, it can reset the ESP32 into download mode itself (it drives `ESP_EN` and `ESP_IO0`). With the Daisy's USB and the J4 adapter both plugged in, run `firmware/tools/remote_flash.sh esp` (macOS, Linux, or Git Bash on Windows; the ports are found by their USB IDs, or give them: `remote_flash.sh esp COM8 COM3`, Daisy port first). `remote_flash.sh esp-usb` updates a running ESP32 through the Daisy's USB alone (step 4).
+4. **Later updates, through the Daisy's USB (no J4 needed):** with only the Daisy's USB cable plugged in, run
+   ```
+   python firmware/tools/amp_usb.py esp-flash /dev/cu.usbmodemXXXX firmware/esp32/build/pocket_amp_esp32.bin
+   ```
+   (`pyserial` is in ESP-IDF's Python: `~/.espressif/python_env/idf6.1_py3.12_env/bin/python`). The Daisy passes the `ESP_FW_*` messages through to the ESP32's running firmware, which writes the image to its spare slot, checks the SHA-256 and reboots into it; a new image that fails rolls back on its own. About 33 s for the 1.1 MB image (512-byte chunks, 921600 baud). Tried on board 1. This needs a working ESP32 firmware: a blank or broken ESP32 still needs J4 (see the note for the next revision in [notes.md](notes.md)).
+5. Updates can also go over Bluetooth from the app (`ESP_FW_*`, not tried on the board yet), or again through J4.
 
 ## Testing without the app
 - **Turn off the pairing window** in menuconfig (see above).
