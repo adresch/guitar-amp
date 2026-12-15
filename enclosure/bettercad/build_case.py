@@ -1,0 +1,216 @@
+"""Builds the Proto 1 case in BetterCad through its MCP server. Writes the call list as JSON on stdout.
+
+Run:  python3 build_case.py > calls.json && python3 bettercad_client.py calls.json q
+then save_model / export_model through the same client (see the BetterCad MCP README).
+
+Screws: 4 x M3 x 12 from underneath into M3 x 5.7 heat-set inserts in the lid pillars.
+
+Fixes over gen_case.py: the floor posts broke off because the 3 mm counterbore went through the 2 mm floor and
+left a 0.4 mm ring holding each post. Posts now sit on a 10 mm boss, the counterbore stays inside it, and each post
+and lid pillar is ribbed into the two nearest walls. The outline follows the board edges (plus a pod for the ESP32
+antenna), and the guitar jack's housing butts against a 3 mm wall with its nut tightened on the outside."""
+import json, sys
+
+# ---------------- board-derived geometry (world: X = KiCad X, Y = -KiCad Y, Z up) ----------------
+PCB_T = 1.51
+HOLES = [(63.5, -53.5), (144.5, -53.5), (63.5, -106.5), (144.5, -106.5)]
+FLOOR, STANDOFF = 2.0, 4.0
+Z_PCB = FLOOR + STANDOFF                   # PCB underside
+Z_PCB_TOP = Z_PCB + PCB_T
+Z_CEIL, LID_T = 26.5, 2.0
+Z_TOP = Z_CEIL + LID_T
+JACK_Y, JACK_Z = -79.61, Z_PCB + 9.52      # J2 axis
+Z_SPLIT = JACK_Z
+JACK_FRONT = 60.0                          # J2 housing front face (= board edge); its 3/8" thread comes out here
+JACK_WALL, JACK_HOLE = 3.0, 11.0           # wall clamped between housing and nut; the nut's 15.6 mm collar hides the hole
+PHONES_X, PHONES_Z, PHONES_D = 132.0, Z_PCB + 4.09, 6.0   # J3 nose, front at Y = -47.7
+USBC_Y, USBC_Z = -96.45, Z_PCB + 3.22
+DAISY_USB_Y, DAISY_USB_Z = -80.9, 22.1
+POT, LED = (71.8, -96.9), (85.25, -96.75)
+BUTTONS = [(94.05, -95.45), (94.05, -103.75)]
+
+WALL = 2.0
+# inner cavity: board edges (60..148, -110..-50) + 0.4 mm (0.1 on the jack side), and a pod round the ESP32 antenna
+IX0, IX1, IY0, IY1 = JACK_FRONT - 0.1, 148.4, -110.4, -49.6
+ANT_X0, ANT_X1, ANT_Y = 99.4, 118.6, -116.9                          # ESP32 module x 100..118, to y -116.44
+inner = [(IX0, IY0), (ANT_X0, IY0), (ANT_X0, ANT_Y), (ANT_X1, ANT_Y), (ANT_X1, IY0), (IX1, IY0), (IX1, IY1),
+         (IX0, IY1)]
+W = WALL
+WL = JACK_WALL
+outer = [(IX0 - WL, IY0 - W), (ANT_X0 - W, IY0 - W), (ANT_X0 - W, ANT_Y - W), (ANT_X1 + W, ANT_Y - W),
+         (ANT_X1 + W, IY0 - W), (IX1 + W, IY0 - W), (IX1 + W, IY1 + W), (IX0 - WL, IY1 + W)]
+
+calls = []
+def c(tool, **a): calls.append([tool, a])
+
+c("new_model", name="Guitar amp case (Proto 1)")
+# ---- shell ----
+c("add_sketch", plane="XY", offset=0, name="Outer outline", shapes=[{"type": "outline", "points": outer}])
+c("extrude", sketch="sketch1", distance=Z_TOP, body_id="shell", body_name="Case", name="Case block")
+c("fillet_edges", body="shell", edges=["vertical"], radius=2.0)
+c("fillet_edges", body="shell", edges=["top"], radius=1.2)
+c("add_sketch", plane="XY", offset=FLOOR, name="Cavity outline", shapes=[{"type": "outline", "points": inner}])
+c("extrude", sketch="sketch2", distance=Z_CEIL - FLOOR, operation="cut", targets=["shell"], name="Hollow out")
+
+# ---- openings through the walls ----
+# J2: hole for the threaded bushing; the nut goes on outside. The split runs through its axis.
+c("add_shape", kind="cylinder", size={"x": JACK_HOLE, "z": 6}, position={"x": IX0 - WL - 2, "y": JACK_Y, "z": JACK_Z},
+  rotation={"y": 90}, id="jackHole", hole=True, name="Guitar jack hole")
+# J3: nose hole, opened up to the split so the nose drops in; the lid fills the slot back down
+c("add_shape", kind="cylinder", size={"x": PHONES_D + 0.6, "z": 6}, position={"x": PHONES_X, "y": IY1 - 1, "z": PHONES_Z},
+  rotation={"x": -90}, id="phonesHole", hole=True, name="Phones jack hole")
+c("add_shape", kind="box", size={"x": PHONES_D + 0.6, "y": 6, "z": Z_SPLIT - PHONES_Z},
+  position={"x": PHONES_X, "y": IY1 + 2, "z": PHONES_Z}, id="phonesSlot", hole=True, name="Phones jack slot")
+c("combine_bodies", target="shell", tools=[{"body": "jackHole", "op": "cut"}, {"body": "phonesHole", "op": "cut"},
+                                           {"body": "phonesSlot", "op": "cut"}], name="Jack openings")
+# J1 and the Daisy's USB-C: rounded rectangles through the right wall, sized for a cable plug with its moulded grip
+import math
+def rrect(cu, cv, w, h, r, n=6):
+    pts = []
+    for (du, dv, a0) in [(w / 2 - r, h / 2 - r, 0), (-(w / 2 - r), h / 2 - r, 90), (-(w / 2 - r), -(h / 2 - r), 180), (w / 2 - r, -(h / 2 - r), 270)]:
+        for k in range(n + 1):
+            a = math.radians(a0 + 90 * k / n)
+            pts.append([round(cu + du + r * math.cos(a), 3), round(cv + dv + r * math.sin(a), 3)])
+    return {"type": "outline", "points": pts}
+USBC_W, USBC_H = 13.5, 9.5                 # power USB-C (was 12.6 x 7.0: too low for a plug's grip)
+DAISY_USB_W, DAISY_USB_H = 13.0, 9.2       # was 7.6: on the print the connector sat ~0.4 mm low, ~2 mm off the bottom edge
+DAISY_SLOT_Z = DAISY_USB_Z - 0.5          # so the slot is centred 0.5 mm lower: ~3 mm all round the connector
+c("add_sketch", plane="YZ", offset=IX1 - 1, name="USB slots", shapes=[
+    rrect(USBC_Y, USBC_Z, USBC_W, USBC_H, 2.5), rrect(DAISY_USB_Y, DAISY_SLOT_Z, DAISY_USB_W, DAISY_USB_H, 2.5)])
+c("extrude", sketch="sketch3", distance=W + 2, operation="cut", targets=["shell"], name="USB-C slots")
+
+# ---- split into bottom and lid at the guitar jack's axis ----
+c("split_body", body="shell", plane="XY", offset=Z_SPLIT, keep="both", new_body_id="lid")
+
+# ---- bottom: posts tied into the walls, screw holes with a shallow counterbore inside a 10 mm boss ----
+tools = []
+for i, (hx, hy) in enumerate(HOLES, 1):
+    c("add_shape", kind="cylinder", size={"x": 10, "z": 3.3}, position={"x": hx, "y": hy, "z": 0}, id=f"boss{i}", name=f"Post {i} base")
+    c("add_shape", kind="cylinder", size={"x": 7.6, "z": Z_PCB}, position={"x": hx, "y": hy, "z": 0}, id=f"post{i}", name=f"Post {i}")
+    wx = IX0 - 1 if hx < 100 else IX1 + 1          # nearest side wall
+    wy = IY1 + 1 if hy > -80 else IY0 - 1          # nearest end wall
+    c("add_shape", kind="box", size={"x": abs(wx - hx), "y": 3, "z": Z_PCB}, position={"x": (wx + hx) / 2, "y": hy, "z": 0}, id=f"ribx{i}", name=f"Post {i} rib to side wall")
+    c("add_shape", kind="box", size={"x": 3, "y": abs(wy - hy), "z": Z_PCB}, position={"x": hx, "y": (wy + hy) / 2, "z": 0}, id=f"riby{i}", name=f"Post {i} rib to end wall")
+    tools += [{"body": f"boss{i}", "op": "join"}, {"body": f"post{i}", "op": "join"},
+              {"body": f"ribx{i}", "op": "join"}, {"body": f"riby{i}", "op": "join"}]
+# support posts under the board's middle, where it gets pushed: under each PRESET switch (between its four legs,
+# 0.87 mm clear of the solder pads) and under the volume pot (0.6 mm clear of its mounting tabs)
+for i, (sx, sy, d) in enumerate([(BUTTONS[0][0], BUTTONS[0][1], 4.0), (BUTTONS[1][0], BUTTONS[1][1], 4.0), (POT[0], POT[1], 3.6)], 1):
+    c("add_shape", kind="cylinder", size={"x": d, "z": Z_PCB - 1}, position={"x": sx, "y": sy, "z": 1}, id=f"support{i}", name=f"Board support {i}")
+    tools.append({"body": f"support{i}", "op": "join"})
+c("combine_bodies", target="shell", tools=tools, name="Posts")
+tools = []
+for i, (hx, hy) in enumerate(HOLES, 1):
+    c("add_shape", kind="cylinder", size={"x": 3.4, "z": Z_PCB + 2}, position={"x": hx, "y": hy, "z": -1}, id=f"bore{i}", hole=True, name=f"M3 clearance {i}")
+    c("add_shape", kind="cylinder", size={"x": 6.2, "z": 4.0}, position={"x": hx, "y": hy, "z": -1}, id=f"cbore{i}", hole=True, name=f"Counterbore {i}")
+    tools += [{"body": f"bore{i}", "op": "cut"}, {"body": f"cbore{i}", "op": "cut"}]
+# rubber-foot dimples
+for i, (fx, fy) in enumerate([(73, -102), (135, -102), (73, -58), (135, -58)], 1):
+    c("add_shape", kind="cylinder", size={"x": 8.4, "z": 0.7}, position={"x": fx, "y": fy, "z": -0.1}, id=f"foot{i}", hole=True, name=f"Foot {i}")
+    tools.append({"body": f"foot{i}", "op": "cut"})
+c("combine_bodies", target="shell", tools=tools, name="Screw holes and feet")
+
+# alignment tabs: rise 2.5 mm from the bottom's walls, 0.15 mm inside the lid's walls, so the halves can't shift.
+# They print straight up from the walls. Gaps where the lid's pillars, ribs, knob well and slot filler come down,
+# and where the guitar jack sits.
+TAB_T, TAB_H, TAB_GAP = 1.2, 2.5, 0.15
+TABS = [("y", IY1 - TAB_GAP - TAB_T / 2, 72, 92), ("y", IY1 - TAB_GAP - TAB_T / 2, 100, 120),      # top wall
+        ("y", IY0 + TAB_GAP + TAB_T / 2, 86, 97), ("y", IY0 + TAB_GAP + TAB_T / 2, 122, 140),      # bottom wall
+        ("x", IX1 - TAB_GAP - TAB_T / 2, -70, -58), ("x", IX1 - TAB_GAP - TAB_T / 2, -103, -91),   # right wall
+        ("x", IX0 + TAB_GAP + TAB_T / 2, -67, -58)]                                                 # left wall
+tools = []
+for i, (axis, at, a0, a1) in enumerate(TABS, 1):
+    size = {"x": a1 - a0, "y": TAB_T, "z": TAB_H + 0.5} if axis == "y" else {"x": TAB_T, "y": a1 - a0, "z": TAB_H + 0.5}
+    pos = {"x": (a0 + a1) / 2, "y": at, "z": Z_SPLIT - 0.5} if axis == "y" else {"x": at, "y": (a0 + a1) / 2, "z": Z_SPLIT - 0.5}
+    c("add_shape", kind="box", size=size, position=pos, id=f"tab{i}", name=f"Alignment tab {i}")
+    # below the split the wall is thickened inward to carry the tab (a 1.35 mm ledge underneath prints fine)
+    root = TAB_GAP + TAB_T + 0.5           # from 0.5 mm inside the wall to the tab's inner face
+    inward = 1 if (axis == "x" and at < 100) or (axis == "y" and at < -80) else -1   # direction into the cavity
+    wall_face = (IX0 if at < 100 else IX1) if axis == "x" else (IY0 if at < -80 else IY1)
+    mid = wall_face + inward * (root / 2 - 0.5)
+    rsize = {"x": a1 - a0, "y": root, "z": 3.0} if axis == "y" else {"x": root, "y": a1 - a0, "z": 3.0}
+    rpos = {"x": (a0 + a1) / 2, "y": mid, "z": Z_SPLIT - 3.0} if axis == "y" else {"x": mid, "y": (a0 + a1) / 2, "z": Z_SPLIT - 3.0}
+    c("add_shape", kind="box", size=rsize, position=rpos, id=f"tabRoot{i}", name=f"Alignment tab {i} root")
+    tools += [{"body": f"tab{i}", "op": "join"}, {"body": f"tabRoot{i}", "op": "join"}]
+c("combine_bodies", target="shell", tools=tools, name="Alignment tabs")
+PILLAR_D = 7.4                             # lid pillar: takes an M3 heat-set insert (4.0 mm hole) with 1.7 mm round it
+tools = []
+for i, (hx, hy) in enumerate(HOLES, 1):    # relief in the bottom's walls so the pillars clear them by 0.7 mm
+    c("add_shape", kind="cylinder", size={"x": PILLAR_D + 1.4, "z": Z_SPLIT + 1 - Z_PCB_TOP}, position={"x": hx, "y": hy, "z": Z_PCB_TOP}, id=f"relief{i}", hole=True, name=f"Pillar relief {i}")
+    tools.append({"body": f"relief{i}", "op": "cut"})
+c("combine_bodies", target="shell", tools=tools, name="Pillar reliefs")
+
+# ---- lid: screw pillars with ribs to the walls ----
+tools = []
+for i, (hx, hy) in enumerate(HOLES, 1):
+    c("add_shape", kind="cylinder", size={"x": PILLAR_D, "z": Z_CEIL + 0.5 - (Z_PCB_TOP + 0.05)},
+      position={"x": hx, "y": hy, "z": Z_PCB_TOP + 0.05}, id=f"pillar{i}", name=f"Lid pillar {i}")
+    wx = IX0 - 1 if hx < 100 else IX1 + 1
+    wy = IY1 + 1 if hy > -80 else IY0 - 1
+    c("add_shape", kind="box", size={"x": abs(wx - hx), "y": 2.4, "z": Z_CEIL + 0.5 - Z_SPLIT}, position={"x": (wx + hx) / 2, "y": hy, "z": Z_SPLIT}, id=f"lribx{i}", name=f"Pillar {i} rib to side wall")
+    c("add_shape", kind="box", size={"x": 2.4, "y": abs(wy - hy), "z": Z_CEIL + 0.5 - Z_SPLIT}, position={"x": hx, "y": (wy + hy) / 2, "z": Z_SPLIT}, id=f"lriby{i}", name=f"Pillar {i} rib to end wall")
+    tools += [{"body": f"pillar{i}", "op": "join"}, {"body": f"lribx{i}", "op": "join"}, {"body": f"lriby{i}", "op": "join"}]
+# tongue that fills the phones-jack slot above the nose
+c("add_shape", kind="box", size={"x": PHONES_D + 0.2, "y": W + 0.4, "z": Z_SPLIT - (PHONES_Z + PHONES_D / 2 + 0.3)},
+  position={"x": PHONES_X, "y": IY1 + W / 2 - 0.2, "z": PHONES_Z + PHONES_D / 2 + 0.3}, id="tongue", name="Phones slot filler")
+tools.append({"body": "tongue", "op": "join"})
+c("combine_bodies", target="lid", tools=tools, name="Pillars, slot filler")
+
+# volume knob well: one straight-walled well round both the knob and the status LED (no wall between them, no
+# overhangs to print). Its outline is the hull of four circles, pushed as far as what's under the lid allows:
+# the guitar jack's housing above the knob (top 23 mm), the corner screw's pilot hole down-left (2.5 mm clear),
+# the case walls, and the + button's hole and plunger flange next to the LED. The LED's dome pokes 1.6 mm
+# through the floor. A knob up to 14 mm across fits.
+import math
+def hull(circles, grow=0.0, n=96):
+    pts = []
+    for k in range(n):
+        a = 2 * math.pi * k / n; ux, uy = math.cos(a), math.sin(a)
+        cx, cy, r = max(circles, key=lambda t: t[0] * ux + t[1] * uy + t[2])
+        pts.append([round(cx + (r + grow) * ux, 3), round(cy + (r + grow) * uy, 3)])
+    return {"type": "outline", "points": pts}
+FLOOR_Z = Z_PCB + 10.0                     # underside of the well floor; its top is 1.6 mm higher
+WELL = [(POT[0], POT[1] - 1.3, 9.2),       # round the knob, 1.3 mm below the shaft (jack above)
+        (67.3, -96.5, 6.3),                # out to the left wall (its wall merges into the case wall)
+        (74.0, -103.0, 6.5),               # down to the bottom wall
+        (LED[0], LED[1], 4.0)]             # the LED
+c("add_sketch", plane="XY", offset=FLOOR_Z, name="Knob well wall", shapes=[hull(WELL, 1.2)])
+c("extrude", sketch="sketch4", distance=Z_TOP - 0.3 - FLOOR_Z, operation="join", targets=["lid"], name="Knob well wall")
+c("add_sketch", plane="XY", offset=FLOOR_Z + 1.6, name="Knob well", shapes=[hull(WELL)])
+c("extrude", sketch="sketch5", distance=Z_TOP + 1 - (FLOOR_Z + 1.6), operation="cut", targets=["lid"], name="Knob well")
+KNOB_TOP = (POT[0], POT[1])
+
+tools = []
+c("add_shape", kind="cylinder", size={"x": 7.2, "z": 8}, position={"x": POT[0], "y": POT[1], "z": Z_PCB + 9}, id="potHole", hole=True, name="Pot shaft hole")
+c("add_shape", kind="cylinder", size={"x": 5.4, "z": 30}, position={"x": LED[0], "y": LED[1], "z": Z_PCB}, id="ledHole", hole=True, name="LED hole")
+tools += [{"body": "potHole", "op": "cut"}, {"body": "ledHole", "op": "cut"}]
+for i, (bx, by) in enumerate(BUTTONS, 1):
+    c("add_shape", kind="cylinder", size={"x": 5.4, "z": 30}, position={"x": bx, "y": by, "z": Z_PCB}, id=f"btnHole{i}", hole=True, name=f"Button hole {i}")
+    tools.append({"body": f"btnHole{i}", "op": "cut"})
+for i, (hx, hy) in enumerate(HOLES, 1):
+    # M3 heat-set insert (M3 x 5.7, pressed in from below), then room for the end of an M3 x 12 screw
+    c("add_shape", kind="cylinder", size={"x": 4.0, "z": 6.0 + 0.5}, position={"x": hx, "y": hy, "z": Z_PCB_TOP - 0.5}, id=f"insert{i}", hole=True, name=f"Insert hole {i}")
+    c("add_shape", kind="cylinder", size={"x": 3.2, "z": 16.0 - Z_PCB_TOP}, position={"x": hx, "y": hy, "z": Z_PCB_TOP}, id=f"screwEnd{i}", hole=True, name=f"Screw end room {i}")
+    tools += [{"body": f"insert{i}", "op": "cut"}, {"body": f"screwEnd{i}", "op": "cut"}]
+c("combine_bodies", target="lid", tools=tools, name="Lid holes")
+
+# labels
+for txt, x, y, h in [("VOL", KNOB_TOP[0], -85.0, 3.5), ("+", 100.0, BUTTONS[0][1], 4.5), ("-", 100.0, BUTTONS[1][1], 4.5),
+                     ("PRESET", 113.0, (BUTTONS[0][1] + BUTTONS[1][1]) / 2, 3.0)]:
+    c("engrave_text", body="lid", face="top", text=txt, height=h, depth=0.6, at=[x, y, Z_TOP])
+# side labels next to the openings (vertical walls: no overhang)
+OX0, OX1, OY1 = IX0 - JACK_WALL, IX1 + W, IY1 + W
+for body, face, txt, at in [("lid", "-x", "IN", [OX0, -62.0, 22.0]), ("lid", "+y", "PHONES", [PHONES_X, OY1, 21.5]),
+                            ("lid", "+x", "USB", [OX1, -66.0, DAISY_SLOT_Z]), ("shell", "+x", "PWR", [OX1, -83.0, USBC_Z])]:
+    c("engrave_text", body=body, face=face, text=txt, height=3.5, depth=0.5, at=at)
+
+# ---- button plungers ----
+tools = []
+for i, (bx, by) in enumerate(BUTTONS, 1):
+    z0 = Z_PCB + 5.8 + 0.2
+    c("add_shape", kind="cylinder", size={"x": 4.8, "z": Z_TOP + 1.2 - z0}, position={"x": bx, "y": by, "z": z0}, id=f"plunger{i}", name=f"Plunger {i}", colour="#e0702a")
+    c("add_shape", kind="cylinder", size={"x": 7.0, "z": 0.8}, position={"x": bx, "y": by, "z": Z_CEIL - 2.6}, id=f"flange{i}", name=f"Plunger {i} flange")
+    c("add_shape", kind="cone", size={"x": 7.0, "z": 2.5}, position={"x": bx, "y": by, "z": Z_CEIL - 1.8}, id=f"cone{i}", name=f"Plunger {i} taper")
+    c("combine_bodies", target=f"plunger{i}", tools=[{"body": f"flange{i}", "op": "join"}, {"body": f"cone{i}", "op": "join"}], name=f"Plunger {i}")
+
+json.dump(calls, sys.stdout)

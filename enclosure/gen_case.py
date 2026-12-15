@@ -1,4 +1,6 @@
-"""3D-printable two-part case for the Proto 1 carrier board (kicad/amp_board/rev_a/guitar_amp.kicad_pcb).
+"""SUPERSEDED by the BetterCad model (case.bcad, built by bettercad/build_case.py); kept for reference.
+
+3D-printable two-part case for the Proto 1 carrier board (kicad/amp_board/rev_a/guitar_amp.kicad_pcb).
 
 Requires CadQuery:  pip install cadquery
 Run:                python3 enclosure/gen_case.py [path/to/board.step]
