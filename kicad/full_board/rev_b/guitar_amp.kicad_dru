@@ -1,0 +1,12 @@
+(version 2)
+
+(rule "through_vias_only"
+	(condition "A.Type == 'Via' && A.Via_Type != 'Through'")
+	(constraint disallow)
+)
+
+(rule "via_min"
+	(condition "A.Type == 'Via'")
+	(constraint via_diameter (min 0.55mm))
+	(constraint hole_size (min 0.25mm))
+)
