@@ -15004,6 +15004,12 @@
 			(show_name no)
 			(do_not_autoplace yes)
 		)
+		(property "LCSC Part #" "C25804"
+			(at 251.46 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "1"
 			(uuid "f8d94f46-ea39-4f7d-8b15-3a5084f9d190")
 		)
@@ -15567,7 +15573,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" ""
+		(property "LCSC Part #" "C15849"
 			(at 383.54 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -15589,7 +15595,7 @@
 				)
 			)
 		)
-		(property "Notes" "BQ24074 IN"
+		(property "Notes" "BQ25616 VBUS, 50 V"
 			(at 383.54 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -15904,7 +15910,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C20917"
+		(property "LCSC Part #" "C504114"
 			(at 548.64 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -16763,7 +16769,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" ""
+		(property "LCSC Part #" "C25804"
 			(at 86.36 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -16785,7 +16791,7 @@
 				)
 			)
 		)
-		(property "Notes" "TS: fixed 10k to GND emulates a 10k NTC at 25 C (no thermistor lead in the 2-wire pack)"
+		(property "Notes" "TS: 10k REGN-TS (R64) + 10k TS-GND = 50 % of REGN, emulates a 10k NTC at 25 C (no thermistor lead)"
 			(at 86.36 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -17836,6 +17842,12 @@
 			(show_name no)
 			(do_not_autoplace yes)
 		)
+		(property "LCSC Part #" "C54620134"
+			(at 160.02 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "1"
 			(uuid "2cfa84c8-6ac9-41b7-9bed-cf08c5597944")
 		)
@@ -18082,7 +18094,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C23241"
+		(property "LCSC Part #" "C23350"
 			(at 109.22 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -18104,7 +18116,7 @@
 				)
 			)
 		)
-		(property "Notes" "ICHG = 890/RISET = 1.19 A"
+		(property "Notes" "ICHG = 677/RICHG = 2.82 A (2.66-2.98 A)"
 			(at 109.22 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -19531,6 +19543,12 @@
 			(show_name no)
 			(do_not_autoplace yes)
 		)
+		(property "LCSC Part #" "C8545"
+			(at 322.58 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "1"
 			(uuid "160461aa-6a06-42b8-9c05-1b4d12262e08")
 		)
@@ -19626,7 +19644,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" ""
+		(property "LCSC Part #" "C15850"
 			(at 459.74 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -19878,7 +19896,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C20917"
+		(property "LCSC Part #" "C504114"
 			(at 520.7 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -20267,6 +20285,18 @@
 			(show_name no)
 			(do_not_autoplace yes)
 		)
+		(property "LCSC Part #" "C23138"
+			(at 297.18 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Notes" "ILIM step: with R3+R65 -> 2.9 A when CHG_HI and CHG_3A are high"
+			(at 297.18 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "1"
 			(uuid "5d6fe7a5-0c4d-4d75-84e9-f82006d14737")
 		)
@@ -20433,6 +20463,18 @@
 			(do_not_autoplace yes)
 		)
 		(property "LCSC" "C2128"
+			(at 368.3 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "LCSC Part #" "C2128"
+			(at 368.3 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Notes" "Keeps STAT (pulled to VSYS by the LED) off the 3.3 V MCU pin; blocks back-feed when 3V3 is off"
 			(at 368.3 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -21432,6 +21474,12 @@
 			(show_name no)
 			(do_not_autoplace yes)
 		)
+		(property "LCSC Part #" "C42412309"
+			(at 533.4 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "1"
 			(uuid "957c9d5e-30d5-4e73-aebf-99456d08f958")
 		)
@@ -21542,7 +21590,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" ""
+		(property "LCSC Part #" "C8545"
 			(at 269.24 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -21671,7 +21719,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" ""
+		(property "LCSC Part #" "C2286"
 			(at 325.12 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -21866,6 +21914,12 @@
 			(do_not_autoplace yes)
 		)
 		(property "LCSC" "C2866447"
+			(at 40.64 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "LCSC Part #" "C2866447"
 			(at 40.64 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -23556,7 +23610,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C22764"
+		(property "LCSC Part #" "C21190"
 			(at 132.08 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -23578,7 +23632,7 @@
 				)
 			)
 		)
-		(property "Notes" "IIN max = 1550/RILIM = 1.41 A (part limit 1.5 A)"
+		(property "Notes" "IINDPM = 478/RILIM = 0.48 A default (USB default power, MCU off)"
 			(at 132.08 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -23846,6 +23900,12 @@
 			(do_not_autoplace yes)
 		)
 		(property "LCSC" "C19666"
+			(at 205.74 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "LCSC Part #" "C19666"
 			(at 205.74 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -24951,6 +25011,12 @@
 			(show_name no)
 			(do_not_autoplace yes)
 		)
+		(property "LCSC Part #" "C25804"
+			(at 391.16 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "1"
 			(uuid "e5094cee-eab7-4c32-9b13-9075c7af515c")
 		)
@@ -25651,7 +25717,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" ""
+		(property "LCSC Part #" "C15850"
 			(at 408.94 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -26812,6 +26878,18 @@
 			(show_name no)
 			(do_not_autoplace yes)
 		)
+		(property "LCSC Part #" "C23179"
+			(at 274.32 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Notes" "ILIM step: with R3 -> 1.5 A when CHG_HI is high"
+			(at 274.32 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "1"
 			(uuid "35c7d400-678a-4800-8c34-fa6e7eab9384")
 		)
@@ -27452,6 +27530,12 @@
 			(show_name no)
 			(do_not_autoplace yes)
 		)
+		(property "LCSC Part #" "C1622"
+			(at 182.88 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "1"
 			(uuid "f3c502a6-a0e1-462c-81f4-61605d851e7b")
 		)
@@ -27540,6 +27624,12 @@
 			(do_not_autoplace yes)
 		)
 		(property "LCSC" "C25803"
+			(at 345.44 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "LCSC Part #" "C25803"
 			(at 345.44 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -28061,6 +28151,12 @@
 			(do_not_autoplace yes)
 		)
 		(property "LCSC" "C15850"
+			(at 228.6 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "LCSC Part #" "C15850"
 			(at 228.6 147.32 0)
 			(hide yes)
 			(show_name no)
