@@ -1,0 +1,32 @@
+Pocket amp
+Copyright (c) 2026 Antoine Dresch
+
+This project is source-available for non-commercial use. You may build,
+modify and share it for personal, educational and other non-commercial
+purposes. Manufacturing, selling or otherwise using it commercially needs a
+separate licence from the copyright holder: open an issue to ask.
+
+What each licence covers
+------------------------
+
+Firmware, app and tools (firmware/, app/, tools/, kicad/**/*.py, enclosure/*.py
+and other source code):
+    PolyForm Noncommercial License 1.0.0
+    LICENSES/PolyForm-Noncommercial-1.0.0.md
+    Required Notice: Copyright (c) 2026 Antoine Dresch
+
+Hardware designs, case, documentation and images (kicad/, enclosure/, bom/,
+docs/, renders/ and the README):
+    Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+    (CC BY-NC-SA 4.0)
+    LICENSES/CC-BY-NC-SA-4.0.txt
+
+Third-party components keep their own licences
+----------------------------------------------
+
+- firmware/third_party/libDaisy, firmware/third_party/DaisySP: MIT
+  (see the LICENSE file in each)
+- ESP-IDF (not included, used to build firmware/esp32): Apache 2.0
+- Fonts in app/assets/google_fonts/: SIL Open Font License 1.1
+- Dart and Flutter packages used by the app: their own licences, listed in
+  app/pubspec.lock. flutter_blue_plus is free for non-commercial use only.

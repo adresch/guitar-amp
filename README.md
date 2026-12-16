@@ -1,113 +1,171 @@
-# Pocket guitar headphone amp — Proto 1 (simplified Daisy Seed carrier)
+# Pocket amp
 
-Proto 1 is a stripped-down **carrier board for the Daisy Seed**, built to prove the three things that matter first: **guitar in, audio out on a jack, and Bluetooth control** of the amp settings. The Seed plugs into two 1×20 sockets and supplies the STM32H750, the 24-bit codec, 64 MB SDRAM and 8 MB QSPI flash. The carrier adds the guitar input buffer, a headphone amp, an ESP32 for Bluetooth LE, the controls, and 5 V power from USB-C.
+**A pocket-sized guitar headphone amp you build yourself.** Plug in a guitar and headphones, then shape the sound from your phone: amp models, a speaker cab, effects, 64 presets and a tuner, with your phone's music playing alongside the guitar over Bluetooth.
 
-The full battery version (charger, two converters, USB-C port controller, microSD, separate line out) is kept unchanged in [kicad/full_board/](kicad/full_board/README.md).
+Everything is in this repository: the circuit boards (KiCad), the 3D-printed case, the DSP firmware, the Bluetooth firmware, and the app for iOS, Android, macOS and the web.
 
-Our own DSP module to replace the Daisy Seed is in [kicad/brain/](kicad/brain/rev_b/README.md): rev B (STM32H723 + 8 MB PSRAM, plugs into Proto 1's Daisy sockets) is placed but not routed; rev A (a chip-down Daisy copy with an H750 and SDRAM) is parked as a fallback.
-
-| What | Where |
+| The amp in its 3D-printed case | Proto 1 board (Daisy Seed carrier) |
 |---|---|
-| KiCad 10 project (open this) | [kicad/guitar_amp.kicad_pro](kicad/amp_board/rev_a/guitar_amp.kicad_pro) |
-| Schematic PDF | [kicad/guitar_amp_schematic.pdf](kicad/amp_board/rev_a/guitar_amp_schematic.pdf) |
-| PCB (88 × 60 mm, 4 layers, routed) | [kicad/guitar_amp.kicad_pcb](kicad/amp_board/rev_a/guitar_amp.kicad_pcb) |
-| DigiKey part numbers | [bom/guitar_amp_DigiKey.csv](bom/guitar_amp_DigiKey.csv) |
-| Order list (Excel, with live qty/cost formulas) | [bom/guitar_amp_BOM.xlsx](bom/guitar_amp_BOM.xlsx) |
-| Same as CSV | [bom/guitar_amp_BOM.csv](bom/guitar_amp_BOM.csv) |
-| Design source (all parts + pin→net) | [tools/design.py](tools/design.py) |
-| Component placement (edit this to move parts) | [tools/placement.py](tools/placement.py) |
-| App ↔ ESP32 ↔ Daisy control protocol | [docs/protocol.md](docs/protocol.md), shared C code in [firmware/common/pa_protocol.h](firmware/common/pa_protocol.h) |
-| Daisy Seed firmware (amp models, effects, presets, tuner) | [docs/daisy-firmware.md](docs/daisy-firmware.md), code in [firmware/daisy/](firmware/daisy/) |
-| ESP32 Bluetooth bridge firmware | [docs/esp32-firmware.md](docs/esp32-firmware.md), code in [firmware/esp32/](firmware/esp32/) |
-| Phone / web app (Flutter) | [docs/app.md](docs/app.md), code in [app/](app/) |
+| ![Case render](renders/case_closed.png) | ![Proto 1 PCB](renders/pcb_iso.png) |
 
-## Block diagram
+> **Status: working prototype.** Proto 1 boards are built and run the firmware and the app. The hardware is USB-powered, and the amp and effect voicings were designed by measurement rather than tuned by ear. Expect rough edges. See [what's tested](#status).
+
+## Features
+
+- **4 amp models**, from clean to high gain (Ranchero 57, Velvet ODS, Albion JTM, Obsidian HG), each with its own knobs and its own faceplate in the app. Oversampled gain stages, tone stack and power-amp sag.
+- **Speaker cab**: a built-in model, or load your own impulse response (WAV) from the app.
+- **Effects**: noise gate, compressor, clean boost, overdrive, 5-band EQ, chorus, tremolo, digital delay, tape echo, spring, plate and hall reverbs. Up to 8 blocks in any order.
+- **64 presets** stored on the amp. Step through them with the two buttons, no phone needed.
+- **Tuner** in the app, accurate to about 1 cent.
+- **Bluetooth music**: play songs from your phone and jam along. The amp mixes them with the guitar at a level you set.
+- **Low latency**: 48 kHz audio with 1 ms buffers.
+- **The app** (Flutter) runs on iOS, Android, macOS, and in Chrome or Edge. It connects over Bluetooth LE or USB, and reconnects to your amp automatically if you want it to. Try it with no hardware: the built-in demo amp runs the real protocol.
+- **Firmware updates from the app or from a computer**, over USB or Bluetooth, for both chips. A failed update rolls back by itself.
+
+## How it works
 
 ```
- Guitar 1/4" ─► 1.1 MΩ buffer (MCP6022) ─► Daisy AUDIO_IN_L ┐
-                                                            │  Daisy Seed (STM32H750 + codec)
- ESP32-WROOM-32E ── BLE (phone app) ── UART ─► USART1 ──────┤   amp models / IRs / FX
-                 └─ I2S (BCK/WS/DATA) ─► SAI2 (Bluetooth music, A2DP)
- Vol pot, 2 buttons, RGB LED ──────────────────────────────┘
- Daisy AUDIO_OUT L/R ─► TPA6138A2 (DirectPath, gain −1) ─► 3.5 mm jack: headphones or line input (plug detect)
- USB-C ─ VBUS ─► SS14 Schottky ─► +5V ─┬─► Daisy VIN
-                                       ├─► ferrite ─► +5VA (guitar buffer)
-                                       └─► AP2112K-3.3 LDO ─► +3V3 (ESP32, ferrite ─► headphone amp)
+ Guitar ─► input buffer ─► Daisy Seed (STM32H750 + codec) ─► headphone amp ─► 3.5 mm jack
+                            amp models · cab · effects · presets · tuner
+                                   ▲  UART           ▲  I2S (Bluetooth music)
+                                   │                 │
+                            ESP32 ─┴─────────────────┘
+                              │ Bluetooth LE (app)   │ Bluetooth Classic A2DP (music)
+                              ▼                      ▼
+                            Phone / tablet / computer
 ```
 
-## What was removed from Rev A, and why it doesn't matter yet
-| Removed | Effect on Proto 1 |
-|---|---|
-| Battery, BQ24074 charger, TPS63001 and TPS61092 converters | Runs from any USB-C charger or computer port. No switching converters on the board, so less noise near the guitar input |
-| FUSB302B port controller | Two 5.1 kΩ resistors on CC make any USB-C source supply 5 V |
-| microSD | Impulse responses / presets live in the Daisy's 8 MB QSPI flash |
-| Line out jack | The headphone jack drives line inputs too (turn the volume down) |
-| USB data to the Daisy's USB HS pins | The Daisy's own USB-C is still there for flashing and USB audio |
-| Power switch | Unplug USB to turn it off |
+- The **Daisy Seed** does all the audio processing and keeps the presets in its flash.
+- The **ESP32** is a Bluetooth bridge: it carries the app's messages to the Daisy without interpreting them, and receives Bluetooth music for the Daisy to mix in.
+- The **app** talks to the amp with a small binary protocol ([docs/protocol.md](docs/protocol.md)). The same protocol runs over Bluetooth LE and over the Daisy's USB port.
 
-There is no QFN left: the smallest package is the TSSOP-14 headphone amp (0.65 mm pitch), so the whole board can be hand-soldered with an iron and flux.
+## Repository layout
 
-## Key design decisions
-- **Power.** USB-C VBUS goes through an SS14 Schottky to +5V, which feeds the Daisy VIN (about 4.6 V after the diode; the Daisy's own regulator makes its 3.3 V). The diode stops the Daisy's own USB-C from back-feeding the USB-C port when both are plugged in. An AP2112K LDO makes +3V3 for the ESP32, the headphone amp and the pull-ups.
-- **Guitar input.** About 1.1 MΩ input impedance, a C0G coupling cap (no microphonics), a BAV99 clamp and a CMOS op-amp with picoamp input bias. Gain is ×1; fit R12 for ×2. The tip is shorted to ground when nothing is plugged in.
-- **Headphone amp (TPA6138A2).** Wired from TI's datasheet (SLOS704B): inverting gain −1 with 10 kΩ / 10 kΩ, 100 pF across the feedback resistor (roll-off around 160 kHz), + inputs to ground, 2.2 µF input coupling, 1 µF flying cap, 2.2 µF on VSS, 2.2 µF + 10 µF on VDD behind a ferrite (TI recommends an LC filter in noise-sensitive designs). UVP is left open (internal pull-up). MUTE is active-low and pulled down, so the amp stays silent until the Daisy drives `HP_EN` high. The outputs are ground-referenced: no output capacitors and no pop.
-- **Plug detect.** The jack's tip switch pulls `HP_DET` low when nothing is plugged in; firmware should keep the amp muted then.
-- **Bluetooth.** The ESP32 runs BLE for the phone app and sends settings to the Daisy over UART. The ESP32 also receives Bluetooth music (A2DP) from the phone and sends it over I2S to SAI2: the ESP32 is the I2S master (usually 44.1 kHz) and the H7 resamples to 48 kHz and mixes it with the guitar at the "Bluetooth music level" setting. Pair for music in the phone's own Bluetooth settings while the pairing window is open. The Daisy can reset the ESP32 (`ESP_EN`, open-drain) and hold `ESP_IO0`. The ESP32's built-in bootloader only listens on UART0, which goes to J4, not to the Daisy, so firmware is flashed through J4 (see below). Updating the ESP32 through the Daisy or over Bluetooth later needs an OTA routine in the ESP32 firmware itself.
-- **Flashing the ESP32 (J4).** Use a 3.3 V USB-serial adapter (CP2102 / CH340 / FT232 set to 3.3 V) and power the board from USB-C (J4 has no 3.3 V pin). Wire adapter GND → J4-1, adapter RX → J4-2 (ESP TX), adapter TX → J4-3 (ESP RX). Hold BOOT (SW3), tap RESET (SW4), release BOOT, then flash with Arduino / PlatformIO / esptool and press RESET. The Daisy must leave pins 29/30 as inputs while you do this.
+| Folder | What's in it | Docs |
+|---|---|---|
+| [kicad/amp_board/](kicad/amp_board/) | Proto 1: the carrier board for the Daisy Seed (88 × 60 mm, 4 layers) | [docs/hardware.md](docs/hardware.md) |
+| [kicad/brain/](kicad/brain/) | Our own DSP module to replace the Daisy Seed (STM32H723 + PSRAM, same pinout) | [rev B](kicad/brain/rev_b/README.md) |
+| [kicad/full_board/](kicad/full_board/) | Earlier battery-powered design, kept for the next revision | [README](kicad/full_board/README.md) |
+| [enclosure/](enclosure/) | 3D-printable case (STL, STEP) | |
+| [bom/](bom/) | Bill of materials and DigiKey order list for Proto 1 | |
+| [tools/](tools/) | Python scripts that generate and check the Proto 1 schematic and PCB | [docs/hardware.md](docs/hardware.md) |
+| [firmware/daisy/](firmware/daisy/) | DSP firmware for the Daisy Seed (C++, libDaisy) | [docs/daisy-firmware.md](docs/daisy-firmware.md) |
+| [firmware/esp32/](firmware/esp32/) | Bluetooth bridge firmware for the ESP32 (C, ESP-IDF) | [docs/esp32-firmware.md](docs/esp32-firmware.md) |
+| [firmware/common/](firmware/common/) | Protocol definitions shared by both firmwares | [docs/protocol.md](docs/protocol.md) |
+| [firmware/tools/](firmware/tools/) | Command-line tools: flash either chip over USB, upload IRs | |
+| [app/](app/) | The Flutter app | [docs/app.md](docs/app.md) |
+| [docs/](docs/) | Design notes, protocol, and plans for the next revisions | [docs/notes.md](docs/notes.md) |
 
-### Daisy Seed pin map (checked against Daisy Seed datasheet v1.0.5)
-| Pin | Daisy | Use | | Pin | Daisy | Use |
-|---|---|---|---|---|---|---|
-| 8 / 9 | D7 / D8 | BTN_UP / BTN_DN | | 21 | 3V3A | pot reference |
-| 10 | D9 PB4 | HP_DET | | 22 | A0 PC0 | VOL_POT |
-| 11 | D10 PB5 | HP_EN (amp mute) | | 24–26 | PB1, PA7, PA6 | LED R / B / G (TIM3 PWM) |
-| 14 / 15 | D13 / D14 | USART1 TX→ESP IO16, RX←ESP IO17 | | 29 / 30 | PA5 / PA4 | ESP_EN / ESP_IO0 |
-| 16 | AUDIO_IN_L | guitar | | 32 / 34 / 35 | PA0 / PG9 / PA2 | SAI2 SD_B / FS_B / SCK_B ← ESP IO22 / IO25 / IO26 |
-| 18 / 19 | AUDIO_OUT L/R | headphone amp | | 33 | PD11 SAI2_SD_A | → ESP IO35 (spare data line) |
-| 20, 40 | AGND, DGND | ground | | 39 | VIN | +5V |
-| | | | | 38 | 3V3D | **not connected** |
+## Getting started
 
-Free for later: D0–D6, D11/D12 (I2C1), A1, A5, A6, D29/D30 (USB HS).
+### Try the app without hardware
 
-## How the files are made, and how they're checked
-The schematic is generated from [tools/design.py](tools/design.py), using the stock KiCad 10 symbols. The custom symbols are the Daisy Seed and the TPA6138A2 (not in the KiCad library; pinout from TI's datasheet).
+Install [Flutter](https://docs.flutter.dev/get-started/install), then:
 
 ```bash
-cd tools && python3 gen_sch.py && python3 verify.py && python3 gen_bom.py
+cd app && flutter run -d chrome
 ```
 
-`verify.py` exports the netlist with `kicad-cli` and checks that every one of the 221 pin connections lands on the intended net (51 nets, 77 symbols). On the current files, the netlist matches and KiCad's ERC reports 0 errors and 0 warnings.
+On the first screen, tap **Try the demo amp**.
 
-Every pin connects through a net label or power symbol rather than drawn wires (a netlist-style layout). This is fully editable in KiCad. Once you start hand-editing in KiCad, stop regenerating, or your edits will be overwritten.
+### Build the hardware
 
-## PCB layout
-The board is generated too: footprint positions come from [tools/placement.py](tools/placement.py), a small grid router does the tracks, and KiCad pours the planes and runs the DRC.
+1. Order the Proto 1 PCB from the KiCad files in [kicad/amp_board/rev_a/](kicad/amp_board/rev_a/), and the parts from the [BOM](bom/guitar_amp_BOM.csv). You also need a [Daisy Seed](https://electro-smith.com/products/daisy-seed) and an ESP32-WROOM-32E module. Read "Before you order PCBs" in [docs/hardware.md](docs/hardware.md) first.
+2. Everything can be hand-soldered: the smallest part is a TSSOP-14.
+3. Print the case from [enclosure/](enclosure/): `case_bottom.stl`, `case_lid.stl` and `case_buttons.stl`.
+
+![Case v2: views](renders/case_v2_views.png)
+
+### Build and flash the firmware
+
+Clone with the submodules (libDaisy and DaisySP):
 
 ```bash
-KPY=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
-python3 tools/make_fps.py        # project footprints (kicad/amp_board/rev_a/guitar_amp.pretty)
-$KPY tools/pcb_place.py          # place parts, assign nets (this wipes the routing)
-tools/route_all.sh               # route; retries with different net orders until nothing is left open
-$KPY tools/pcb_finish.py         # tracks, vias, planes, silkscreen, zone fill (only on a freshly placed board)
-python3 tools/gen_digikey.py     # DigiKey order list
+git clone --recurse-submodules <this repository>
 ```
 
-| | |
+- **Daisy:** the Arm GNU Toolchain and `dfu-util`, then `make` and `make program-dfu` in `firmware/daisy`. The first time, install the Daisy bootloader with `make program-boot`. Details in [docs/daisy-firmware.md](docs/daisy-firmware.md).
+- **ESP32:** ESP-IDF 6.1, then `idf.py build`. Flash it the first time through the J4 header with a USB-serial adapter. After that, update it through the Daisy's USB port:
+
+  ```bash
+  python firmware/tools/amp_usb.py esp-flash <daisy usb port> firmware/esp32/build/pocket_amp_esp32.bin
+  ```
+
+  Details in [docs/esp32-firmware.md](docs/esp32-firmware.md).
+
+### Run the tests
+
+Most of the code runs and is tested on a computer, without hardware:
+
+```bash
+cd firmware/daisy/host && make test        # DSP engine, presets, protocol, tuner, firmware update
+```
+```bash
+cd firmware/esp32/host && make test && make e2e   # Bluetooth bridge, and app ↔ bridge ↔ Daisy end to end
+```
+```bash
+cd app && flutter test
+```
+
+`make render` in `firmware/daisy/host` renders every factory preset to a WAV file, so you can hear the DSP without a board.
+
+## Using the amp
+
+- **Pair a phone:** hold both preset buttons for 3 seconds. The LED blinks red and blue while pairing is open (60 s). Then connect from the app, and pair for music in your phone's Bluetooth settings.
+- **Presets:** the + and − buttons step through the 64 presets. The knob is the master volume.
+- **LED:** green = ready, amber = unsaved changes, blue = tuner, red flash = clipping.
+- **After a power cycle**, the amp reconnects to the last phone that played music, and the app can reconnect to the amp on its own (Device → Connect automatically).
+
+## Status
+
+| Part | State |
 |---|---|
-| Size / stack-up | 88 × 60 mm, 4 layers: top = signals + GND pour, inner 1 = solid GND, inner 2 = +3V3 plane, bottom = signals + GND pour |
-| Rules | 0.2 mm tracks (0.5 mm power), 0.15 mm clearance, vias 0.6 mm with 0.3 mm drill, all parts on top |
-| Floor plan | Guitar jack on the left edge with the buffer above it; headphone amp and phones jack on the top edge; Daisy Seed across the middle with the LDO and small parts underneath; pot, LED and preset buttons bottom-left; ESP32 at the bottom with its antenna overhanging the edge by about 6.5 mm; USB-C on the right edge |
-| DRC (KiCad 10) | 0 violations, 0 unconnected, 0 schematic-parity issues. The three silkscreen checks are set to "ignore" (dense board) |
+| Proto 1 board | Built and running (USB-powered) |
+| Daisy firmware | Running on the board. 315 tests pass on a computer. Voicings not yet tuned by ear |
+| ESP32 firmware | Running on the board: app over Bluetooth LE, Bluetooth music, updates through the Daisy |
+| App | Used with the real amp over Bluetooth (Android) and USB (Chrome). Not yet run on iOS |
+| Case | v2 designed: bottom, lid and button caps (93.5 × 71.3 × 29.7 mm) |
+| Brain module rev B | Schematic done, PCB placed and mostly routed |
+| Battery version | Planned: two 18650 cells in parallel, USB-C charging ([notes](docs/notes.md)) |
 
-Things to know about this layout:
-- It is auto-routed. Connectivity and clearances are checked by KiCad, but the audio area around the headphone amp (U3) deserves a look by eye before ordering.
-- About a dozen reference designators did not fit on the silkscreen and are on the F.Fab layer only; print F.Fab as the assembly drawing.
-- 4 layers is kept for the solid ground plane under the 1 MΩ guitar input and next to the ESP32 radio. For 5 small boards it typically costs only a few dollars more than 2 layers.
-- Once you edit the board by hand in KiCad, stop running these scripts on it, or your edits are overwritten.
-- **3D models.** `kicad/amp_board/rev_a/guitar_amp.3dshapes/` holds the manufacturer STEP models for the Neutrik NMJ4HCD2 guitar jack and the Alps RK09K1130A5R pot (downloaded through SamacSys: fine to use in your own boards, not to redistribute as a library). The project footprints `guitar_amp:Jack_6.35mm_Neutrik_NMJ4HCD2_Horizontal` and `guitar_amp:Potentiometer_Alps_RK09K_Single_Vertical` are KiCad's footprints with these models attached; pads are unchanged. The pot model's pins line up, but its frame legs don't match Alps's 7 mm slot spacing, so treat the pot model as approximate.
+## Roadmap
 
-## ⚠️ Before you order PCBs
-1. **Buy the connectors first and measure them.** The footprints are standard KiCad ones (GCT USB4135-GF-A surface-mount USB-C, CUI SJ1-3525N, Neutrik NMJ4HCD2, 5 mm RGB LED with staggered pins). Lookalikes often have different pinouts or pad layouts.
-2. **Check the BAV99 pinout** against your supplier's datasheet: pin 1 = anode → GND, pin 2 = cathode → +5VA, pin 3 = common. The RGB LED is wired for the Kingbright WP154A4SEJ3VBDZGW/CA pin order: 1 red, 2 common anode, 3 blue, 4 green; check yours if you substitute it. Blue and green need about 3.3 V (typ) to light, so on the 3.3 V rail they will be much dimmer than red: fine as a status light, not a bright one.
-3. **Not checked:** whether the Daisy Seed's audio outputs carry a DC offset. The 2.2 µF input capacitors block it either way, but they are X7R ceramics; TI suggests electrolytic or high-voltage parts there to keep low-frequency distortion down, so try 25 V or higher X7R parts or swap in electrolytics if you hear it.
-4. **Genuine ICs:** buy the TPA6138A2 from LCSC or DigiKey rather than AliExpress.
+- Battery-powered main board with the brain module on board
+- Host the web app online, installable and usable offline
+- Neural amp captures
+- USB audio interface mode
+- Flash the ESP32 through the Daisy with no adapter, even when it's blank
+
+## Contributing
+
+Issues and pull requests are welcome, especially:
+
+- **Listening and tuning**: the amp and effect voicings need guitar players' ears.
+- **Builds**: if you build one, open an issue with photos and what went wrong.
+- **iOS testing**: the app hasn't been run on an iPhone yet.
+
+By opening a pull request, you agree that your contribution can be distributed under this project's licences and included in commercial versions by the author.
+
+Before you open a pull request, run the tests above. Each doc in [docs/](docs/) explains its part of the design; please keep it up to date when you change behaviour.
+
+## License
+
+**Source-available, non-commercial.** You're welcome to build one, modify it and share your changes for personal, educational and other non-commercial use. Manufacturing or selling it, or using the code in a commercial product, needs a separate licence from the author: open an issue to ask.
+
+- **Firmware, app and tools:** [PolyForm Noncommercial 1.0.0](LICENSES/PolyForm-Noncommercial-1.0.0.md)
+- **Hardware designs, case, docs and images:** [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt): credit the project and share changes under the same terms
+
+The details of what each licence covers are in [LICENSE](LICENSE).
+
+### Third-party components
+
+| Component | License |
+|---|---|
+| [libDaisy](https://github.com/electro-smith/libDaisy), [DaisySP](https://github.com/electro-smith/DaisySP) | MIT |
+| [ESP-IDF](https://github.com/espressif/esp-idf) | Apache 2.0 |
+| [flutter_blue_plus](https://pub.dev/packages/flutter_blue_plus) | Free for personal and non-profit use. A product sold commercially needs its paid license |
+| Bundled fonts (Yellowtail, Cinzel, Michroma, Bebas Neue, Inter) | SIL Open Font License |
+
+## Acknowledgements
+
+Built on the [Daisy Seed](https://electro-smith.com/products/daisy-seed) from Electro-Smith, and Espressif's ESP32.
