@@ -718,23 +718,11 @@
       },
       {
         "netclass": "Power",
-        "pattern": "VBUS"
-      },
-      {
-        "netclass": "Power",
         "pattern": "PMID"
       },
       {
         "netclass": "Power",
         "pattern": "CHG_SW"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "VSYS"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "VBAT"
       },
       {
         "netclass": "Power",
@@ -747,10 +735,6 @@
       {
         "netclass": "Power",
         "pattern": "PROT_MID"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "+5V"
       },
       {
         "netclass": "Power",
@@ -767,6 +751,14 @@
       {
         "netclass": "USB",
         "pattern": "*USB*D-"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "USB_DM"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "USB_DP"
       },
       {
         "netclass": "Power",
@@ -793,12 +785,20 @@
         "pattern": "*/SW_5V"
       },
       {
-        "netclass": "USB",
-        "pattern": "USB_DM"
+        "netclass": "Power",
+        "pattern": "VBUS"
       },
       {
-        "netclass": "USB",
-        "pattern": "USB_DP"
+        "netclass": "Power",
+        "pattern": "VSYS"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VBAT"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+5V"
       }
     ]
   },
