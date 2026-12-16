@@ -667,6 +667,17 @@
         "wire_width": 6
       },
       {
+        "clearance": 0.15,
+        "name": "Plane",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.25,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3
+      },
+      {
         "bus_width": 12,
         "clearance": 0.2,
         "diff_pair_gap": 0.2,
@@ -706,18 +717,6 @@
     "netclass_patterns": [
       {
         "netclass": "Power",
-        "pattern": "GND"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "+3V3"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "*+3V3_HP"
-      },
-      {
-        "netclass": "Power",
         "pattern": "PMID"
       },
       {
@@ -735,10 +734,6 @@
       {
         "netclass": "Power",
         "pattern": "PROT_MID"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "+5VA"
       },
       {
         "netclass": "USB",
@@ -799,6 +794,26 @@
       {
         "netclass": "Power",
         "pattern": "+5V"
+      },
+      {
+        "netclass": "Plane",
+        "pattern": "GND"
+      },
+      {
+        "netclass": "Plane",
+        "pattern": "+3V3"
+      },
+      {
+        "netclass": "Plane",
+        "pattern": "*+3V3_HP"
+      },
+      {
+        "netclass": "Plane",
+        "pattern": "+5VA"
+      },
+      {
+        "netclass": "Plane",
+        "pattern": "+3V3A"
       }
     ]
   },
