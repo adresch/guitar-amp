@@ -2,6 +2,8 @@
 // the serial port. Skipped unless AMP_TCP is set, e.g. after
 //   python firmware/tools/com_tcp.py COM8 5799        (a serial <-> TCP relay)
 //   AMP_TCP=5799 flutter test test/usb_amp_test.dart
+// The firmware update test also needs AMP_FW, the Daisy image to install (firmware/daisy/build/
+// pocket_amp.bin), and checks the version afterwards when AMP_FW_VERSION (e.g. 0.3.0) is set.
 import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
@@ -66,4 +68,27 @@ void main() {
     expect(c.irs.any((f) => f.id == id), isFalse);
     await c.disconnect();
   }, timeout: const Timeout(Duration(seconds: 60)), skip: port == null ? 'set AMP_TCP' : false);
+
+  final fw = Platform.environment['AMP_FW'];
+  test('updates the amp firmware and reconnects', () async {
+    final t = _TcpUsb(port!);
+    final c = AmpClient();
+    await c.connect(t);
+    expect(c.isReady, isTrue);
+    final before = c.fwDaisy.join('.');
+    final image = File(fw!).readAsBytesSync();
+    final stages = <String>[];
+    var progress = 0.0;
+    final sw = Stopwatch()..start();
+    await c.updateFirmware(image, onStage: stages.add, onProgress: (v) => progress = v);
+    // ignore: avoid_print
+    print('firmware $before -> ${c.fwDaisy.join('.')}: ${image.length} B, stages $stages, '
+        '${sw.elapsedMilliseconds} ms in all');
+    expect(stages, ['Sending', 'Checking', 'Installing', 'Restarting']);
+    expect(progress, 1.0);
+    expect(c.isReady, isTrue);
+    final want = Platform.environment['AMP_FW_VERSION'];
+    if (want != null) expect(c.fwDaisy.join('.'), want);
+    await c.disconnect();
+  }, timeout: const Timeout(Duration(seconds: 120)), skip: port == null || fw == null ? 'set AMP_TCP and AMP_FW' : false);
 }

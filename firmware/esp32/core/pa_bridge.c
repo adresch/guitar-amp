@@ -69,16 +69,22 @@ static void ack(pa_bridge_t *b, pa_side_t side, uint8_t seq, pa_status_t st, uin
     if (seq) pa_bridge_send(b, side, PA_ACK, seq, &a, sizeof a);
 }
 
-void pa_bridge_send_bt_info(pa_bridge_t *b, unsigned sides)
+/* BT_INFO payload (docs/protocol.md 4.10): name[24], a2dp, codec, rssi, fw[3], pairing */
+static void bt_info_payload(pa_bridge_t *b, uint8_t p[31])
 {
-    uint8_t p[31];
-    memset(p, 0, sizeof p);
+    memset(p, 0, 31);
     if (b->h.get_name) b->h.get_name(b->h.ctx, (char *)p);
     p[24] = b->h.a2dp_state ? b->h.a2dp_state(b->h.ctx) : 0;
     p[25] = b->h.a2dp_codec ? b->h.a2dp_codec(b->h.ctx) : 0;
     p[26] = (uint8_t)(b->h.rssi ? b->h.rssi(b->h.ctx) : 0);
     memcpy(p + 27, b->fw, 3);
     p[30] = b->h.pairing_open && b->h.pairing_open(b->h.ctx) ? 1 : 0;
+}
+
+void pa_bridge_send_bt_info(pa_bridge_t *b, unsigned sides)
+{
+    uint8_t p[31];
+    bt_info_payload(b, p);
     if (sides & (1u << PA_SIDE_BLE)) pa_bridge_send(b, PA_SIDE_BLE, PA_BT_INFO, 0, p, sizeof p);
     if (sides & (1u << PA_SIDE_UART)) pa_bridge_send(b, PA_SIDE_UART, PA_BT_INFO, 0, p, sizeof p);
 }
@@ -106,14 +112,9 @@ static void handle_local(pa_bridge_t *b, pa_side_t side, const uint8_t *buf, siz
     if (pa_frame_parse(buf, len, &f) != PA_OK) { b->dropped++; return; }
     const uint8_t *p = f.payload;
     switch (f.type) {
-    case PA_BT_GET_INFO: {
-        uint8_t info[30];
-        memset(info, 0, sizeof info);
-        if (b->h.get_name) b->h.get_name(b->h.ctx, (char *)info);
-        info[24] = b->h.a2dp_state ? b->h.a2dp_state(b->h.ctx) : 0;
-        info[25] = b->h.a2dp_codec ? b->h.a2dp_codec(b->h.ctx) : 0;
-        info[26] = (uint8_t)(b->h.rssi ? b->h.rssi(b->h.ctx) : 0);
-        memcpy(info + 27, b->fw, 3);
+    case PA_BT_GET_INFO: {   /* same 31 bytes as the BT_INFO event, pairing byte included */
+        uint8_t info[31];
+        bt_info_payload(b, info);
         pa_bridge_send(b, side, PA_BT_INFO, f.seq, info, sizeof info);
         return;
     }
@@ -150,7 +151,7 @@ static void handle_local(pa_bridge_t *b, pa_side_t side, const uint8_t *buf, siz
         b->ota_active = true;
         b->ota_size = size;
         b->ota_next = 0;
-        b->ota_chunks = 0;
+        b->ota_chunk = 0;
         b->ota_last_pct = 0;
         memcpy(b->ota_sha, p + 4, 32);
         ack(b, side, f.seq, PA_OK, (uint16_t)(PA_MAX_PAYLOAD - 4u));   /* detail = max chunk */
@@ -162,12 +163,21 @@ static void handle_local(pa_bridge_t *b, pa_side_t side, const uint8_t *buf, siz
         if (f.len < 5) { ack(b, side, f.seq, PA_ERR_BAD_ARG, 0); return; }
         uint32_t off = rd32(p);
         size_t n = f.len - 4u;
-        if (off + n <= b->ota_next) return;                          /* duplicate (a retry): already written */
-        if (off != b->ota_next || off + n > b->ota_size) { ota_fail(b, side, f.seq, PA_ERR_WRONG_STATE); return; }
+        if (off + n > b->ota_size) { ack(b, side, f.seq, PA_ERR_BAD_ARG, 0); return; }
+        if (b->ota_chunk == 0) b->ota_chunk = (uint32_t)n;
+        /* ACKed by position, so a resent window gets the same ACK: the chunk that ends each
+         * PA_OTA_ACK_EVERY window, and the image's last chunk. */
+        const bool window_end = (off / b->ota_chunk) % PA_OTA_ACK_EVERY == PA_OTA_ACK_EVERY - 1u || off + n == b->ota_size;
+        if (off + n <= b->ota_next) {                                /* a resent chunk already written */
+            if (window_end) ack(b, side, f.seq, PA_OK, 0);
+            return;
+        }
+        /* A chunk after a gap (one was lost on the way): refused, and the sender resends the
+         * window. The update itself goes on. */
+        if (off != b->ota_next) { ack(b, side, f.seq, PA_ERR_WRONG_STATE, 0); return; }
         if (!b->h.ota_write(b->h.ctx, p + 4, n)) { ota_fail(b, side, f.seq, PA_ERR_STORAGE); return; }
         b->ota_next += (uint32_t)n;
-        b->ota_chunks++;
-        if (b->ota_chunks % PA_OTA_ACK_EVERY == 0) ack(b, side, f.seq, PA_OK, 0);
+        if (window_end) ack(b, side, f.seq, PA_OK, 0);
         uint8_t pct = (uint8_t)((uint64_t)b->ota_next * 100u / b->ota_size);
         if (pct >= b->ota_last_pct + 10u) { b->ota_last_pct = pct; ota_progress(b, side, 1, pct); }
         return;

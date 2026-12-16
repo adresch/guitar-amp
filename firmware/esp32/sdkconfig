@@ -720,7 +720,7 @@ CONFIG_PARTITION_TABLE_MD5=y
 # Pocket amp
 #
 # default:
-CONFIG_PA_REQUIRE_PAIRING_WINDOW=y
+# CONFIG_PA_REQUIRE_PAIRING_WINDOW is not set
 # end of Pocket amp
 
 #
@@ -1826,8 +1826,7 @@ CONFIG_SPI_SLAVE_ISR_IN_IRAM=y
 #
 # ESP-Driver:UART Configurations
 #
-# default:
-# CONFIG_UART_ISR_IN_IRAM is not set
+CONFIG_UART_ISR_IN_IRAM=y
 # end of ESP-Driver:UART Configurations
 
 #
@@ -4120,7 +4119,7 @@ CONFIG_VFS_SUPPORT_SELECT=y
 # default:
 CONFIG_VFS_SUPPRESS_SELECT_DEBUG_OUTPUT=y
 # default:
-# CONFIG_VFS_SELECT_IN_RAM is not set
+CONFIG_VFS_SELECT_IN_RAM=y
 # default:
 # CONFIG_VFS_SUPPORT_TERMIOS is not set
 # default:

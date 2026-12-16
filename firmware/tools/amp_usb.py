@@ -10,6 +10,9 @@
                                                  (needs Daisy firmware with the pass-through and a
                                                  running ESP32 firmware; J4 is still the way to
                                                  flash a blank or broken ESP32)
+  amp_usb.py daisy-flash COM8 pocket_amp.bin     update the Daisy firmware over its USB serial port, as
+                                                 the app does (no DFU button needed; needs Daisy
+                                                 firmware 0.3 or later already running)
 
 PORT is the Daisy's serial port (COM8, /dev/cu.usbmodem...), or "auto" to find it.
 Needs pyserial: `pip install pyserial`, or run it with ESP-IDF's Python, which has it
@@ -122,8 +125,10 @@ def file_id(data):
 
 FILE_LIST, FILE_LIST_RESP, FILE_BEGIN, FILE_CHUNK, FILE_END, FILE_DELETE, FILE_ADDED = range(0x70, 0x77)
 SET_PARAM, ACK = 0x30, 0x7F
+HELLO, HELLO_RESP = 0x01, 0x02
+FW_BEGIN, FW_CHUNK, FW_END, FW_PROGRESS = 0x80, 0x81, 0x82, 0x83
 BT_GET_INFO, BT_INFO, ESP_FW_BEGIN, ESP_FW_CHUNK, ESP_FW_END = 0xE0, 0xE1, 0xE4, 0xE5, 0xE6
-OTA_ACK_EVERY = 8   # the ESP32 ACKs every 8th chunk (pa_bridge.h PA_OTA_ACK_EVERY)
+OTA_ACK_EVERY = 8   # the ESP32 ACKs the chunk ending each window of 8 (pa_bridge.h PA_OTA_ACK_EVERY)
 STATUS = {0: 'OK', 1: 'BAD_FRAME', 2: 'UNKNOWN_TYPE', 3: 'BAD_ARG', 4: 'BUSY', 5: 'NOT_FOUND',
           6: 'CPU_LIMIT', 7: 'STORAGE_FULL', 8: 'STORAGE', 9: 'CRC_MISMATCH', 10: 'WRONG_STATE',
           11: 'VERSION_MISMATCH'}
@@ -197,6 +202,7 @@ class Amp:
         self.verbose = verbose
         self.buf, self.in_frame, self.text = bytearray(), False, bytearray()
         self.frames, self.seq = [], 0
+        self.retries = 0
 
     def close(self):
         self.s.close()
@@ -319,24 +325,73 @@ class Amp:
         t0 = time.time()
         for w in range(0, len(offsets), OTA_ACK_EVERY):
             window = offsets[w:w + OTA_ACK_EVERY]
-            for attempt in range(4):
+            for attempt in range(6):
                 seqs = [self.send(ESP_FW_CHUNK, struct.pack('<I', o) + image[o:o + chunk]) for o in window]
-                if len(window) < OTA_ACK_EVERY:   # the last, partial window has no ACK: END checks it
-                    st = 0
-                    break
-                st, _ = self.ack(seqs[-1], 3.0)   # a resent chunk that was already written is ignored
+                # The ESP32 ACKs the chunk ending each window and the image's last chunk, and refuses
+                # (WRONG_STATE) chunks after one that got lost: then the window goes again. A chunk
+                # it already has is accepted again. ESP32 firmware before this fix aborted instead.
+                st, _ = self.ack(seqs[-1], 3.0)
                 if st == 0:
                     break
-                if st is not None:
+                if st is None and attempt >= 1 and w + OTA_ACK_EVERY >= len(offsets):
+                    break   # ESP32 firmware before the fix never ACKs the last partial window: END checks it
+                if st is not None and st != 10:
                     raise RuntimeError('ESP_FW_CHUNK: ' + STATUS.get(st, str(st)) + ' (start again)')
+                self.retries += 1
             else:
-                raise TimeoutError('chunks not acknowledged')
+                raise TimeoutError('chunks not acknowledged (an ESP32 firmware older than the resend fix '
+                                   'gives up after a lost chunk: run the command again)')
             done = min(len(image), (w + OTA_ACK_EVERY) * chunk)
             print(f'\r  {done}/{len(image)} bytes  {100 * done // len(image)} %', end='', flush=True)
         st, _ = self.request(ESP_FW_END, timeout=20.0, retries=0)   # the ESP32 checks the SHA-256 first
-        print(f'  ({time.time() - t0:.1f} s)')
+        print(f'  ({time.time() - t0:.1f} s, {self.retries} window(s) resent)')
         if st != 0:
             raise RuntimeError('ESP_FW_END: ' + STATUS.get(st, str(st)))
+
+    def daisy_version(self, timeout=1.0):
+        """Daisy firmware version "x.y.z" from HELLO, or None."""
+        seq = self.send(HELLO, bytes([1, 0]))
+        t, p = self.wait(seq, timeout, (HELLO_RESP,))
+        return '.'.join(str(v) for v in p[2:5]) if t is not None else None
+
+    def daisy_flash(self, image, chunk=512):
+        """Daisy firmware update (docs/protocol.md 4.9): stage, verify, install, reboot."""
+        st, maxchunk = self.request(FW_BEGIN, bytes([1]) + struct.pack('<I', len(image)) + hashlib.sha256(image).digest())
+        if st != 0:
+            raise RuntimeError('FW_BEGIN: ' + STATUS.get(st, str(st)))
+        chunk = min(chunk, maxchunk or chunk)
+        offsets = list(range(0, len(image), chunk))
+        t0 = time.time()
+        for w in range(0, len(offsets), 8):
+            window = offsets[w:w + 8]
+            for attempt in range(4):
+                seqs = [self.send(FW_CHUNK, struct.pack('<I', o) + image[o:o + chunk]) for o in window]
+                # ACKed: the chunk ending each 8-chunk window, the image's last chunk. A resent chunk
+                # that was already written is accepted again.
+                st, _ = self.ack(seqs[-1], 3.0)
+                if st == 0:
+                    break
+                if st is not None and attempt == 3:
+                    raise RuntimeError('FW_CHUNK: ' + STATUS.get(st, str(st)))
+            else:
+                raise TimeoutError('chunks not acknowledged')
+            done = min(len(image), (w + 8) * chunk)
+            print(f'\r  {done}/{len(image)} bytes  {100 * done // len(image)} %', end='', flush=True)
+        print(f'  ({time.time() - t0:.1f} s)')
+        st, _ = self.request(FW_END, timeout=5.0, retries=0)   # the Daisy checks the SHA-256 first
+        if st != 0:
+            raise RuntimeError('FW_END: ' + STATUS.get(st, str(st)))
+        # then it installs (a few seconds) and reboots; FW_PROGRESS stage 4 = done, 255 = failed
+        end = time.time() + 30
+        while time.time() < end:
+            self._pump()
+            for i, (t, sq, p) in enumerate(self.frames):
+                if t == FW_PROGRESS and len(p) >= 2 and p[1] in (4, 255):
+                    del self.frames[i]
+                    if p[1] == 255:
+                        raise RuntimeError('the Daisy could not install the update; it keeps the old firmware')
+                    return
+        raise TimeoutError('no install result from the Daisy within 30 s')
 
     def set_param(self, slot, param, value):
         self.send(SET_PARAM, struct.pack('<BBf', slot, param, value))
@@ -352,6 +407,7 @@ def main():
     c.add_argument('--name', help='name shown in the app (default: the file name)')
     c = sub.add_parser('files'); c.add_argument('port')
     c = sub.add_parser('delete'); c.add_argument('port'); c.add_argument('id')
+    c = sub.add_parser('daisy-flash'); c.add_argument('port'); c.add_argument('bin', help='Daisy image (firmware/daisy/build/pocket_amp.bin)')
     c = sub.add_parser('esp-flash'); c.add_argument('port'); c.add_argument('bin', help='ESP-IDF app image (build/pocket_amp_esp32.bin)')
     a = ap.parse_args()
 
@@ -372,6 +428,38 @@ def main():
         elif a.cmd == 'delete':
             st, _ = amp.request(FILE_DELETE, struct.pack('<I', int(a.id, 16)))
             print('deleted' if st == 0 else 'error: ' + STATUS.get(st, str(st)))
+        elif a.cmd == 'daisy-flash':
+            image = open(a.bin, 'rb').read()
+            sp, reset = struct.unpack_from('<II', image, 0) if len(image) >= 8 else (0, 0)
+            if not (0x20000000 <= sp <= 0x24080000 and 0x24000000 <= reset < 0x24078000):
+                raise SystemExit(f'{a.bin} is not a Daisy firmware image (expected firmware/daisy/build/pocket_amp.bin)')
+            before = amp.daisy_version()
+            if before is None:
+                raise SystemExit('no answer from the Daisy: wrong port, or the amp is not running its firmware '
+                                 '(then use `make program-dfu`)')
+            print(f'Daisy firmware {before}: sending {len(image)} bytes')
+            try:
+                amp.daisy_flash(image)
+            except RuntimeError as e:
+                if 'UNKNOWN_TYPE' in str(e):
+                    raise SystemExit('this Daisy firmware is older than 0.3 and cannot update itself: '
+                                     'flash it once with `make program-dfu`')
+                raise
+            print('installed; the Daisy is rebooting')
+            amp.close()
+            after, t_end = None, time.time() + 25
+            while after is None and time.time() < t_end:   # its USB port goes away and comes back
+                time.sleep(1)
+                try:
+                    amp = Amp(a.port, a.v)
+                    after = amp.daisy_version()
+                    if after is None:
+                        amp.close()
+                except (Exception, SystemExit):   # not back on USB yet
+                    pass
+            print(f'Daisy back: firmware {after}' if after else 'the Daisy did not answer within 25 s')
+            if after is None:
+                return
         elif a.cmd == 'esp-flash':
             image = open(a.bin, 'rb').read()
             if not image or image[0] != 0xE9:

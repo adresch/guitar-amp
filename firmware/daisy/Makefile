@@ -11,7 +11,7 @@ APP_TYPE = BOOT_SRAM
 CPP_SOURCES = src/main.cpp \
 	core/blocks.cpp core/catalog.cpp core/chain.cpp core/presets.cpp \
 	core/engine.cpp core/tuner.cpp core/protocol_server.cpp \
-	core/file_store.cpp core/ir.cpp
+	core/file_store.cpp core/ir.cpp core/fw_update.cpp core/sha256.cpp
 
 LIBDAISY_DIR ?= ../third_party/libDaisy
 DAISYSP_DIR ?= ../third_party/DaisySP
@@ -26,3 +26,8 @@ C_INCLUDES += -Icore -I../common
 # Debug log over the Daisy's micro-USB (USB serial port). Build without it: make PA_USB_LOG=0
 PA_USB_LOG ?= 1
 C_DEFS += -DPA_USB_LOG=$(PA_USB_LOG)
+
+# Third number of the firmware version (protocol_server.h fwDaisy), e.g. for a test build:
+#   make BUILD_DIR=build_test PA_FW_PATCH=1
+PA_FW_PATCH ?= 0
+C_DEFS += -DPA_FW_PATCH=$(PA_FW_PATCH)

@@ -20,7 +20,7 @@ typedef enum { PA_SIDE_BLE = 0, PA_SIDE_UART = 1 } pa_side_t;
 #define PA_SIDES_BOTH 3u
 
 #define PA_BLE_MAX_PACKET 512u        /* largest notification we build (MTU 515) */
-#define PA_OTA_ACK_EVERY  8u
+#define PA_OTA_ACK_EVERY  8u   /* ESP_FW_CHUNK: ACK the chunk ending each window of 8, and the last */
 #define PA_PAIRING_SECONDS 60u
 
 typedef struct {
@@ -70,7 +70,7 @@ typedef struct {
 
     /* OTA */
     bool ota_active;
-    uint32_t ota_size, ota_next, ota_chunks;
+    uint32_t ota_size, ota_next, ota_chunk;   /* ota_chunk: size of the first chunk, 0 before it */
     uint8_t ota_sha[32];
     uint8_t ota_last_pct;
 

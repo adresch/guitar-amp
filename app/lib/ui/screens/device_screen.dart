@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../client/auto_connect.dart';
 import '../../protocol/protocol.dart';
 import '../common.dart';
+import '../firmware_update.dart';
 
 class DeviceScreen extends StatefulWidget {
   const DeviceScreen({super.key, required this.onDisconnect});
@@ -117,7 +118,15 @@ class _DeviceScreenState extends State<DeviceScreen> {
       _GlobalSlider(keyId: GlobalKeys.led, label: 'LED brightness', min: 0, max: 100, unit: '%'),
       const SizedBox(height: 18),
       const Text('ABOUT', style: TextStyle(color: Palette.faint, fontSize: 11, letterSpacing: 2, fontWeight: FontWeight.w700)),
-      ListTile(title: const Text('Amp firmware'), trailing: Text(v(c.fwDaisy))),
+      ListTile(
+        title: const Text('Amp firmware'),
+        subtitle: const Text('Update from a pocket_amp.bin file'),
+        trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+          Text(v(c.fwDaisy)),
+          const SizedBox(width: 8),
+          OutlinedButton(onPressed: () => pickAndUpdateFirmware(context, c), child: const Text('Update…')),
+        ]),
+      ),
       ListTile(title: const Text('Bluetooth firmware'), trailing: Text(c.fwEsp.every((x) => x == 0) ? 'Unknown' : v(c.fwEsp))),
       if (AutoConnect.instance.supported)
         SwitchListTile(

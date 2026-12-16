@@ -2,6 +2,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:crypto/crypto.dart' show sha256;
 import 'package:flutter/foundation.dart';
 
 import '../protocol/ir_file.dart';
@@ -209,6 +210,11 @@ class AmpClient extends ChangeNotifier {
       case Msg.levelMeter:
         meterIn = r.i8();
         meterOut = r.i8();
+      case Msg.fwProgress:   // target, stage (1 receiving, 2 verifying, 3 installing, 4 done, 255 failed), pct
+        r.u8();
+        final stage = r.u8();
+        if ((stage == 4 || stage == 255) && !(_fwDone?.isCompleted ?? true)) _fwDone!.complete(stage);
+        return;
       default:
         return;
     }
@@ -411,6 +417,18 @@ class AmpClient extends ChangeNotifier {
         timeout: const Duration(seconds: 3));
     var chunk = ByteData.sublistView(begin.payload).getUint16(1, Endian.little);
     if (chunk == 0) chunk = 128;
+    await _sendChunks(Msg.fileChunk, data, chunk, onProgress);
+    await request(Msg.fileEnd, [], timeout: const Duration(seconds: 5));
+    await refreshFiles();
+    return fileId(data);
+  }
+
+  /// Sends [data] as `offset u32 · bytes` chunks of [type], 8 at a time. The amp ACKs the chunk that
+  /// ends each 8-chunk window and the last chunk, plus any chunk that fails; a window without its ACK
+  /// is sent again (the amp accepts a chunk it already has).
+  Future<void> _sendChunks(int type, Uint8List data, int chunk, void Function(double)? onProgress) async {
+    final t = _t;
+    if (t == null) throw StateError('Not connected');
     final offsets = [for (var o = 0; o < data.length; o += chunk) o];
     for (var w = 0; w < offsets.length; w += 8) {
       final window = offsets.sublist(w, math.min(w + 8, offsets.length));
@@ -426,7 +444,7 @@ class AmpClient extends ChangeNotifier {
           final w8 = ByteWriter()
             ..u32(o)
             ..bytes(data.sublist(o, math.min(o + chunk, data.length)));
-          await t.send(Frame(Msg.fileChunk, _seq, w8.take()).encode());
+          await t.send(Frame(type, _seq, w8.take()).encode());
         }
         // The amp ACKs the chunk that ends each 8-chunk window (and the file's last chunk), plus
         // any chunk that fails.
@@ -440,17 +458,56 @@ class AmpClient extends ChangeNotifier {
             _pending.remove(s);
           }
         }
+        int? failed;
         for (final c in waits.where((c) => c.isCompleted)) {
           final f = await c.future;
-          if (f.type == Msg.ack && f.payload.isNotEmpty && f.payload[0] != Status.ok) throw AmpError(f.payload[0]);
+          if (f.type == Msg.ack && f.payload.isNotEmpty && f.payload[0] != Status.ok) failed ??= f.payload[0];
         }
+        // "wrong state": a chunk before it went missing, so the amp refused the ones after: send the
+        // window again.
+        if (failed == Status.wrongState && attempt < 3) continue;
+        if (failed != null) throw AmpError(failed);
         break;
       }
       onProgress?.call(math.min(1.0, (w + window.length) * chunk / data.length));
     }
-    await request(Msg.fileEnd, [], timeout: const Duration(seconds: 5));
-    await refreshFiles();
-    return fileId(data);
+  }
+
+  // ---------------------------------------------------------------- firmware update (§4.9)
+  Completer<int>? _fwDone;
+
+  /// Updates the amp's own (Daisy) firmware: sends the image, which the amp checks (SHA-256) and
+  /// installs, then waits for the amp to restart and connects again. [onStage] gets 'Sending',
+  /// 'Checking', 'Installing' and 'Restarting'; [onProgress] the share sent.
+  Future<void> updateFirmware(Uint8List image,
+      {void Function(String)? onStage, void Function(double)? onProgress}) async {
+    final t = _t;
+    if (t == null) throw StateError('Not connected');
+    if (firmwareTarget(image) != FirmwareTarget.daisy) throw StateError('This is not an amp (Daisy) firmware file');
+    onStage?.call('Sending');
+    final begin = await request(
+        Msg.fwBegin, (ByteWriter()..u8(1)..u32(image.length)..bytes(sha256.convert(image).bytes)).take(),
+        timeout: const Duration(seconds: 3));
+    var chunk = ByteData.sublistView(begin.payload).getUint16(1, Endian.little);
+    if (chunk == 0) chunk = 256;
+    await _sendChunks(Msg.fwChunk, image, chunk, onProgress);
+    onStage?.call('Checking');
+    _fwDone = Completer<int>();
+    await request(Msg.fwEnd, [], timeout: const Duration(seconds: 6), retries: 0);
+    onStage?.call('Installing');
+    final stage = await _fwDone!.future.timeout(const Duration(seconds: 30));
+    _fwDone = null;
+    if (stage != 4) throw StateError('The amp could not install the update; it keeps its current firmware');
+
+    // The amp restarts (its Bluetooth may restart with it): connect again.
+    onStage?.call('Restarting');
+    await Future<void>.delayed(const Duration(seconds: 4));
+    for (var attempt = 0; attempt < 5; attempt++) {
+      await connect(t);
+      if (state == LinkState.ready) return;
+      await Future<void>.delayed(const Duration(seconds: 3));
+    }
+    throw StateError('Updated, but the amp did not reconnect: connect to it again');
   }
 
   /// Converts a WAV (or .pair) file and uploads it as a cab IR. Returns its file ID.

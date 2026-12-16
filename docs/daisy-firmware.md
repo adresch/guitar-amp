@@ -12,10 +12,11 @@ The audio and control firmware for the Daisy Seed. It speaks the protocol in [pr
 ## Status
 | | |
 |---|---|
-| **Tested on a computer** | 277 protocol and engine checks pass (`make test`): every message type the app uses, chain limits, saving and reloading through storage, the UART framing and the tuner (within 1 cent on 65–330 Hz test tones). All six factory presets render with no NaN or runaway feedback, at −13 to −16 dBFS RMS. |
+| **Tested on a computer** | 315 protocol and engine checks pass (`make test`): every message type the app uses, chain limits, saving and reloading through storage, the UART framing, the firmware update (staging, SHA-256, refusing bad images, install) and the tuner (within 1 cent on 65–330 Hz test tones). All six factory presets render with no NaN or runaway feedback, at −13 to −16 dBFS RMS. |
 | **Compiled, not run** | Builds for the STM32H750 with ARM GCC 13.3 and current libDaisy with no warnings from this code: a 131 KB image (run from SRAM through the Daisy bootloader), 108 KB of the 128 KB fast data RAM (DTCM) used, and 8 MB of SDRAM for the effect arenas. It has never run on a Daisy, so the first power-up is still the real test. |
 | **Not listened to** | The amp, cab and effect voicings are designed and measured, not tuned by ear. Expect to adjust them once you hear them through the real input stage. |
-| **Not implemented** | Neural captures, firmware update over Bluetooth, USB audio. |
+| **Firmware update from the app** | Daisy firmware 0.3 updates itself over Bluetooth or USB (app: Device → Amp firmware → Update…; computer: `amp_usb.py daisy-flash`). Tried on board 1 over USB: 183 KB sent in 5 s, installed in 3 s, back after a restart, both from `amp_usb.py` and from the app's own code (`app/test/usb_amp_test.dart`). How it works and what happens if it fails: [core/fw_update.h](../firmware/daisy/core/fw_update.h). |
+| **Not implemented** | Neural captures, USB audio. |
 
 ## How it works
 ```
@@ -78,6 +79,7 @@ cd firmware/daisy/host && make render
    ```bash
    cd firmware/daisy && make program-dfu
    ```
+   From firmware 0.3 on, later updates don't need the buttons: send `pocket_amp.bin` from the app (Device → Amp firmware → Update…) or with `python firmware/tools/amp_usb.py daisy-flash auto firmware/daisy/build/pocket_amp.bin`. A Daisy that won't start any more still recovers with the DFU steps above.
 6. **First boot:** the QSPI holds no saved presets yet, so the factory bank loads. Plug in headphones, turn up the pot, and you should hear preset 01.
 
 ## Bluetooth music
@@ -115,6 +117,7 @@ python firmware/tools/amp_usb.py ir-upload COM8 my_cab.wav --slot 3   # upload a
 python firmware/tools/amp_usb.py files COM8
 python firmware/tools/amp_usb.py delete COM8 2a3906
 python firmware/tools/amp_usb.py esp-flash COM8 firmware/esp32/build/pocket_amp_esp32.bin   # update the ESP32 through the Daisy
+python firmware/tools/amp_usb.py daisy-flash COM8 firmware/daisy/build/pocket_amp.bin       # update the Daisy itself (0.3+)
 ```
 
 ## Robustness

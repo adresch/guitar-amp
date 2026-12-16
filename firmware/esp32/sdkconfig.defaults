@@ -21,3 +21,7 @@ CONFIG_BT_BLE_SMP_ENABLE=y
 # Console stays on UART0 (J4 header); UART2 is the Daisy link
 CONFIG_ESP_CONSOLE_UART_DEFAULT=y
 CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+
+# Keep receiving from the Daisy while flash is being written or erased (firmware update): with the
+# UART interrupt in flash, a 20 ms erase overflows the 128-byte FIFO at 921600 baud and bytes are lost.
+CONFIG_UART_ISR_IN_IRAM=y

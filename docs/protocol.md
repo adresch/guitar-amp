@@ -240,7 +240,7 @@ Over Bluetooth Low Energy this gives roughly 5–20 KB/s, so a 40 KB capture tak
 | `0x82` → | `FW_END` | → `ACK`, then the amp verifies the SHA-256 and installs the update |
 | `0x83` ⇠ | `FW_PROGRESS` | `target u8 · stage u8 (1 receiving, 2 verifying, 3 installing, 4 done, 255 failed) · pct u8` |
 
-- **Daisy:** the image is staged in the second half of the QSPI flash. A small bootloader copies it into place after reboot and keeps the old image if the SHA-256 doesn't match.
+- **Daisy (firmware 0.3+):** `FW_BEGIN`'s `ACK` detail is the chunk size (512). Chunks must arrive in order; one that is already stored is accepted again, and one after a gap gets `ACK WRONG_STATE`, so the sender resends that window. The image goes to a staging area (QSPI 0x100000) while the old firmware keeps running. `FW_END` checks the size, the SHA-256 and that the image is a Daisy app (stack pointer and reset vector in SRAM): `ACK CRC_MISMATCH` or `BAD_ARG` leave everything as it was. After `ACK OK` the Daisy mutes the output, copies the image over its app area (QSPI 0x40000, which the Electro-Smith bootloader loads into SRAM at boot), checks the SHA-256 again, sends `FW_PROGRESS` done (or failed, keeping the running firmware), and restarts. The ESP32 forwards these frames like any other, so the app uses the same flow over Bluetooth. Only one transport can update at a time (`BUSY`). A power cut in the 3 s copy leaves a Daisy that needs the USB DFU recovery (`make program-dfu`); [core/fw_update.h](../firmware/daisy/core/fw_update.h).
 - **ESP32:** updated by the ESP32 itself (§4.10). On this board the ESP32's ROM bootloader listens only on UART0, which goes to the J4 header rather than the Daisy, so the Daisy can't flash a blank ESP32. It can pass an update through to the running ESP32 firmware, though: `0xE*` frames that reach the Daisy over USB go to the ESP32 unchanged, and the ESP32's replies (`ACK`, `BT_INFO` with a seq, `ESP_FW_PROGRESS`) come back to USB (`firmware/tools/amp_usb.py esp-flash`). The ESP32 firmware therefore uses the standard ESP-IDF OTA scheme: two app partitions in its 4 MB flash, the new image written to the inactive one, then a reboot. Bluetooth drops during the reboot, so the app shows "Reconnecting…" and waits for the ESP32 to come back. A failed image rolls back automatically.
 
 ### 4.10 ESP32-local messages (handled by the ESP32, not forwarded)
@@ -251,7 +251,7 @@ Over Bluetooth Low Energy this gives roughly 5–20 KB/s, so a 40 KB capture tak
 | `0xE2` → | `BT_SET_NAME` | `name char[24]` (applied after reboot) |
 | `0xE3` → | `BT_FORGET_ALL` | — |
 | `0xE4` → | `ESP_FW_BEGIN` | `size u32 · sha256 u8[32]` |
-| `0xE5` → | `ESP_FW_CHUNK` | Same as `FILE_CHUNK` |
+| `0xE5` → | `ESP_FW_CHUNK` | Same as `FILE_CHUNK`; ACKed on the chunk ending each window of 8 and on the last chunk; after a lost chunk, `ACK WRONG_STATE` and the window is resent |
 | `0xE6` → | `ESP_FW_END` | → `ACK`, then the ESP32 verifies, switches partitions and reboots |
 | `0xE7` ⇠ | `ESP_FW_PROGRESS` | Same as `FW_PROGRESS` (`target = 2`) |
 | `0xE8` → | `BT_PAIRING` | `on u8` — sent by the **Daisy** when both preset buttons are held for 3 s; the ESP32 opens pairing for 60 s, or until a phone pairs or connects |
@@ -267,6 +267,6 @@ The ESP32 consumes every `0xE*` frame, whichever side it comes from, and answers
 4. **Setlists and favorites** are lists of preset numbers stored in the app. Sharing a preset exports JSON: the `key`-based blocks plus the parameter values *by key*, so a shared preset still loads correctly after the catalog's numbering changes.
 
 ## 6. Open points (decide before v1.0 is final)
-- Firmware update (§4.9) is not implemented in the Daisy firmware yet; it answers `ACK UNKNOWN_TYPE`. File transfer (§4.8) works from Daisy firmware 0.2 (cab IRs).
+- Firmware update (§4.9) works for the Daisy from firmware 0.3; older firmware answers `ACK UNKNOWN_TYPE` and needs one USB DFU flash. File transfer (§4.8) works from Daisy firmware 0.2 (cab IRs).
 - Neural capture format and size limit: depends on which capture size runs in real time on the H7 (to measure).
 - Whether "Tuner monitoring" (hear yourself while tuning) is needed.

@@ -451,11 +451,70 @@ void ProtocolServer::OnFrame(int t, const uint8_t* buf, size_t len)
         HandleFile(t, f.type, seq, p, n);
         return;
 
-    // Not implemented yet in this firmware version: firmware update.
+    case PA_FW_BEGIN: case PA_FW_CHUNK: case PA_FW_END:
+        HandleFirmware(t, f.type, seq, p, n);
+        return;
+
     default:
         if (seq != 0) Ack(t, seq, PA_ERR_UNKNOWN_TYPE, f.type);
         return;
     }
+}
+
+void ProtocolServer::FwProgress(uint8_t stage, uint8_t pct)
+{
+    const uint8_t p[3] = {1, stage, pct};   // target 1 = Daisy
+    if (fwT_ >= 0) Send(fwT_, PA_FW_PROGRESS, 0, p, 3);
+}
+
+void ProtocolServer::HandleFirmware(int t, uint8_t type, uint8_t seq, const uint8_t* p, uint16_t n)
+{
+    if (!fw_) { Ack(t, seq, PA_ERR_UNKNOWN_TYPE, type); return; }
+    switch (type) {
+    case PA_FW_BEGIN: {   // target u8 · size u32 · sha256[32]
+        if (n < 37) { Ack(t, seq, PA_ERR_BAD_ARG); return; }
+        if (p[0] != 1) { Ack(t, seq, PA_ERR_BAD_ARG); return; }   // only the Daisy (ESP32: 0xE4)
+        if ((fw_->Active() || installPending_) && fwT_ != t) { Ack(t, seq, PA_ERR_BUSY); return; }
+        uint16_t chunk = 0;
+        const pa_status_t st = fw_->Begin(U32At(p + 1), p + 5, &chunk);
+        fwT_ = st == PA_OK ? t : -1;
+        fwChunks_ = 0;
+        Ack(t, seq, st, chunk);
+        if (st == PA_OK) FwProgress(1, 0);
+        return;
+    }
+    case PA_FW_CHUNK: {   // same as FILE_CHUNK: ACK the chunk ending each 8-chunk window, the last, and failures
+        if (n < 5) { Ack(t, seq, PA_ERR_BAD_ARG); return; }
+        if (fwT_ != t) { Ack(t, seq, PA_ERR_WRONG_STATE); return; }
+        const uint32_t off = U32At(p);
+        const uint8_t before = fw_->Percent();
+        const pa_status_t st = fw_->Chunk(off, p + 4, n - 4u);
+        const bool windowEnd = ((off / FwUpdate::kMaxChunk) & 7u) == 7u || off + (n - 4u) >= fw_->Size();
+        fwChunks_++;
+        if (st != PA_OK || windowEnd) Ack(t, seq, st, uint16_t(fwChunks_));
+        if (st == PA_OK && fw_->Percent() / 10 != before / 10) FwProgress(1, fw_->Percent());
+        return;
+    }
+    case PA_FW_END: {
+        if (fwT_ != t) { Ack(t, seq, PA_ERR_WRONG_STATE); return; }
+        FwProgress(2, 100);
+        const pa_status_t st = fw_->End();   // size, SHA-256, looks like a Daisy app
+        Ack(t, seq, st);
+        if (st != PA_OK) { FwProgress(255, 0); fwT_ = -1; return; }
+        installPending_ = true;              // the main loop installs and reboots
+        return;
+    }
+    }
+}
+
+bool ProtocolServer::InstallFirmware()
+{
+    if (!fw_) return false;
+    FwProgress(3, 0);
+    const bool ok = fw_->Install() == PA_OK;
+    FwProgress(ok ? 4 : 255, ok ? 100 : 0);
+    if (!ok) fwT_ = -1;
+    return ok;
 }
 
 } // namespace pa

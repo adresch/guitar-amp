@@ -13,7 +13,7 @@ clean:
 # Phone <-> bridge <-> Daisy firmware core, all on the computer
 DAISY = ../../daisy/core
 DAISY_SRC = $(DAISY)/blocks.cpp $(DAISY)/catalog.cpp $(DAISY)/chain.cpp $(DAISY)/presets.cpp \
-            $(DAISY)/engine.cpp $(DAISY)/tuner.cpp $(DAISY)/protocol_server.cpp
+            $(DAISY)/engine.cpp $(DAISY)/tuner.cpp $(DAISY)/protocol_server.cpp $(DAISY)/ir.cpp $(DAISY)/file_store.cpp $(DAISY)/fw_update.cpp $(DAISY)/sha256.cpp
 CXX ?= c++
 e2e: $(BUILD)/test_e2e
 	$(BUILD)/test_e2e

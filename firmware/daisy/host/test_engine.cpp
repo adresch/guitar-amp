@@ -1,4 +1,5 @@
 // Host tests: drive the Daisy engine through the protocol exactly as the app/ESP32 will.
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -8,6 +9,8 @@
 #include "../core/cobs_link.h"
 #include "../core/engine.h"
 #include "../core/protocol_server.h"
+#include "../core/fw_update.h"
+#include "../core/sha256.h"
 
 using namespace pa;
 
@@ -20,6 +23,20 @@ struct MemStorage : Storage {
     int saves = 0;
     bool Load(PersistImage& o) override { if (!has) return false; o = img; return true; }
     bool Save(const PersistImage& i) override { img = i; has = true; saves++; return true; }
+};
+
+// QSPI stand-in: 4 KB erase to 0xFF, writes can only clear bits (as on the real flash).
+struct MemFlash : Flash {
+    std::vector<uint8_t> m = std::vector<uint8_t>(0x200000, 0xFF);
+    int erases = 0, failWritesAt = -1;
+    const uint8_t* Map(uint32_t o) override { return m.data() + o; }
+    bool EraseSector(uint32_t o) override { if (o % 4096) return false; memset(&m[o], 0xFF, 4096); erases++; return true; }
+    bool Write(uint32_t o, const uint8_t* d, size_t n) override
+    {
+        if (failWritesAt >= 0 && o <= uint32_t(failWritesAt) && uint32_t(failWritesAt) < o + n) return false;
+        for (size_t i = 0; i < n; i++) m[o + i] &= d[i];
+        return true;
+    }
 };
 
 struct Capture {
@@ -144,7 +161,7 @@ int main()
         CHECK(rig.app.Find(PA_PRESET_DATA, f));
         pa_preset_data_t pd; memcpy(&pd, f.payload, sizeof pd);
         pa_preset_t pdp; memcpy(&pdp, pd.preset, sizeof pdp);
-        CHECK(pd.index == 0 && pd.dirty == 0 && pdp.slots[1].type_id == kRanchero);
+        CHECK(pd.index == 0 && pd.dirty == 0 && pdp.slots[2].type_id == kRanchero);   // Gate, Squeeze, Ranchero, Cab
 
         // ---- SET_PARAM: clamped, no reply, echoed to the other transport
         pa_set_param_t sp = {1, 0, 99.f};
@@ -169,7 +186,7 @@ int main()
         CHECK(rig.engine.Edit().slots[5].type_id == kDigitalDelay);
         rig.Req(PA_MOVE_BLOCK, {5, 0});                                  // delay to the front
         CHECK(rig.AckStatus() == PA_OK);
-        CHECK(rig.engine.Edit().slots[0].type_id == kDigitalDelay && rig.engine.Edit().slots[2].type_id == kRanchero);
+        CHECK(rig.engine.Edit().slots[0].type_id == kDigitalDelay && rig.engine.Edit().slots[3].type_id == kRanchero);
         rig.Req(PA_SET_BLOCK_ENABLED, {0, 0});
         CHECK(rig.AckStatus() == PA_OK && rig.engine.Edit().slots[0].enabled == 0);
         rig.Req(PA_SET_BLOCK_ENABLED, {7, 1});
@@ -177,10 +194,16 @@ int main()
         rig.Audio(0.2f, 196.f);                                          // process with the edited chain
 
         // ---- CPU budget check (synthetic preset)
-        pa_preset_t heavy; MakeInitPreset(heavy);
-        for (int s = 2; s < 8; s++) SetSlotBlock(heavy, s, kHall);
+        // Costs are the measured ones from the catalog, so this follows them if they're re-measured.
+        const int amp = FindBlock(kRanchero)->cpuCost, cab = FindBlock(kCab)->cpuCost, hall = FindBlock(kHall)->cpuCost;
+        const int fit = (int(PA_CPU_BUDGET) - amp - cab) / hall;         // halls that fit next to amp + cab
+        CHECK(fit >= 1 && fit < 6);
+        pa_preset_t heavy; MakeInitPreset(heavy);                        // Ranchero + cab
+        for (int s = 2; s < 2 + fit; s++) SetSlotBlock(heavy, s, kHall);
         CHECK(CheckChainLimits(heavy) == PA_OK);
-        CHECK(ChainCpuCost(heavy) == 120 + 40 + 6 * 40);                // Ranchero + cab + 6 halls
+        CHECK(ChainCpuCost(heavy) == amp + cab + fit * hall);
+        SetSlotBlock(heavy, 2 + fit, kHall);                             // one more is over the budget
+        CHECK(CheckChainLimits(heavy) == PA_ERR_CPU_LIMIT);
 
         // ---- save to 10, load another, persistence
         rig.Req(PA_SET_PRESET_FIELD, Cat({3}, std::vector<uint8_t>(24, 0)));
@@ -329,6 +352,109 @@ int main()
         n = pa_frame_build(fr, sizeof fr, PA_ESP_FW_BEGIN, 7, begin, sizeof begin);
         rig2.server.OnFrame(rig2.tOther, fr, n);
         CHECK(rig2.other.Find(PA_ACK, f) && f.payload[0] == PA_ERR_UNKNOWN_TYPE);
+    }
+
+    // ---- SHA-256 known answers (FIPS 180-4)
+    {
+        auto hex = [](const uint8_t* h) { char s[65]; for (int i = 0; i < 32; i++) snprintf(s + 2 * i, 3, "%02x", h[i]); return std::string(s); };
+        uint8_t h[32];
+        Sha256::Hash(reinterpret_cast<const uint8_t*>("abc"), 3, h);
+        CHECK(hex(h) == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+        const char* two = "abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq";
+        Sha256::Hash(reinterpret_cast<const uint8_t*>(two), strlen(two), h);
+        CHECK(hex(h) == "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1");
+        std::vector<uint8_t> mil(1000000, 'a');
+        Sha256 s; for (size_t i = 0; i < mil.size(); i += 777) s.Update(mil.data() + i, std::min<size_t>(777, mil.size() - i));
+        s.Final(h);
+        CHECK(hex(h) == "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0");
+    }
+
+    // ---- Daisy firmware update (§4.9): stage, verify, install
+    {
+        MemStorage st;
+        Rig rig(&st);
+        MemFlash flash;
+        uint8_t ram[FwUpdate::kSector];
+        FwUpdate fw; fw.Init(&flash, ram);
+        rig.server.SetFirmware(&fw);
+        // a fake app image: SP in DTCM, reset vector in AXI SRAM (Thumb), then pseudo-random bytes
+        std::vector<uint8_t> img(70001);
+        uint32_t x = 12345; for (auto& b : img) { x = x * 1103515245u + 12345u; b = uint8_t(x >> 16); }
+        const uint32_t sp = 0x20020000u, rv = 0x240007B5u;
+        memcpy(img.data(), &sp, 4); memcpy(img.data() + 4, &rv, 4);
+        uint8_t sha[32]; Sha256::Hash(img.data(), img.size(), sha);
+        const std::vector<uint8_t> oldApp(flash.m.begin() + FwUpdate::kAppOffset, flash.m.begin() + FwUpdate::kAppOffset + 80000);
+        auto begin = [&](uint32_t size, const uint8_t* h, uint8_t target = 1) {
+            std::vector<uint8_t> b{target}; b.resize(37); memcpy(&b[1], &size, 4); memcpy(&b[5], h, 32);
+            rig.Req(PA_FW_BEGIN, b);
+        };
+        auto chunk = [&](uint32_t off, size_t n) {
+            std::vector<uint8_t> b(4 + n); memcpy(b.data(), &off, 4); memcpy(&b[4], &img[off], n);
+            rig.Req(PA_FW_CHUNK, b);
+        };
+        auto send = [&]() { for (uint32_t off = 0; off < img.size(); off += 512) chunk(off, std::min<size_t>(512, img.size() - off)); };
+        pa_frame_t f;
+
+        begin(uint32_t(img.size()), sha, 2);                        // target 2 isn't the Daisy
+        CHECK(rig.AckStatus() == PA_ERR_BAD_ARG);
+        begin(600u * 1024u, sha);                                    // too big for the SRAM
+        CHECK(rig.AckStatus() == PA_ERR_BAD_ARG);
+        rig.Req(PA_FW_CHUNK, {0, 0, 0, 0, 1});                       // no BEGIN yet
+        CHECK(rig.AckStatus() == PA_ERR_WRONG_STATE);
+
+        begin(uint32_t(img.size()), sha);
+        CHECK(rig.AckStatus() == PA_OK && rig.app.Find(PA_ACK, f) && (f.payload[1] | f.payload[2] << 8) == 512);
+        CHECK(rig.app.Find(PA_FW_PROGRESS, f) && f.payload[0] == 1 && f.payload[1] == 1);
+        // ACKs: only at the end of each 8-chunk window
+        chunk(0, 512); CHECK(rig.app.frames.empty() || !rig.app.Find(PA_ACK, f));
+        for (uint32_t off = 512; off < 7 * 512; off += 512) chunk(off, 512);
+        chunk(7 * 512, 512); CHECK(rig.AckStatus() == PA_OK);
+        chunk(7 * 512, 512); CHECK(rig.AckStatus() == PA_OK);        // a resent chunk is accepted
+        chunk(10 * 512, 512); CHECK(rig.AckStatus() == PA_ERR_WRONG_STATE);   // a gap is refused
+        for (uint32_t off = 8 * 512; off < img.size(); off += 512) chunk(off, std::min<size_t>(512, img.size() - off));
+        CHECK(rig.AckStatus() == PA_OK);                             // last chunk ACKed
+        CHECK(memcmp(&flash.m[FwUpdate::kStageOffset], img.data(), img.size()) == 0);
+        CHECK(memcmp(&flash.m[FwUpdate::kAppOffset], oldApp.data(), oldApp.size()) == 0);   // app untouched so far
+        rig.Req(PA_FW_END);
+        CHECK(rig.AckStatus() == PA_OK && rig.app.Find(PA_FW_PROGRESS, f) && f.payload[1] == 2);
+        CHECK(rig.server.TakeFirmwareInstall() && !rig.server.TakeFirmwareInstall());
+        rig.app.Clear();
+        CHECK(rig.server.InstallFirmware());
+        CHECK(memcmp(&flash.m[FwUpdate::kAppOffset], img.data(), img.size()) == 0);
+        CHECK(rig.app.Count(PA_FW_PROGRESS) == 2 && rig.app.frames.back()[0] != 0);
+        { pa_frame_t last; pa_frame_parse(rig.app.frames.back().data(), rig.app.frames.back().size(), &last);
+          CHECK(last.type == PA_FW_PROGRESS && last.payload[1] == 4 && last.payload[2] == 100); }
+
+        // wrong hash: refused at END, nothing installed
+        std::vector<uint8_t> appNow(flash.m.begin() + FwUpdate::kAppOffset, flash.m.begin() + FwUpdate::kAppOffset + img.size());
+        uint8_t bad[32]; memcpy(bad, sha, 32); bad[0] ^= 1;
+        begin(uint32_t(img.size()), bad); send(); rig.Req(PA_FW_END);
+        CHECK(rig.AckStatus() == PA_ERR_CRC_MISMATCH && !rig.server.TakeFirmwareInstall());
+        CHECK(rig.app.Find(PA_FW_PROGRESS, f) && rig.app.frames.back().size() > 0);
+        // not a Daisy app (e.g. an ESP32 image starts with 0xE9): refused at END
+        img[0] = 0xE9; img[1] = img[2] = img[3] = 0; Sha256::Hash(img.data(), img.size(), sha);
+        begin(uint32_t(img.size()), sha); send(); rig.Req(PA_FW_END);
+        CHECK(rig.AckStatus() == PA_ERR_BAD_ARG && !rig.server.TakeFirmwareInstall());
+        CHECK(memcmp(&flash.m[FwUpdate::kAppOffset], appNow.data(), appNow.size()) == 0);
+        // the other transport can't start an update while one is in progress
+        begin(uint32_t(img.size()), sha);
+        uint8_t fr[PA_MAX_FRAME]; std::vector<uint8_t> b{1}; b.resize(37);
+        size_t n = pa_frame_build(fr, sizeof fr, PA_FW_BEGIN, 9, b.data(), 37);
+        rig.other.Clear(); rig.server.OnFrame(rig.tOther, fr, n);
+        CHECK(rig.other.Find(PA_ACK, f) && f.payload[0] == PA_ERR_BUSY);
+        // a failed write during install reports failure and can be retried
+        memcpy(img.data(), &sp, 4); Sha256::Hash(img.data(), img.size(), sha);
+        begin(uint32_t(img.size()), sha); send(); rig.Req(PA_FW_END);
+        CHECK(rig.AckStatus() == PA_OK && rig.server.TakeFirmwareInstall());
+        flash.failWritesAt = int(FwUpdate::kAppOffset + 20000);
+        CHECK(!rig.server.InstallFirmware());
+        flash.failWritesAt = -1;
+        CHECK(fw.Install() == PA_OK && memcmp(&flash.m[FwUpdate::kAppOffset], img.data(), img.size()) == 0);
+        // without SetFirmware, FW_BEGIN is still "unknown type"
+        Rig rig2(&st);
+        n = pa_frame_build(fr, sizeof fr, PA_FW_BEGIN, 7, b.data(), 37);
+        rig2.server.OnFrame(rig2.tApp, fr, n);
+        CHECK(rig2.app.Find(PA_ACK, f) && f.payload[0] == PA_ERR_UNKNOWN_TYPE);
     }
 
     printf(fails ? "%d of %d checks FAILED\n" : "all %d engine/protocol checks passed\n", fails ? fails : checks, checks);

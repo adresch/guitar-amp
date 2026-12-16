@@ -16,7 +16,22 @@ class Msg {
   static const fileList = 0x70, fileListResp = 0x71, fileBegin = 0x72, fileChunk = 0x73;
   static const fileEnd = 0x74, fileDelete = 0x75, fileAdded = 0x76;
   static const ack = 0x7F;
+  static const fwBegin = 0x80, fwChunk = 0x81, fwEnd = 0x82, fwProgress = 0x83;
   static const btGetInfo = 0xE0, btInfo = 0xE1, btSetName = 0xE2, btForgetAll = 0xE3;
+}
+
+/// Which chip a firmware image is for, from its first bytes (§4.9). null = not a firmware image.
+enum FirmwareTarget { daisy, esp32 }
+
+FirmwareTarget? firmwareTarget(Uint8List b) {
+  if (b.length < 8) return null;
+  if (b[0] == 0xE9) return FirmwareTarget.esp32;   // ESP-IDF app image magic
+  final d = ByteData.sublistView(b);
+  final sp = d.getUint32(0, Endian.little), reset = d.getUint32(4, Endian.little);
+  // A Daisy (BOOT_SRAM) app: initial stack pointer in DTCM or AXI SRAM, reset vector in AXI SRAM.
+  final spOk = (sp >= 0x20000000 && sp <= 0x20020000) || (sp >= 0x24000000 && sp <= 0x24080000);
+  final resetOk = reset >= 0x24000000 && reset < 0x24078000 && reset & 1 == 1;
+  return spOk && resetOk ? FirmwareTarget.daisy : null;
 }
 
 /// A file stored on the amp (§3.6). kind 1 capture, 2 cab IR, 3 backup.

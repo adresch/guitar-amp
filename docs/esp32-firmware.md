@@ -12,7 +12,7 @@ The ESP32 connects the phone app to the Daisy. It is a Bluetooth Low Energy (BLE
 ## Status
 | | |
 |---|---|
-| **Tested on a computer** | 91 bridge checks: MTU 23, 185 and 247; frames up to 529 bytes; bursts; a lost BLE fragment; UART garbage and overflow; every local message; the update flow, including a retried chunk, a gap and a bad hash. 17 end-to-end checks run the app's full connect sequence through the bridge into the real Daisy code (`HELLO`, whole catalog, all 64 preset names, edit buffer, a 30-step knob drag, preset load), plus a pairing request from the Daisy's buttons. |
+| **Tested on a computer** | 104 bridge checks: MTU 23, 185 and 247; frames up to 529 bytes; bursts; a lost BLE fragment; UART garbage and overflow; every local message; the update flow, including a retried chunk, a lost chunk (the window is resent and the update goes on) and a bad hash. 17 end-to-end checks run the app's full connect sequence through the bridge into the real Daisy code (`HELLO`, whole catalog, all 64 preset names, edit buffer, a 30-step knob drag, preset load), plus a pairing request from the Daisy's buttons. |
 | **Runs on the board** | Builds with ESP-IDF 6.1.1 with no warnings from this code: a 1.03 MB app (45 % of each update slot free), 54 % of DRAM used. Flashed through J4 on the first assembled board (ESP32 rev v3.1): it boots, starts the dual-mode controller and advertises as `PocketAmp-XXXX`. Checked with an Android phone and the app: it connects, and with the pairing window closed a new phone's pairing is refused (`pairing request refused`) and no bond is stored. Not yet checked: a successful pairing with the window open, notification flow control, the UART link to the Daisy, and Bluetooth updates. |
 | **Bluetooth music** | A2DP sink ([bt_audio.c](../firmware/esp32/main/bt_audio.c)): SBC is decoded on the ESP32 and sent as 16-bit stereo I2S (Philips, ESP32 is the clock master; BCK IO26, WS IO25, DOUT IO22) through a 16 KB buffer. The I2S clock never stops (zeros when idle), and its rate follows the stream (usually 44.1 kHz). Classic pairing is accepted only while the pairing window is open, and the amp is discoverable only then. The phone shows a code to confirm. `BT_INFO.a2dp` reports 0 off, 1 connected, 2 streaming. Checked on board 2 with an Android phone: pairs and plays music through the jack. |
 
@@ -40,7 +40,7 @@ The device advertises as `PocketAmp-XXXX`, where the last 4 hex digits come from
 
 ### Firmware update over Bluetooth
 1. The app sends `ESP_FW_BEGIN` with the size and SHA-256 of the image.
-2. The app sends `ESP_FW_CHUNK`s in order, waiting for an `ACK` every 8 chunks. A repeated chunk is ignored, so retries are safe.
+2. The app sends `ESP_FW_CHUNK`s in order, 8 at a time. The ESP32 ACKs the chunk that ends each window of 8, and the image's last chunk. A chunk it already has is accepted again; one that comes after a lost chunk gets `ACK WRONG_STATE` and the sender resends the window (the update carries on). Before this, a single lost chunk ended the whole update. The UART interrupt runs from IRAM (`CONFIG_UART_ISR_IN_IRAM`), so the ESP32 keeps receiving while it writes flash; before, a flash erase could overflow its 128-byte receive FIFO and lose bytes.
 3. The app sends `ESP_FW_END`. The ESP32 checks the SHA-256, lets ESP-IDF validate the image, switches to the new slot and reboots 0.5 s later.
 
 If the new firmware doesn't reach the end of start-up, the bootloader rolls back to the previous one automatically (`CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE`). Progress is reported with `ESP_FW_PROGRESS` events.
@@ -70,7 +70,7 @@ cd firmware/esp32/host && make test && make e2e
    ```
    python firmware/tools/amp_usb.py esp-flash /dev/cu.usbmodemXXXX firmware/esp32/build/pocket_amp_esp32.bin
    ```
-   (`pyserial` is in ESP-IDF's Python: `~/.espressif/python_env/idf6.1_py3.12_env/bin/python`). The Daisy passes the `ESP_FW_*` messages through to the ESP32's running firmware, which writes the image to its spare slot, checks the SHA-256 and reboots into it; a new image that fails rolls back on its own. About 33 s for the 1.1 MB image (512-byte chunks, 921600 baud). Tried on board 1. This needs a working ESP32 firmware: a blank or broken ESP32 still needs J4 (see the note for the next revision in [notes.md](notes.md)).
+   (`pyserial` is in ESP-IDF's Python: `~/.espressif/python_env/idf6.1_py3.12_env/bin/python`). The Daisy passes the `ESP_FW_*` messages through to the ESP32's running firmware, which writes the image to its spare slot, checks the SHA-256 and reboots into it; a new image that fails rolls back on its own. About 26 s for the 1.1 MB image (512-byte chunks, 921600 baud). Tried on board 1, several times in a row, after the lost-chunk fix. This needs a working ESP32 firmware: a blank or broken ESP32 still needs J4 (see the note for the next revision in [notes.md](notes.md)).
 5. Updates can also go over Bluetooth from the app (`ESP_FW_*`, not tried on the board yet), or again through J4.
 
 ## Testing without the app

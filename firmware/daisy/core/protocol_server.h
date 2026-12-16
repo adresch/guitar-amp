@@ -4,11 +4,15 @@
 #include "../../common/pa_protocol.h"
 #include "engine.h"
 #include "file_store.h"
+#include "fw_update.h"
 
 namespace pa {
 
 struct DeviceInfo {
-    uint8_t fwDaisy[3] = {0, 2, 0};   // 0.2: file transfer, cab IRs
+#ifndef PA_FW_PATCH
+#define PA_FW_PATCH 0
+#endif
+    uint8_t fwDaisy[3] = {0, 3, PA_FW_PATCH};   // 0.3: firmware update from the app (0.2: files, cab IRs)
     uint8_t hwRev = 1;               // Proto 1
     char serial[12] = {};
 };
@@ -31,6 +35,12 @@ public:
     using FileFn = void (*)(void* ctx, const FileStore::Entry& e, bool added);
     void SetFiles(FileStore* files, FileFn onChange, void* ctx);
 
+    // Firmware update (§4.9). After FW_END has verified the staged image, the main loop takes the
+    // install request, calls InstallFirmware() (a few seconds) and, if that succeeds, resets.
+    void SetFirmware(FwUpdate* fw) { fw_ = fw; }
+    bool TakeFirmwareInstall() { const bool r = installPending_; installPending_ = false; return r; }
+    bool InstallFirmware();   // sends FW_PROGRESS installing / done / failed to the updating transport
+
     // hardware-originated changes
     void PresetChangedByHardware();
     void RequestBtPairing(int transport);                       // both buttons held
@@ -49,6 +59,8 @@ private:
     void SendPresetChanged();
     void SendStatus();
     void HandleFile(int t, uint8_t type, uint8_t seq, const uint8_t* p, uint16_t n);
+    void HandleFirmware(int t, uint8_t type, uint8_t seq, const uint8_t* p, uint16_t n);
+    void FwProgress(uint8_t stage, uint8_t pct);
     void UpdateStorageStatus();
 
     Engine* e_ = nullptr;
@@ -72,6 +84,10 @@ private:
     FileFn fileFn_ = nullptr;
     void* fileCtx_ = nullptr;
     int uploadT_ = -1;            // transport that owns the current upload
+    FwUpdate* fw_ = nullptr;
+    int fwT_ = -1;                // transport that owns the firmware update
+    uint32_t fwChunks_ = 0;
+    bool installPending_ = false;
     uint32_t chunks_ = 0;         // FILE_CHUNKs since FILE_BEGIN (ACK every 8th)   // LEVEL_METER stream, switched with SET_GLOBAL key 100 (not persisted)
 };
 

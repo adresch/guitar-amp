@@ -24,6 +24,7 @@ static void f_get_name(void *c, char n[24]) { memcpy(n, ((fake_t *)c)->name, 24)
 static bool f_set_name(void *c, const char n[24]) { memcpy(((fake_t *)c)->name, n, 24); return true; }
 static void f_forget(void *c) { ((fake_t *)c)->forget_calls++; }
 static void f_pair(void *c, uint32_t s) { fake_t *f = c; f->pairing_secs = s; f->pairing_calls++; }
+static bool f_pairing_open(void *c) { return ((fake_t *)c)->pairing_secs > 0; }
 static uint8_t f_a2dp(void *c) { (void)c; return 0; }
 static int8_t f_rssi(void *c) { (void)c; return -60; }
 static bool f_ota_begin(void *c, uint32_t size) { fake_t *f = c; free(f->ota_buf); f->ota_buf = malloc(size); f->ota_size = size; f->ota_written = 0; f->ota_begun = true; return true; }
@@ -40,8 +41,12 @@ static void setup(uint16_t mtu)
     memset(&F, 0, sizeof F);
     F.connected = true;
     strcpy(F.name, "PocketAmp-3F2A");
-    pa_bridge_hooks_t h = {&F, f_notify, f_uart, f_conn, f_get_name, f_set_name, f_forget, f_pair, f_a2dp, f_a2dp,
-                           f_rssi, f_ota_begin, f_ota_write, f_ota_finish, f_ota_abort, f_reboot};
+    /* named fields, so a hook added to pa_bridge_hooks_t can't shift the others */
+    pa_bridge_hooks_t h = {.ctx = &F, .ble_notify = f_notify, .uart_write = f_uart, .ble_connected = f_conn,
+                           .get_name = f_get_name, .set_name = f_set_name, .forget_all = f_forget,
+                           .open_pairing = f_pair, .pairing_open = f_pairing_open, .a2dp_state = f_a2dp,
+                           .a2dp_codec = f_a2dp, .rssi = f_rssi, .ota_begin = f_ota_begin, .ota_write = f_ota_write,
+                           .ota_finish = f_ota_finish, .ota_abort = f_ota_abort, .reboot_later = f_reboot};
     const uint8_t fw[3] = {0, 1, 0};
     pa_bridge_init(&B, &h, fw);
     pa_bridge_set_mtu(&B, mtu);
@@ -219,7 +224,7 @@ int main(void)
         int c = app_frames(got, gl, 8);
         for (int i = 0; i < c; i++) if (pa_frame_parse(got[i], gl[i], &f) == PA_OK && f.type == PA_ACK) { acks++; CHECK(f.payload[0] == PA_OK); }
     }
-    CHECK(acks == 13 / 8);   /* 13 chunks -> one ACK after the 8th */
+    CHECK(acks == 2);   /* 13 chunks -> ACKs on the 8th (end of the first window) and the last */
     CHECK(F.ota_written == size && memcmp(F.ota_buf, img, size) == 0);
     clear_out();
     F.ota_ok_sha = true;
@@ -233,21 +238,46 @@ int main(void)
     }
     CHECK(ok_ack && done && F.reboots == 1);
 
-    /* ---- OTA with a bad hash and with a gap */
+    /* ---- OTA with a lost chunk: the window is resent and the update goes on */
+    n = frame(fr, PA_ESP_FW_BEGIN, 50, beg, 36); app_send(fr, n, 185);
+    CHECK(F.ota_begun && F.ota_written == 0);
+    int wrong = 0, oks = 0;
+    for (int pass = 0; pass < 2; pass++) {               /* pass 0 loses chunk 3; pass 1 resends the window */
+        clear_out();
+        for (uint32_t c = 0; c < 8; c++) {
+            if (pass == 0 && c == 3) continue;
+            uint32_t o = c * 400; uint8_t ch[404];
+            memcpy(ch, &o, 4); memcpy(ch + 4, img + o, 400);
+            n = frame(fr, PA_ESP_FW_CHUNK, (uint8_t)(100 + 8 * pass + c), ch, 404); app_send(fr, n, 185);
+        }
+        k = app_frames(got, gl, 16);
+        for (int i = 0; i < k; i++) {
+            pa_frame_parse(got[i], gl[i], &f);
+            if (f.type == PA_ACK && f.payload[0] == PA_ERR_WRONG_STATE) wrong++;
+            if (f.type == PA_ACK && f.payload[0] == PA_OK) { oks++; CHECK(f.seq == 100 + 8 * pass + 7); }
+            CHECK(!(f.type == PA_ESP_FW_PROGRESS && f.payload[1] == 255));   /* no abort */
+        }
+    }
+    CHECK(wrong == 4 && oks == 1 && F.ota_begun);         /* chunks 4-7 refused once; window end ACKed on the resend */
+    CHECK(F.ota_written == 3200 && memcmp(F.ota_buf, img, 3200) == 0);
+
+    /* ---- OTA with a bad hash */
     F.ota_ok_sha = false;
-    n = frame(fr, PA_ESP_FW_BEGIN, 60, beg, 36); app_send(fr, n, 185);
-    uint8_t ch[404]; uint32_t off = 400; memcpy(ch, &off, 4);
-    clear_out();
-    n = frame(fr, PA_ESP_FW_CHUNK, 61, ch, 404); app_send(fr, n, 185);     /* starts at 400: gap */
-    k = app_frames(got, gl, 8);
-    int wrong = 0;
-    for (int i = 0; i < k; i++) { pa_frame_parse(got[i], gl[i], &f); if (f.type == PA_ACK && f.payload[0] == PA_ERR_WRONG_STATE) wrong = 1; }
-    CHECK(wrong && !F.ota_begun);
+    for (uint32_t o = 3200; o < size; o += 400) {
+        uint8_t ch[404]; uint32_t len = size - o < 400 ? size - o : 400;
+        memcpy(ch, &o, 4); memcpy(ch + 4, img + o, len);
+        n = frame(fr, PA_ESP_FW_CHUNK, 120, ch, (uint16_t)(len + 4)); app_send(fr, n, 185);
+    }
     clear_out();
     n = frame(fr, PA_ESP_FW_END, 62, NULL, 0); app_send(fr, n, 185);
     k = app_frames(got, gl, 8);
+    int bad = 0;
+    for (int i = 0; i < k; i++) { pa_frame_parse(got[i], gl[i], &f); if (f.type == PA_ACK && f.payload[0] != PA_OK) bad = 1; }
+    CHECK(bad && F.reboots == 1);
+    clear_out();
+    n = frame(fr, PA_ESP_FW_END, 63, NULL, 0); app_send(fr, n, 185);   /* nothing in progress any more */
+    k = app_frames(got, gl, 8);
     CHECK(k == 1 && pa_frame_parse(got[0], gl[0], &f) == PA_OK && f.payload[0] == PA_ERR_WRONG_STATE);
-    CHECK(F.reboots == 1);
 
     /* ---- unknown local type, garbage on the UART */
     clear_out();

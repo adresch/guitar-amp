@@ -150,11 +150,13 @@ private:
 QspiStorage storage;
 usblog::Log ulog;
 
-// Files (cab IRs) in QSPI 0x300000-0x6FFFFF, see core/file_store.h. Erase and write leave
+// Files (cab IRs) in QSPI 0x300000-0x6FFFFF, see core/file_store.h; the firmware update (core/
+// fw_update.h) uses a second instance over the whole QSPI. Erase and write leave
 // memory-mapped mode for a moment (the firmware runs from SRAM, so that's safe), then the
 // D-cache lines of the changed range are dropped so reads through the map see the new bytes.
 class QspiFlash : public pa::Flash {
 public:
+    explicit QspiFlash(uint32_t base) : kBase(base) {}
     const uint8_t* Map(uint32_t o) override { return static_cast<const uint8_t*>(hw.qspi.GetData(kBase + o)); }
     bool EraseSector(uint32_t o) override
     {
@@ -172,15 +174,18 @@ public:
         return ok;
     }
 private:
-    static constexpr uint32_t kBase = 0x300000u;
-    static void Invalidate(uint32_t o, size_t n)
+    const uint32_t kBase;
+    void Invalidate(uint32_t o, size_t n) const
     {
         const uint32_t a = (0x90000000u + kBase + o) & ~31u;
         const uint32_t e = 0x90000000u + kBase + o + uint32_t(n);
         SCB_InvalidateDCache_by_Addr(reinterpret_cast<uint32_t*>(a), int32_t(e - a));
     }
 };
-QspiFlash qspiFlash;
+QspiFlash qspiFlash(0x300000u);
+QspiFlash qspiWhole(0);            // firmware update: app at 0x40000, staging at 0x100000
+pa::FwUpdate fwUpdate;
+uint8_t DSY_SDRAM_BSS fwBuf[pa::FwUpdate::kSector];
 pa::FileStore files;
 pa::IrSpectra DSY_SDRAM_BSS irMem[pa::IrLibrary::kMax];
 pa::IrLibrary irLib;
@@ -466,10 +471,12 @@ int main()
     InstallUartGuard();
 
     files.Init(&qspiFlash);
+    fwUpdate.Init(&qspiWhole, fwBuf);
     irLib.Init(irMem);
     pa::SetIrLibrary(&irLib);
     for (int i = 0; i < files.Count(2); i++) OnFileChanged(nullptr, *files.At(2, i), true);
     server.SetFiles(&files, OnFileChanged, nullptr);
+    server.SetFirmware(&fwUpdate);
     usbLink.Init(&server, UsbFrameWrite, nullptr);
     ulog.SetFrameSink(UsbFrameSink, nullptr);
 
@@ -671,6 +678,21 @@ int main()
 
         server.Poll(now);
         engine.Tick(now);
+
+        // ---- firmware update from the app: FW_END has verified the staged image
+        if (server.TakeFirmwareInstall()) {
+#if PA_USB_LOG
+            ulog.Printf("%6lu fw: installing the new firmware", now);
+#endif
+            hpEn.Write(false);                 // mute the headphone amp: audio stops at the reset
+            const bool ok = server.InstallFirmware();
+#if PA_USB_LOG
+            ulog.Printf("%6lu fw: %s", System::GetNow(), ok ? "installed, rebooting" : "install FAILED, keeping the running firmware");
+#endif
+            const uint32_t t0 = System::GetNow();
+            while (System::GetNow() - t0 < 300) ulog.Flush();   // let the last progress frame and log out
+            if (ok) NVIC_SystemReset();        // the bootloader loads the new image from QSPI
+        }
         if (!btStartTried && now > 3000) {   // late start: see Rx::Init
             btStartTried = true;
 #if PA_USB_LOG
