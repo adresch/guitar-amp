@@ -5934,14 +5934,14 @@
 		(layer "F.Cu")
 		(uuid "17a7a119-c498-4a9a-9218-f7c754621a36")
 		(transform
-			(translate 138 108.5)
+			(translate 137.5 111)
 			(rotate -90)
 			(scale 1 1)
 		)
 		(descr "Texas RTW WQFN, 24 Pin (http://www.ti.com/lit/ds/symlink/bq25601.pdf#page=54)")
 		(tags "Texas WQFN NoLead")
 		(property "Reference" "U1"
-			(at -102.595 130.96 270)
+			(at -105.095 130.46 270)
 			(layer "F.SilkS")
 			(uuid "2f57b42b-28ca-41e7-95cc-1fa989e14ec1")
 			(effects
@@ -5952,7 +5952,7 @@
 			)
 		)
 		(property "Value" "BQ25616RTWR"
-			(at -95.935 130.96 270)
+			(at -98.435 130.46 270)
 			(layer "F.Fab")
 			(uuid "aaac52b4-a3ba-4fcb-b747-bd1aaf76656a")
 			(effects
@@ -5963,7 +5963,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/bq25616.pdf"
-			(at -99.265 130.96 270)
+			(at -101.765 130.46 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "00c88cc9-00d1-4072-8859-d549f772a461")
@@ -5974,7 +5974,7 @@
 			)
 		)
 		(property "Description" "Standalone 1-cell 3.0-A buck battery charger with power path and 1.2-A boost, WQFN-24 (SamacSys model)"
-			(at -99.265 130.96 270)
+			(at -101.765 130.46 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e7591642-19a2-4c00-9310-11c8b86a5872")
@@ -7412,14 +7412,14 @@
 		(layer "F.Cu")
 		(uuid "1bc28349-ab22-42df-b2ab-a535abc815cc")
 		(transform
-			(translate 142 115.5)
+			(translate 170 72)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C2"
-			(at 0 -1.68 0)
+			(at -28 41.82 0)
 			(layer "F.SilkS")
 			(uuid "407fa6e3-851a-47a6-b79a-0c9c1fb437f2")
 			(effects
@@ -7430,7 +7430,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 0 1.68 0)
+			(at -28 45.18 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b59a813d-2859-4839-9e70-ccbbf8dec054")
@@ -7442,7 +7442,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at -28 43.5 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "94aa6b16-df99-41f6-ba41-a89d608d0992")
@@ -7453,7 +7453,7 @@
 			)
 		)
 		(property "Description" "Capacitor 4.7u 25V X5R 0805"
-			(at 0 0 0)
+			(at -28 43.5 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "92d1e6da-47b3-4d08-8662-717a5137570a")
@@ -16346,14 +16346,14 @@
 		(layer "F.Cu")
 		(uuid "42aa701e-fc96-4afa-aa26-29ac1c32cb00")
 		(transform
-			(translate 132.5 105.2)
+			(translate 170 95)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R8"
-			(at 0 -1.43 0)
+			(at -37.5 8.77 0)
 			(layer "F.SilkS")
 			(uuid "78f1f46a-8dc5-41a7-a982-b02e10a634db")
 			(effects
@@ -16364,7 +16364,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 0 1.43 0)
+			(at -37.5 11.63 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "fcffe66c-4cca-478f-9adb-59ea1f262ddf")
@@ -16376,7 +16376,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at -37.5 10.2 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1b2c6c4f-b2e3-40de-bb31-240e8b42f029")
@@ -16387,7 +16387,7 @@
 			)
 		)
 		(property "Description" "Resistor 10k 1% 0603"
-			(at 0 0 0)
+			(at -37.5 10.2 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "811bf27a-ad03-4e5e-91a7-759383ca5e3c")
@@ -18892,14 +18892,14 @@
 		(layer "F.Cu")
 		(uuid "55e3eb36-85de-4a62-a70e-f9bebfcc0aa1")
 		(transform
-			(translate 142 117.7)
+			(translate 170 75)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C3"
-			(at 0 -1.68 0)
+			(at -28 41.02 0)
 			(layer "F.SilkS")
 			(uuid "9fc2ff37-db69-460c-83f9-018b6bcfaeba")
 			(effects
@@ -18910,7 +18910,7 @@
 			)
 		)
 		(property "Value" "22u"
-			(at 0 1.68 0)
+			(at -28 44.38 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "afde849c-84b7-4fd8-8fc9-8137be3ce453")
@@ -18922,7 +18922,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at -28 42.7 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "edacd3f2-59b5-4fa9-a11c-4320d9c64bb8")
@@ -18933,7 +18933,7 @@
 			)
 		)
 		(property "Description" "Capacitor 22u 10V X5R 0805"
-			(at 0 0 0)
+			(at -28 42.7 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "2c5da807-b466-4815-aef0-008a34b7d3e8")
@@ -20489,14 +20489,14 @@
 		(layer "F.Cu")
 		(uuid "5d888f87-734c-47ce-8cff-0447049c0b77")
 		(transform
-			(translate 140.3 110.4)
+			(translate 170 69)
 			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1"
-			(at 0 -1.43 90)
+			(at -41.4 -31.13 90)
 			(layer "F.SilkS")
 			(uuid "d4213a73-2848-44b1-afda-3262ba1215f7")
 			(effects
@@ -20507,7 +20507,7 @@
 			)
 		)
 		(property "Value" "1u"
-			(at 0 1.43 90)
+			(at -41.4 -28.27 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e2cde602-bdf6-4418-bd86-92f5c7cd7863")
@@ -20519,7 +20519,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 90)
+			(at -41.4 -29.7 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e1b88f03-6383-4ac3-b928-02d031d2bf3a")
@@ -20530,7 +20530,7 @@
 			)
 		)
 		(property "Description" "Capacitor 1u 25V X5R 0603"
-			(at 0 0 90)
+			(at -41.4 -29.7 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "bb0b2ba1-428c-4897-857e-98e70941820f")
@@ -22727,14 +22727,14 @@
 		(layer "F.Cu")
 		(uuid "6b01603b-986f-43ea-b4ad-1fc74ac8f13b")
 		(transform
-			(translate 135.2 110.4)
+			(translate 170 63)
 			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R2"
-			(at 0 -1.43 90)
+			(at -47.4 -36.23 90)
 			(layer "F.SilkS")
 			(uuid "ecc1aa99-b17e-4072-8672-1b3318c60a45")
 			(effects
@@ -22745,7 +22745,7 @@
 			)
 		)
 		(property "Value" "240"
-			(at 0 1.43 90)
+			(at -47.4 -33.37 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "cffa28b9-acf0-41f2-bd9d-0196686d6a11")
@@ -22757,7 +22757,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 90)
+			(at -47.4 -34.8 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "ed640c7f-e569-4631-8e4f-dc063b59ffbf")
@@ -22768,7 +22768,7 @@
 			)
 		)
 		(property "Description" "Resistor 750R 1% 0603"
-			(at 0 0 90)
+			(at -47.4 -34.8 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b4c94a54-65a1-4c02-8d5b-896be9afb832")
@@ -28974,14 +28974,14 @@
 		(layer "F.Cu")
 		(uuid "8a2b837b-2025-4d09-9733-bc530f500512")
 		(transform
-			(translate 132.3 116)
+			(translate 170 78)
 			(rotate 180)
 			(scale 1 1)
 		)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C4"
-			(at 0 -1.68 180)
+			(at 37.7 -39.68 180)
 			(layer "F.SilkS")
 			(uuid "809d8d77-7eaf-4fc5-b8d1-883ad5484e6f")
 			(effects
@@ -28992,7 +28992,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 0 1.68 180)
+			(at 37.7 -36.32 180)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b7915029-a8b6-4e5f-af70-e8f8a1850e3d")
@@ -29004,7 +29004,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 180)
+			(at 37.7 -38 180)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "0452c9f4-7ca1-4370-9ed6-9446020f617a")
@@ -29015,7 +29015,7 @@
 			)
 		)
 		(property "Description" "Capacitor 4.7u 25V X5R 0805"
-			(at 0 0 180)
+			(at 37.7 -38 180)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "9e6623dc-89c2-4159-b6b6-b268b6f0b029")
@@ -45260,14 +45260,14 @@
 		(layer "F.Cu")
 		(uuid "cc5b4a11-6eb3-406c-a4f5-05db58813f0a")
 		(transform
-			(translate 136.9 120.3)
+			(translate 170 88)
 			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "SOT, 3 Pin (JEDEC TO-236 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=TO-236)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "Q1"
-			(at 0 -2.4 90)
+			(at -32.3 -35.5 90)
 			(layer "F.SilkS")
 			(uuid "8fe74dd7-0bbc-4f5e-9830-ab061a919596")
 			(effects
@@ -45278,7 +45278,7 @@
 			)
 		)
 		(property "Value" "2N7002"
-			(at 0 2.4 90)
+			(at -32.3 -30.7 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "5a0ea107-1cbf-472b-a6d1-d90b039ce8db")
@@ -45290,7 +45290,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 90)
+			(at -32.3 -33.1 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c5816f5e-7004-4e8a-a0b2-79761ddfc5ea")
@@ -45301,7 +45301,7 @@
 			)
 		)
 		(property "Description" "EN1 = NOT(EN2) inverter"
-			(at 0 0 90)
+			(at -32.3 -33.1 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d47f670f-0c94-48ec-8785-6cb1ff7aa474")
@@ -48050,14 +48050,14 @@
 		(layer "F.Cu")
 		(uuid "d65bfbeb-7aa5-41cf-822d-8d1cd7ddd16f")
 		(transform
-			(translate 140.4 121.2)
+			(translate 170 84)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R9"
-			(at 0 -1.43 0)
+			(at -29.6 35.77 0)
 			(layer "F.SilkS")
 			(uuid "0d30e702-9cc0-4fcb-9ca2-885b3a582384")
 			(effects
@@ -48068,7 +48068,7 @@
 			)
 		)
 		(property "Value" "2.2k"
-			(at 0 1.43 0)
+			(at -29.6 38.63 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d53b7786-f009-417d-a7fb-4d1eac38e1e6")
@@ -48080,7 +48080,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at -29.6 37.2 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "8640c953-cc3e-46a0-916b-e371941fa13b")
@@ -48091,7 +48091,7 @@
 			)
 		)
 		(property "Description" "Resistor 2.2k 1% 0603"
-			(at 0 0 0)
+			(at -29.6 37.2 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "91677ff0-5058-4cca-ac90-d84de612e972")
@@ -48453,14 +48453,14 @@
 		(layer "F.Cu")
 		(uuid "d7513679-95b0-4cf3-92cd-f601123b950f")
 		(transform
-			(translate 132.5 107)
+			(translate 170 92)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R6"
-			(at 0 -1.43 0)
+			(at -37.5 13.57 0)
 			(layer "F.SilkS")
 			(uuid "bdb918c3-c8bf-47ac-a4cb-df74040d1869")
 			(effects
@@ -48471,7 +48471,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 0 1.43 0)
+			(at -37.5 16.43 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "54e24875-18b4-4e91-b009-e20b563abee5")
@@ -48483,7 +48483,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at -37.5 15 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "4a146682-b914-44e7-b2e5-8fb995789d2b")
@@ -48494,7 +48494,7 @@
 			)
 		)
 		(property "Description" "Resistor 100k 1% 0603"
-			(at 0 0 0)
+			(at -37.5 15 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "5c1f716c-b769-45b7-a209-e6dbd23e117f")
@@ -53441,14 +53441,14 @@
 		(layer "F.Cu")
 		(uuid "f6a8a5d3-f42b-4a0e-b904-2e50dc1dbf5e")
 		(transform
-			(translate 140.4 119.6)
+			(translate 170 81)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D1"
-			(at 0 -1.43 0)
+			(at -29.6 37.17 0)
 			(layer "F.SilkS")
 			(uuid "8180e9ac-a772-429a-ae21-3f0884ffb3d1")
 			(effects
@@ -53459,7 +53459,7 @@
 			)
 		)
 		(property "Value" "RED"
-			(at 0 1.43 0)
+			(at -29.6 40.03 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1155f231-2452-40c0-bb2b-c4325d1c054b")
@@ -53471,7 +53471,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at -29.6 38.6 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "4d7ea388-c232-49c8-ab68-6fcc34b2092a")
@@ -53482,7 +53482,7 @@
 			)
 		)
 		(property "Description" "Charge LED (on while charging, works with unit off)"
-			(at 0 0 0)
+			(at -29.6 38.6 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b1dc207c-7ca0-4ff0-9a32-6b7bf0dafbfd")
@@ -54632,14 +54632,14 @@
 		(layer "F.Cu")
 		(uuid "fe8c99e1-9a53-4ef2-97af-8236c540e55b")
 		(transform
-			(translate 141.2 113.4)
+			(translate 170 66)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R3"
-			(at 0 -1.43 0)
+			(at -28.8 45.97 0)
 			(layer "F.SilkS")
 			(uuid "996309e3-d86a-493d-9382-af5488942828")
 			(effects
@@ -54650,7 +54650,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 0 1.43 0)
+			(at -28.8 48.83 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "ed69883d-f734-47f8-af4a-1ab4520fd337")
@@ -54662,7 +54662,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at -28.8 47.4 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "86d3f0ac-814e-4d89-8211-3ebdf8708b34")
@@ -54673,7 +54673,7 @@
 			)
 		)
 		(property "Description" "Resistor 1.1k 1% 0603"
-			(at 0 0 0)
+			(at -28.8 47.4 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "fe1db9ca-ddbb-4867-9878-18074912f731")
@@ -55072,14 +55072,14 @@
 		(layer "F.Cu")
 		(uuid "ff467eb3-e3b8-47a4-8395-25275f40794c")
 		(transform
-			(translate 132.5 113.5)
+			(translate 170 60)
 			(rotate 180)
 			(scale 1 1)
 		)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1"
-			(at 0 -1.43 180)
+			(at 37.5 -54.93 180)
 			(layer "F.SilkS")
 			(uuid "aa54d1c9-d6ea-4738-9161-398b210c7f8d")
 			(effects
@@ -55090,7 +55090,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 0 1.43 180)
+			(at 37.5 -52.07 180)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d16785cf-1635-43cc-b215-53e329192d42")
@@ -55102,7 +55102,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 180)
+			(at 37.5 -53.5 180)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "eb2d2030-9560-4d4d-aea9-76a97e71e3e0")
@@ -55113,7 +55113,7 @@
 			)
 		)
 		(property "Description" "Resistor 10k 1% 0603"
-			(at 0 0 180)
+			(at 37.5 -53.5 180)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "581f3af4-caa0-4129-909c-323d8e937a1b")
