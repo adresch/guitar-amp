@@ -1,7 +1,7 @@
 (kicad_sch
-	(version 20250114)
+	(version 20261130)
 	(generator "eeschema")
-	(generator_version "9.0")
+	(generator_version "10.99")
 	(uuid "46bc165c-7bb3-5966-bdf0-7efe050649f7")
 	(paper "A4")
 	(title_block
@@ -11,6 +11,107 @@
 		(company "Pocket guitar amp - full board rev B (STM32H723 chip-down, battery)")
 	)
 	(lib_symbols)
+	(text "STM32H723ZGT6 + 8 MB APS6404L PSRAM (OCTOSPI2) + 8 MB QSPI flash (OCTOSPI1) + PCM3060 codec (SAI1), no Daisy Seed"
+		(exclude_from_sim no)
+		(at 30 156 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "45d1705d-a262-56ad-9a13-5d72029831ea")
+	)
+	(text "POCKET GUITAR AMP - FULL BOARD REV B: battery full board with the brain rev B parts on board"
+		(exclude_from_sim no)
+		(at 30 150 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "4ab60542-fcef-5f5c-9fd3-4093fe5b3f19")
+	)
+	(text "See kicad/full_board/rev_b/README.md"
+		(exclude_from_sim no)
+		(at 30 174 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "5478a9c2-89e9-5576-bd47-faf921ffaf36")
+	)
+	(text "Guitar 1/4in -> 1.1 MOhm buffer -> PCM3060 -> TPA6132A2 phones + line out; ESP32 A2DP/BLE; microSD; USB-C + FUSB302B"
+		(exclude_from_sim no)
+		(at 30 162 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "7c4385fc-595b-5366-a749-bcc5f1520597")
+	)
+	(text "Power: USB-C -> BQ24074 -> VSYS (1S Li-ion) -> TPS63001 +3V3 (all digital) ; TPS61092 +5V -> +5VA (codec, buffer), LP5907 +3V3A"
+		(exclude_from_sim no)
+		(at 30 168 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "c4c452b3-827c-5ab0-8382-3716db5272fa")
+	)
+	(sheet
+		(at 190 90)
+		(size 60.96 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "38baf974-cf87-5f52-847a-5b0345d26a7f")
+		(property "Sheetname" "Audio: guitar in, phones, line out"
+			(at 190 89.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "audio.kicad_sch"
+			(at 190 116 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "guitar_amp"
+				(path "/46bc165c-7bb3-5966-bdf0-7efe050649f7"
+					(page "7")
+				)
+			)
+		)
+	)
 	(sheet
 		(at 30 40)
 		(size 60.96 25.4)
@@ -29,6 +130,8 @@
 		(uuid "4dd34271-3b7e-5244-98fe-cda8d9222d1a")
 		(property "Sheetname" "Power: charger + regulators"
 			(at 30 39.3 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -38,6 +141,8 @@
 		)
 		(property "Sheetfile" "power.kicad_sch"
 			(at 30 66 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -54,7 +159,7 @@
 		)
 	)
 	(sheet
-		(at 110 40)
+		(at 30 140)
 		(size 60.96 25.4)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -68,9 +173,11 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "ea0ab8b8-dc84-58c4-b6aa-4126f795d017")
-		(property "Sheetname" "USB-C"
-			(at 110 39.3 0)
+		(uuid "58d5bca2-3a8c-54f1-9e6a-f69c49cce5bf")
+		(property "Sheetname" "Wireless: ESP32"
+			(at 30 139.3 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -78,8 +185,10 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "usb.kicad_sch"
-			(at 110 66 0)
+		(property "Sheetfile" "wireless.kicad_sch"
+			(at 30 166 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -90,7 +199,7 @@
 		(instances
 			(project "guitar_amp"
 				(path "/46bc165c-7bb3-5966-bdf0-7efe050649f7"
-					(page "3")
+					(page "8")
 				)
 			)
 		)
@@ -113,6 +222,8 @@
 		(uuid "593e757e-d308-56f9-a398-6a3466811941")
 		(property "Sheetname" "MCU: STM32H723, clock, boot, SWD, microSD, controls"
 			(at 190 39.3 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -122,6 +233,8 @@
 		)
 		(property "Sheetfile" "mcu.kicad_sch"
 			(at 190 66 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -155,6 +268,8 @@
 		(uuid "b0f0185c-2d76-5188-b01a-39ba92fd6d27")
 		(property "Sheetname" "Memory: 8 MB PSRAM, 8 MB QSPI flash"
 			(at 30 89.3 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -164,6 +279,8 @@
 		)
 		(property "Sheetfile" "memory.kicad_sch"
 			(at 30 116 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -197,6 +314,8 @@
 		(uuid "cc20e03e-0b04-592b-a62a-d3a1d66444b6")
 		(property "Sheetname" "Codec: PCM3060 (hardware mode)"
 			(at 110 89.3 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -206,6 +325,8 @@
 		)
 		(property "Sheetfile" "codec.kicad_sch"
 			(at 110 116 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -222,7 +343,7 @@
 		)
 	)
 	(sheet
-		(at 190 90)
+		(at 110 40)
 		(size 60.96 25.4)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -236,9 +357,11 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "38baf974-cf87-5f52-847a-5b0345d26a7f")
-		(property "Sheetname" "Audio: guitar in, phones, line out"
-			(at 190 89.3 0)
+		(uuid "ea0ab8b8-dc84-58c4-b6aa-4126f795d017")
+		(property "Sheetname" "USB-C"
+			(at 110 39.3 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -246,8 +369,10 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "audio.kicad_sch"
-			(at 190 116 0)
+		(property "Sheetfile" "usb.kicad_sch"
+			(at 110 66 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -258,111 +383,15 @@
 		(instances
 			(project "guitar_amp"
 				(path "/46bc165c-7bb3-5966-bdf0-7efe050649f7"
-					(page "7")
+					(page "3")
 				)
 			)
 		)
-	)
-	(sheet
-		(at 30 140)
-		(size 60.96 25.4)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "58d5bca2-3a8c-54f1-9e6a-f69c49cce5bf")
-		(property "Sheetname" "Wireless: ESP32"
-			(at 30 139.3 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "wireless.kicad_sch"
-			(at 30 166 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "guitar_amp"
-				(path "/46bc165c-7bb3-5966-bdf0-7efe050649f7"
-					(page "8")
-				)
-			)
-		)
-	)
-	(text "POCKET GUITAR AMP - FULL BOARD REV B: battery full board with the brain rev B parts on board"
-		(exclude_from_sim no)
-		(at 30 150 0)
-		(effects
-			(font
-				(size 2 2)
-			)
-			(justify left bottom)
-		)
-		(uuid "4ab60542-fcef-5f5c-9fd3-4093fe5b3f19")
-	)
-	(text "STM32H723ZGT6 + 8 MB APS6404L PSRAM (OCTOSPI2) + 8 MB QSPI flash (OCTOSPI1) + PCM3060 codec (SAI1), no Daisy Seed"
-		(exclude_from_sim no)
-		(at 30 156 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left bottom)
-		)
-		(uuid "45d1705d-a262-56ad-9a13-5d72029831ea")
-	)
-	(text "Guitar 1/4in -> 1.1 MOhm buffer -> PCM3060 -> TPA6132A2 phones + line out; ESP32 A2DP/BLE; microSD; USB-C + FUSB302B"
-		(exclude_from_sim no)
-		(at 30 162 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left bottom)
-		)
-		(uuid "7c4385fc-595b-5366-a749-bcc5f1520597")
-	)
-	(text "Power: USB-C -> BQ24074 -> VSYS (1S Li-ion) -> TPS63001 +3V3 (all digital) ; TPS61092 +5V -> +5VA (codec, buffer), LP5907 +3V3A"
-		(exclude_from_sim no)
-		(at 30 168 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left bottom)
-		)
-		(uuid "c4c452b3-827c-5ab0-8382-3716db5272fa")
-	)
-	(text "See kicad/full_board/rev_b/README.md"
-		(exclude_from_sim no)
-		(at 30 174 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left bottom)
-		)
-		(uuid "5478a9c2-89e9-5576-bd47-faf921ffaf36")
 	)
 	(sheet_instances
 		(path "/"
 			(page "1")
 		)
 	)
+	(embedded_fonts no)
 )
