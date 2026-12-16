@@ -3,7 +3,7 @@
  * The I2S clock runs all the time (zeros when nothing plays) so the Daisy can lock onto it and measure
  * the rate. Pairing a new phone for music follows the same window as BLE: the amp is only discoverable
  * while the window is open, and an unknown phone's pairing request is refused when it is closed. Phones
- * that already paired can reconnect at any time.
+ * that already paired can reconnect at any time, and at boot the amp calls the last one itself.
  */
 #pragma once
 #include <stdbool.h>

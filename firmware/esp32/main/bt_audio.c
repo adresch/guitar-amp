@@ -1,5 +1,6 @@
 /* Bluetooth music: A2DP sink (Classic) -> I2S master -> Daisy SAI2. See bt_audio.h. */
 #include "bt_audio.h"
+#include "sdkconfig.h"
 
 #include <stdlib.h>
 #include <string.h>
@@ -8,6 +9,8 @@
 #include "esp_bt_device.h"
 #include "esp_gap_bt_api.h"
 #include "esp_log.h"
+#include "esp_timer.h"
+#include "nvs.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/ringbuf.h"
 #include "freertos/task.h"
@@ -31,6 +34,16 @@ static volatile uint8_t codec;
 static bt_audio_changed_fn changed;
 static bt_audio_paired_fn paired;
 static uint32_t sampleRate = 44100;
+
+/* Reconnect at boot: the amp calls the last phone that played music, like a speaker does (phones,
+ * iPhones especially, don't call a sink that just came back). A few tries over ~1 min, so a phone
+ * whose Bluetooth was off or that was out of range still gets picked up shortly after; any
+ * connection (ours or the phone's) stops it. */
+#define RECONNECT_TRIES    6
+#define RECONNECT_PERIOD_S 10
+static esp_timer_handle_t reconnectTimer;
+static esp_bd_addr_t lastPhone;
+static int reconnectLeft;
 
 static void set_state(uint8_t s)
 {
@@ -88,6 +101,76 @@ static void i2s_task(void *arg)
     }
 }
 
+/* ------------------------------------------------------------------ reconnect to the last phone */
+static bool load_last_phone(esp_bd_addr_t out)
+{
+    nvs_handle_t h;
+    size_t len = sizeof(esp_bd_addr_t);
+    if (nvs_open("pa", NVS_READONLY, &h) != ESP_OK) return false;
+    bool ok = nvs_get_blob(h, "last_a2dp", out, &len) == ESP_OK && len == sizeof(esp_bd_addr_t);
+    nvs_close(h);
+    return ok;
+}
+
+static void save_last_phone(const esp_bd_addr_t bda)
+{
+    esp_bd_addr_t old;
+    if (load_last_phone(old) && memcmp(old, bda, sizeof old) == 0) return;   /* spare the flash */
+    nvs_handle_t h;
+    if (nvs_open("pa", NVS_READWRITE, &h) != ESP_OK) return;
+    nvs_set_blob(h, "last_a2dp", bda, sizeof(esp_bd_addr_t));
+    nvs_commit(h);
+    nvs_close(h);
+}
+
+static void clear_last_phone(void)
+{
+    nvs_handle_t h;
+    if (nvs_open("pa", NVS_READWRITE, &h) != ESP_OK) return;
+    nvs_erase_key(h, "last_a2dp");
+    nvs_commit(h);
+    nvs_close(h);
+}
+
+static bool is_bonded(const esp_bd_addr_t bda)
+{
+    int n = esp_bt_gap_get_bond_device_num();
+    if (n <= 0) return false;
+    esp_bd_addr_t *list = calloc((size_t)n, sizeof *list);
+    if (!list) return false;
+    esp_bt_gap_get_bond_device_list(&n, list);
+    bool found = false;
+    for (int i = 0; i < n && !found; i++) found = memcmp(list[i], bda, sizeof(esp_bd_addr_t)) == 0;
+    free(list);
+    return found;
+}
+
+static void stop_reconnect(void)
+{
+    reconnectLeft = 0;
+    if (reconnectTimer) esp_timer_stop(reconnectTimer);
+}
+
+static void reconnect_try(void *arg)   /* esp_timer task */
+{
+    (void)arg;
+    if (state || reconnectLeft <= 0) { stop_reconnect(); return; }
+    reconnectLeft--;
+    ESP_LOGI(TAG, "music: calling the last phone %02x:%02x:%02x:%02x:%02x:%02x (%d tries left)",
+             lastPhone[0], lastPhone[1], lastPhone[2], lastPhone[3], lastPhone[4], lastPhone[5], reconnectLeft);
+    esp_a2d_sink_connect(lastPhone);   /* fails quietly (page timeout) if the phone isn't there */
+    if (reconnectLeft <= 0) esp_timer_stop(reconnectTimer);
+}
+
+static void start_reconnect(void)   /* A2DP sink ready (BT task) */
+{
+    if (!load_last_phone(lastPhone)) return;
+    if (!is_bonded(lastPhone)) { clear_last_phone(); return; }   /* forgotten since */
+    reconnectLeft = RECONNECT_TRIES;
+    esp_timer_start_periodic(reconnectTimer, (uint64_t)RECONNECT_PERIOD_S * 1000000ull);
+    reconnect_try(NULL);
+}
+
 /* ------------------------------------------------------------------ A2DP */
 static void a2d_data_cb(const uint8_t *data, uint32_t len)
 {
@@ -114,12 +197,17 @@ static void a2d_cb(esp_a2d_cb_event_t event, esp_a2d_cb_param_t *p)
     case ESP_A2D_CONNECTION_STATE_EVT:
         if (p->conn_stat.state == ESP_A2D_CONNECTION_STATE_CONNECTED) {
             ESP_LOGI(TAG, "music: phone connected");
+            stop_reconnect();
+            save_last_phone(p->conn_stat.remote_bda);
             set_state(1);
         } else if (p->conn_stat.state == ESP_A2D_CONNECTION_STATE_DISCONNECTED) {
             ESP_LOGI(TAG, "music: phone disconnected");
             codec = 0;
             set_state(0);
         }
+        break;
+    case ESP_A2D_PROF_STATE_EVT:
+        if (p->a2d_prof_stat.init_state == ESP_A2D_INIT_SUCCESS) start_reconnect();
         break;
     case ESP_A2D_AUDIO_STATE_EVT:
         if (p->audio_stat.state == ESP_A2D_AUDIO_STATE_STARTED) {
@@ -174,6 +262,9 @@ static void gap_cb(esp_bt_gap_cb_event_t event, esp_bt_gap_cb_param_t *p)
 
 void bt_audio_set_pairing(bool open)
 {
+#ifndef CONFIG_PA_REQUIRE_PAIRING_WINDOW   /* development build: any phone can pair for music, any time */
+    open = true;
+#endif
     pairingOpen = open;
     esp_bt_gap_set_scan_mode(ESP_BT_CONNECTABLE, open ? ESP_BT_GENERAL_DISCOVERABLE : ESP_BT_NON_DISCOVERABLE);
 }
@@ -181,12 +272,14 @@ void bt_audio_set_pairing(bool open)
 void bt_audio_forget_all(void)
 {
     int n = esp_bt_gap_get_bond_device_num();
-    if (n <= 0) return;
+    if (n <= 0) { clear_last_phone(); return; }
     esp_bd_addr_t *list = calloc((size_t)n, sizeof *list);
     if (!list) return;
     esp_bt_gap_get_bond_device_list(&n, list);
     for (int i = 0; i < n; i++) esp_bt_gap_remove_bond_device(list[i]);
     free(list);
+    stop_reconnect();
+    clear_last_phone();
 }
 
 uint8_t bt_audio_state(void) { return state; }
@@ -197,6 +290,8 @@ void bt_audio_init(const char *name, bt_audio_changed_fn on_change, bt_audio_pai
     changed = on_change;
     paired = on_paired;
     ring = xRingbufferCreate(RING_BYTES, RINGBUF_TYPE_BYTEBUF);
+    const esp_timer_create_args_t rt = {.callback = reconnect_try, .name = "a2dp_reconnect"};
+    ESP_ERROR_CHECK(esp_timer_create(&rt, &reconnectTimer));
     i2s_setup();
     xTaskCreatePinnedToCore(i2s_task, "bt_i2s", 3072, NULL, configMAX_PRIORITIES - 3, NULL, 1);
 
