@@ -18612,7 +18612,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
 			(at 500.38 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -18645,7 +18645,7 @@
 				)
 			)
 		)
-		(property "MPN" "S2B-XH-A(LF)(SN)"
+		(property "MPN" "B2B-XH-A(LF)(SN)"
 			(at 500.38 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -18656,7 +18656,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C157931"
+		(property "LCSC Part #" "C158012"
 			(at 500.38 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -18677,6 +18677,18 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "Manufacturer" "JST"
+			(at 500.38 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "LCSC" "C158012"
+			(at 500.38 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "1"
 			(uuid "99f32276-397f-5c09-b3c5-029263630a14")
