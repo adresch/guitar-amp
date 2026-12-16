@@ -791,6 +791,14 @@
       {
         "netclass": "Power",
         "pattern": "*/SW_5V"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "USB_DM"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "USB_DP"
       }
     ]
   },
