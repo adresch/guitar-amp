@@ -9429,14 +9429,14 @@
 		(layer "F.Cu")
 		(uuid "21d47ddc-c3c8-4fe0-855c-494287c0f49d")
 		(transform
-			(translate 1.955 6.345)
+			(translate 126.698 118.688)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "SOT, 3 Pin (JEDEC TO-236 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=TO-236)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "Q3"
-			(at 0 -2.4 0)
+			(at -124.743 -114.743 0)
 			(layer "F.SilkS")
 			(uuid "9ae95cb8-869c-4215-99c4-b63acbb69e2d")
 			(effects
@@ -9447,7 +9447,7 @@
 			)
 		)
 		(property "Value" "CJK8804"
-			(at 0 2.4 0)
+			(at -124.743 -109.943 0)
 			(layer "F.Fab")
 			(uuid "94a5e568-73c9-4e6c-82d4-f7923bc54ba1")
 			(effects
@@ -9458,7 +9458,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf"
-			(at 0 0 0)
+			(at -124.743 -112.343 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "8b83c9ea-ffeb-4a01-a0c7-1d68a507b1ca")
@@ -9469,7 +9469,7 @@
 			)
 		)
 		(property "Description" "Protection discharge FET: source = cell -, drain = PROT_MID, gate = DW01A OD"
-			(at 0 0 0)
+			(at -124.743 -112.343 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "90326c48-260b-443c-bc97-51e276d773ef")
