@@ -8244,14 +8244,14 @@
 		(layer "F.Cu")
 		(uuid "1edca9e4-c472-4e9d-9143-19ec2bfb9427")
 		(transform
-			(translate 131 121.6)
-			(rotate 0)
+			(translate 131.4 125.6)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "SOT, 3 Pin (JEDEC TO-236 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=TO-236)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "Q4"
-			(at -129.045 -113.205 0)
+			(at 117.205 -129.445 90)
 			(layer "F.SilkS")
 			(uuid "2902d9e1-fb55-40c3-aa39-9a339a9fc889")
 			(effects
@@ -8262,7 +8262,7 @@
 			)
 		)
 		(property "Value" "CJK8804"
-			(at -129.045 -108.405 0)
+			(at 112.405 -129.445 90)
 			(layer "F.Fab")
 			(uuid "54193bd6-943a-4cf5-bee2-2192c6cb7778")
 			(effects
@@ -8273,7 +8273,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf"
-			(at -129.045 -110.805 0)
+			(at 114.805 -129.445 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "03e89174-c701-4811-8987-e1d37453318c")
@@ -8284,7 +8284,7 @@
 			)
 		)
 		(property "Description" "Protection charge FET: source = GND, drain = PROT_MID, gate = DW01A OC"
-			(at -129.045 -110.805 0)
+			(at 114.805 -129.445 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "6cf9549e-d9c9-49c3-8b79-98b1a62a060e")
@@ -8295,7 +8295,7 @@
 			)
 		)
 		(property "KiLib_Generator" "package/gullwing"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "fff0f829-0694-4e87-abf5-8f46f0696906")
@@ -8307,7 +8307,7 @@
 			)
 		)
 		(property "MPN" "CJK8804"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -8320,7 +8320,7 @@
 			)
 		)
 		(property "LCSC Part #" "C504114"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -8333,7 +8333,7 @@
 			)
 		)
 		(property "Manufacturer" "CJ (Jiangsu Changjing)"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -8346,7 +8346,7 @@
 			)
 		)
 		(property "LCSC" "C504114"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -8625,7 +8625,7 @@
 			(uuid "62d9e5ab-7c01-4888-a73e-90f96380aa66")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
+			(at 0 0 180)
 			(layer "F.Fab")
 			(uuid "195d852a-e213-44c6-b300-d601477b923c")
 			(effects
@@ -8636,7 +8636,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.9375 -0.95)
+			(at -0.9375 -0.95 90)
 			(size 1.475 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -8646,7 +8646,7 @@
 			(uuid "57071592-c9f9-415e-849d-2704bae4e99c")
 		)
 		(pad "2" smd roundrect
-			(at -0.9375 0.95)
+			(at -0.9375 0.95 90)
 			(size 1.475 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -8656,7 +8656,7 @@
 			(uuid "40490714-c8f4-4df3-b1ae-87f94909579b")
 		)
 		(pad "3" smd roundrect
-			(at 0.9375 0)
+			(at 0.9375 0 90)
 			(size 1.475 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -26126,14 +26126,14 @@
 		(layer "F.Cu")
 		(uuid "7e7e287f-2c73-4599-b121-02452b5650b0")
 		(transform
-			(translate 71 88.5)
+			(translate 70 92.5)
 			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R46"
-			(at -33.27 62.199999 90)
+			(at -29.27 63.199999 90)
 			(layer "F.SilkS")
 			(uuid "aa27e9e7-621e-494a-8849-75bfdb2214af")
 			(effects
@@ -26144,7 +26144,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at -36.13 62.199999 90)
+			(at -32.13 63.199999 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "db96e8a3-0318-4ded-8dfc-3a8172d36484")
@@ -26156,7 +26156,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -34.7 62.199999 90)
+			(at -30.7 63.199999 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "a2def330-21d7-4bc3-b180-0c55883f3ebc")
@@ -26167,7 +26167,7 @@
 			)
 		)
 		(property "Description" "Resistor 10k 1% 0603"
-			(at -34.7 62.199999 90)
+			(at -30.7 63.199999 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "fb54b65a-ac04-4248-9187-ef5e1ddafb89")
