@@ -7648,6 +7648,16 @@
 	)
 	(wire
 		(pts
+			(xy 109.22 147.32) (xy 111.76 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58ce2f57-edea-45eb-80ae-f811d6341e69")
+	)
+	(wire
+		(pts
 			(xy 33.02 119.38) (xy 30.48 119.38)
 		)
 		(stroke
@@ -8215,6 +8225,16 @@
 			(type default)
 		)
 		(uuid "9e76d825-c938-5a05-9256-7b4d9bc74be5")
+	)
+	(wire
+		(pts
+			(xy 109.22 91.44) (xy 111.76 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e7dc391-6344-4ca2-b8c2-88900e7879d3")
 	)
 	(wire
 		(pts
@@ -10152,6 +10172,27 @@
 			)
 		)
 	)
+	(global_label "CHG_3A"
+		(shape passive)
+		(at 111.76 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "82e3eb99-177b-4779-9123-ca980dca5149")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "H7_TX"
 		(shape passive)
 		(at 111.76 106.68 0)
@@ -10293,6 +10334,27 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(global_label "CHG_STAT"
+		(shape passive)
+		(at 111.76 147.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b0889541-ec4c-4361-8f03-c2eb2ac74d79")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 	)
