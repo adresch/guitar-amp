@@ -767,6 +767,30 @@
       {
         "netclass": "USB",
         "pattern": "*USB*D-"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*/PMID"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*/CHG_SW"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*/VBAT_RAW"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*/BATT_N"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*/PROT_MID"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*/SW_5V"
       }
     ]
   },
