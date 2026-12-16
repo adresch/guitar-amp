@@ -27,3 +27,8 @@ tools/build/
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Vendor 3D models (SamacSys / Component Search Engine) can't be redistributed. Download them
+# yourself and put them here for KiCad's 3D view: Neutrik NMJ4HCD2 and Alps RK09K1130A5R.
+kicad/amp_board/rev_a/guitar_amp.3dshapes/NMJ4HCD2.stp
+kicad/amp_board/rev_a/guitar_amp.3dshapes/RK09K1130A5R.stp
