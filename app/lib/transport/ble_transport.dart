@@ -17,6 +17,9 @@ class BleTransport implements AmpTransport {
   @override
   String get name => displayName;
 
+  /// Stable per phone and amp (a MAC address on Android, a UUID on Apple platforms).
+  String get id => device.remoteId.str;
+
   final _frames = StreamController<Uint8List>.broadcast();
   final _connected = StreamController<bool>.broadcast();
   @override

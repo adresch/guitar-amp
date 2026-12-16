@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../client/auto_connect.dart';
 import '../../protocol/protocol.dart';
 import '../common.dart';
 
@@ -118,6 +119,18 @@ class _DeviceScreenState extends State<DeviceScreen> {
       const Text('ABOUT', style: TextStyle(color: Palette.faint, fontSize: 11, letterSpacing: 2, fontWeight: FontWeight.w700)),
       ListTile(title: const Text('Amp firmware'), trailing: Text(v(c.fwDaisy))),
       ListTile(title: const Text('Bluetooth firmware'), trailing: Text(c.fwEsp.every((x) => x == 0) ? 'Unknown' : v(c.fwEsp))),
+      if (AutoConnect.instance.supported)
+        SwitchListTile(
+          activeThumbColor: c.accent,
+          title: const Text('Connect automatically'),
+          subtitle: Text('To ${AutoConnect.instance.lastName ?? 'the last amp used over Bluetooth'} when the app opens. Disconnect stops it until you connect again.',
+              style: const TextStyle(color: Palette.muted, fontSize: 12)),
+          value: AutoConnect.instance.enabled,
+          onChanged: (on) async {
+            await AutoConnect.instance.setEnabled(on);
+            if (mounted) setState(() {});
+          },
+        ),
       const SizedBox(height: 8),
       OutlinedButton(onPressed: widget.onDisconnect, style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)), child: const Text('Disconnect')),
     ]);

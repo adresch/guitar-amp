@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../client/amp_client.dart';
+import '../../client/auto_connect.dart';
 import '../../transport/ble_transport.dart';
 import '../../transport/simulated_amp.dart';
 import '../../transport/transport.dart';
@@ -22,15 +23,72 @@ class _ConnectScreenState extends State<ConnectScreen> {
   bool scanning = false;
   String? scanError;
   StreamSubscription<List<AmpCandidate>>? _sub;
+  /// Looking for the last amp on our own (see AutoConnect). Completes with it, or null.
+  Completer<AmpCandidate?>? _auto;
+  bool get autoSearching => _auto != null;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _autoConnect());
+  }
 
   @override
   void dispose() {
+    _endAuto();
     _sub?.cancel();
     BleTransport.stopScan().catchError((Object _) {});
     super.dispose();
   }
 
+  /// Scans for the last amp and connects as soon as it shows up (up to 30 s: long enough to switch it on).
+  Future<void> _autoConnect() async {
+    final a = AutoConnect.instance;
+    if (!mounted || !a.shouldTry || autoSearching || scanning) return;
+    if (AmpScope.of(context).state == LinkState.connecting) return;
+    final done = Completer<AmpCandidate?>();
+    setState(() {
+      _auto = done;
+      scanError = null;
+      found = [];
+    });
+    AmpCandidate? hit;
+    try {
+      await _sub?.cancel();
+      _sub = BleTransport.scan(timeout: const Duration(seconds: 30)).listen((l) {
+        if (mounted) setState(() => found = l);
+        final m = l.where((x) => x.id == a.lastId).firstOrNull;
+        if (m != null && !done.isCompleted) done.complete(m);
+      }, onError: (Object e) {
+        if (!done.isCompleted) done.completeError(e);
+      });
+      hit = await done.future.timeout(const Duration(seconds: 30), onTimeout: () => null);
+    } catch (_) {
+      // Bluetooth off or unavailable: stay on this screen, the buttons still work.
+    }
+    if (!mounted || _auto != done) return;   // cancelled, or the screen went away
+    setState(() => _auto = null);
+    if (hit != null) {
+      await _open(hit.open(), auto: true);
+    } else {
+      await BleTransport.stopScan().catchError((Object _) {});
+    }
+  }
+
+  void _endAuto() {
+    final d = _auto;
+    _auto = null;
+    if (d != null && !d.isCompleted) d.complete(null);
+  }
+
+  void _cancelAuto() {
+    AutoConnect.instance.pause();
+    setState(_endAuto);
+    BleTransport.stopScan().catchError((Object _) {});
+  }
+
   Future<void> _scan() async {
+    _endAuto();
     setState(() {
       scanning = true;
       scanError = null;
@@ -46,10 +104,29 @@ class _ConnectScreenState extends State<ConnectScreen> {
     if (mounted) setState(() => scanning = false);
   }
 
-  Future<void> _open(AmpTransport t) async {
+  Future<void> _open(AmpTransport t, {bool auto = false}) async {
+    _endAuto();
     await BleTransport.stopScan().catchError((Object _) {});
     if (!mounted) return;
-    await AmpScope.of(context).connect(t);
+    final c = AmpScope.of(context);
+    await c.connect(t);
+    final a = AutoConnect.instance;
+    if (c.isReady && t is BleTransport) {
+      await a.remember(t.id, t.name);
+    } else if (auto) {
+      a.pause();   // it failed (the error shows): don't keep trying behind the user's back
+    }
+  }
+
+  Future<void> _setAuto(bool on) async {
+    await AutoConnect.instance.setEnabled(on);
+    if (!mounted) return;
+    setState(() {});
+    if (on) {
+      _autoConnect();
+    } else if (autoSearching) {
+      _cancelAuto();
+    }
   }
 
   /// The browser's port picker must open straight from the tap, before anything else is awaited.
@@ -68,6 +145,7 @@ class _ConnectScreenState extends State<ConnectScreen> {
     final c = AmpScope.of(context);
     const accent = Color(0xFFE0A54A);
     final busy = c.state == LinkState.connecting;
+    final a = AutoConnect.instance;
     return Scaffold(
       body: SafeArea(
         child: MaxWidth(
@@ -96,6 +174,13 @@ class _ConnectScreenState extends State<ConnectScreen> {
               Text('Connecting to ${c.ampName}…', textAlign: TextAlign.center, style: const TextStyle(color: Palette.muted)),
               const SizedBox(height: 20),
             ],
+            if (autoSearching && !busy) ...[
+              const LinearProgressIndicator(color: accent),
+              const SizedBox(height: 8),
+              Text('Looking for ${a.lastName ?? 'your amp'}…', textAlign: TextAlign.center, style: const TextStyle(color: Palette.muted)),
+              Center(child: TextButton(onPressed: _cancelAuto, child: const Text('Cancel'))),
+              const SizedBox(height: 8),
+            ],
             if (c.error != null && !busy)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
@@ -117,10 +202,19 @@ class _ConnectScreenState extends State<ConnectScreen> {
                   onTap: busy ? null : () => _open(a.open()),
                 ),
               ),
+            if (a.supported && a.lastId != null)
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                activeThumbColor: accent,
+                title: const Text('Connect automatically'),
+                subtitle: Text('To ${a.lastName ?? 'the last amp'} when it\'s on', style: const TextStyle(color: Palette.muted)),
+                value: a.enabled,
+                onChanged: busy ? null : _setAuto,
+              ),
             const SizedBox(height: 8),
             FilledButton.icon(
               style: FilledButton.styleFrom(backgroundColor: accent, foregroundColor: Colors.black, minimumSize: const Size(0, 52)),
-              onPressed: busy || scanning ? null : _scan,
+              onPressed: busy || scanning || autoSearching ? null : _scan,
               icon: scanning ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.bluetooth_searching),
               label: Text(scanning ? 'Looking for amps…' : 'Find my amp'),
             ),

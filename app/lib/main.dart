@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'client/amp_client.dart';
+import 'client/auto_connect.dart';
 import 'ui/common.dart';
 import 'ui/screens/amp_screen.dart';
 import 'ui/screens/connect_screen.dart';
@@ -10,7 +11,9 @@ import 'ui/screens/library_screen.dart';
 import 'ui/screens/presets_screen.dart';
 import 'ui/screens/tuner_screen.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await AutoConnect.instance.load();
   // Fonts ship inside the app (assets/google_fonts), so it looks right offline.
   GoogleFonts.config.allowRuntimeFetching = false;
   runApp(PocketAmpApp(client: AmpClient()));
@@ -66,7 +69,10 @@ class _HomeShellState extends State<HomeShell> {
       const AmpScreen(),
       const TunerScreen(),
       const LibraryScreen(),
-      DeviceScreen(onDisconnect: c.disconnect),
+      DeviceScreen(onDisconnect: () {
+        AutoConnect.instance.pause();   // the user chose to leave: don't connect straight back
+        c.disconnect();
+      }),
     ];
     if (isWide(context)) return _wide(context, c, pages);
     return Scaffold(
