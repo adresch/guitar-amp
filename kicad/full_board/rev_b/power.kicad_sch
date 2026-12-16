@@ -3405,236 +3405,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "GND_5"
-			(power global)
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "#PWR"
-				(at 0 -6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "GND"
-				(at 0 -3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "global power"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "GND_5_0_1"
-				(polyline
-					(pts
-						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "GND_5_1_1"
-				(pin power_in line
-					(at 0 0 270)
-					(length 0)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "GND_6"
-			(power global)
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "#PWR"
-				(at 0 -6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "GND"
-				(at 0 -3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "global power"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "GND_6_0_1"
-				(polyline
-					(pts
-						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "GND_6_1_1"
-				(pin power_in line
-					(at 0 0 270)
-					(length 0)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "GND_7"
 			(power global)
 			(pin_numbers
@@ -11342,16 +11112,6 @@
 		(uuid "0baad28d-d764-46d3-b6ec-5096ff679469")
 	)
 	(label "ILIM"
-		(at 50.8 83.82 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "0fc02db1-33bc-433f-8a45-62c7d8895c51")
-	)
-	(label "ILIM"
 		(at 297.18 140.97 180)
 		(effects
 			(font
@@ -11441,16 +11201,6 @@
 		)
 		(uuid "27a6f9a6-0782-4f65-acaf-2a09cbb1628d")
 	)
-	(label "REGN"
-		(at 55.88 35.56 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "30101e53-3871-4e6a-951c-b5823228a496")
-	)
 	(label "PROT_MID"
 		(at 551.18 71.12 180)
 		(effects
@@ -11460,26 +11210,6 @@
 			(justify right bottom)
 		)
 		(uuid "3b561b0d-525e-466a-8955-d44d4e7e8895")
-	)
-	(label "ISET"
-		(at 55.88 83.82 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "3c7264ca-855a-43be-bc17-9029674a2abd")
-	)
-	(label "VBAT_RAW"
-		(at 535.94 38.1 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "3cdc0a6c-a7b4-4bee-be78-a124ccb74a79")
 	)
 	(label "TS"
 		(at 251.46 153.67 180)
@@ -11501,26 +11231,6 @@
 		)
 		(uuid "3fe2f248-9938-5225-bd6e-ba8257d3a91f")
 	)
-	(label "VBAT_RAW"
-		(at 535.94 38.1 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "43a8aee5-d7bc-4fba-bc40-0f3db5a8b8cf")
-	)
-	(label "VSYS"
-		(at 73.66 58.42 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "461d2010-f10c-4085-8cbf-ecfc6bb3d84e")
-	)
 	(label "SW_5V"
 		(at 274.32 109.22 180)
 		(effects
@@ -11541,16 +11251,6 @@
 		)
 		(uuid "572570d5-4dc3-4091-b453-ff9c2b1a0a8e")
 	)
-	(label "VBAT"
-		(at 535.94 53.34 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "57cca8a5-4862-44fd-8193-4cfea9625928")
-	)
 	(label "PROT_VCC"
 		(at 449.58 78.74 180)
 		(effects
@@ -11561,16 +11261,6 @@
 		)
 		(uuid "57df8bb1-3e7a-44f7-9b73-1a7731d51004")
 	)
-	(label "CHG_SW"
-		(at 63.5 35.56 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "61949fb5-8e53-410b-a713-bb26104d913f")
-	)
 	(label "CHG_LED_A"
 		(at 358.14 41.91 270)
 		(effects
@@ -11580,36 +11270,6 @@
 			(justify right bottom)
 		)
 		(uuid "626a6bbd-efae-5ca5-9e0c-cf9ed2baa693")
-	)
-	(label "VBAT"
-		(at 535.94 53.34 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "694a9181-d1c0-404c-b4d5-fe48a22c8771")
-	)
-	(label "VBAT"
-		(at 73.66 66.04 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6e417dfc-00bd-49f9-9137-792a54e289ab")
-	)
-	(label "CHG_SW"
-		(at 60.96 35.56 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6e460d61-5606-4adf-ad38-73f11f51400e")
 	)
 	(label "SW_5V"
 		(at 274.32 106.68 180)
@@ -11640,16 +11300,6 @@
 			(justify right bottom)
 		)
 		(uuid "78c9d460-dbc4-5afa-9035-2699dbf45af4")
-	)
-	(label "VBAT"
-		(at 535.94 53.34 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "7b4b47b7-0447-42c7-95f9-933297c9a280")
 	)
 	(label "BATT_N"
 		(at 459.74 92.71 180)
@@ -11751,16 +11401,6 @@
 		)
 		(uuid "934872cc-e2af-44a4-ad91-e4f1247a6beb")
 	)
-	(label "VSYS"
-		(at 73.66 60.96 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9b2fa21a-bfcc-4f2e-bf24-9c4ed0595488")
-	)
 	(label "PMID"
 		(at 228.6 140.97 180)
 		(effects
@@ -11791,16 +11431,6 @@
 		)
 		(uuid "9f9b2b06-bdde-46a6-9c26-0d6dee71b3be")
 	)
-	(label "PGOOD_N"
-		(at 48.26 83.82 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "a3fbc952-320b-448c-9dff-44bbaee03bf2")
-	)
 	(label "PWR_EN"
 		(at 63.5 107.95 90)
 		(effects
@@ -11820,16 +11450,6 @@
 			(justify right bottom)
 		)
 		(uuid "a73970c5-d76a-5264-a93f-e78c7ab7aa7c")
-	)
-	(label "CHG_SW"
-		(at 160.02 140.97 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "a84435f2-c997-4a60-85ab-091fe61f6831")
 	)
 	(label "PROT_VCC"
 		(at 459.74 77.47 180)
@@ -11891,26 +11511,6 @@
 		)
 		(uuid "b877017f-edca-50b4-befa-49690223586d")
 	)
-	(label "VBAT_RAW"
-		(at 535.94 38.1 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "bc062a98-ac77-4a04-a964-5a6c5750b7bb")
-	)
-	(label "CHG_BTST"
-		(at 58.42 35.56 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "be08e243-03a5-403f-90c8-3b752c05f69c")
-	)
 	(label "PROT_CS"
 		(at 500.38 80.01 180)
 		(effects
@@ -11920,16 +11520,6 @@
 			(justify right bottom)
 		)
 		(uuid "c55f4ffc-848b-4d66-b5c4-88bbd52c73d4")
-	)
-	(label "VSYS"
-		(at 160.02 153.67 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c6919740-e762-45fc-bd3e-91b200583b4f")
 	)
 	(label "CHG_3A"
 		(at 314.96 147.32 180)
@@ -11950,16 +11540,6 @@
 			(justify right bottom)
 		)
 		(uuid "cdb98f34-4407-422a-a876-59d927918d04")
-	)
-	(label "VBAT"
-		(at 73.66 63.5 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ce8d3421-0f20-4155-bc04-c65011cc6b1d")
 	)
 	(label "BATT_N"
 		(at 523.24 86.36 180)
@@ -12020,26 +11600,6 @@
 			(justify right bottom)
 		)
 		(uuid "dcabad41-01a9-43df-a6e3-164c0ce68e85")
-	)
-	(label "TS"
-		(at 58.42 83.82 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "edd17fb2-1dac-4f33-9f7c-91ed9524b1a2")
-	)
-	(label "PMID"
-		(at 53.34 35.56 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f224b93c-eac1-4818-aaa9-1e1ca745751a")
 	)
 	(label "REGN"
 		(at 205.74 140.97 180)
@@ -17416,84 +16976,6 @@
 			(project "guitar_amp"
 				(path "/46bc165c-7bb3-5966-bdf0-7efe050649f7/4dd34271-3b7e-5244-98fe-cda8d9222d1a"
 					(reference "#PWR011")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_name "GND_6")
-		(lib_id "power:GND")
-		(at 73.66 53.34 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "55d3ac47-8bfd-4d52-b197-8cb5cc73d35b")
-		(property "Reference" "#PWR299"
-			(at 73.66 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 73.66 57.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 73.66 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 73.66 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 73.66 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4814b8bb-38ad-453f-ae3e-aaf7ba03a3d9")
-		)
-		(instances
-			(project "guitar_amp"
-				(path "/46bc165c-7bb3-5966-bdf0-7efe050649f7/4dd34271-3b7e-5244-98fe-cda8d9222d1a"
-					(reference "#PWR299")
 					(unit 1)
 				)
 			)
@@ -25872,84 +25354,6 @@
 			(project "guitar_amp"
 				(path "/46bc165c-7bb3-5966-bdf0-7efe050649f7/4dd34271-3b7e-5244-98fe-cda8d9222d1a"
 					(reference "#PWR014")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_name "GND_5")
-		(lib_id "power:GND")
-		(at 73.66 55.88 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f2197f5d-4b87-4a4f-8507-b141ea171148")
-		(property "Reference" "#PWR298"
-			(at 73.66 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 73.66 59.69 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 73.66 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 73.66 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 73.66 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0ccf01d0-d739-4ac3-b6fb-6bdbfe2d90d8")
-		)
-		(instances
-			(project "guitar_amp"
-				(path "/46bc165c-7bb3-5966-bdf0-7efe050649f7/4dd34271-3b7e-5244-98fe-cda8d9222d1a"
-					(reference "#PWR298")
 					(unit 1)
 				)
 			)

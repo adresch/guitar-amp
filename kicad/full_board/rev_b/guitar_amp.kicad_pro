@@ -892,7 +892,7 @@
         "uuid": "46bc165c-7bb3-5966-bdf0-7efe050649f7"
       }
     ],
-    "used_designators": "",
+    "used_designators": "#FLG1,#PWR1",
     "variants": []
   },
   "sheets": [
