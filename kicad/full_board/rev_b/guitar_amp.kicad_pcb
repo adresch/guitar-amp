@@ -5934,14 +5934,14 @@
 		(layer "F.Cu")
 		(uuid "17a7a119-c498-4a9a-9218-f7c754621a36")
 		(transform
-			(translate 7.04 9.235)
-			(rotate 0)
+			(translate 138 108.5)
+			(rotate -90)
 			(scale 1 1)
 		)
 		(descr "Texas RTW WQFN, 24 Pin (http://www.ti.com/lit/ds/symlink/bq25601.pdf#page=54)")
 		(tags "Texas WQFN NoLead")
 		(property "Reference" "U1"
-			(at 0 -3.33 0)
+			(at -102.595 130.96 270)
 			(layer "F.SilkS")
 			(uuid "2f57b42b-28ca-41e7-95cc-1fa989e14ec1")
 			(effects
@@ -5952,7 +5952,7 @@
 			)
 		)
 		(property "Value" "BQ25616RTWR"
-			(at 0 3.33 0)
+			(at -95.935 130.96 270)
 			(layer "F.Fab")
 			(uuid "aaac52b4-a3ba-4fcb-b747-bd1aaf76656a")
 			(effects
@@ -5963,7 +5963,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/bq25616.pdf"
-			(at 0 0 0)
+			(at -99.265 130.96 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "00c88cc9-00d1-4072-8859-d549f772a461")
@@ -5974,7 +5974,7 @@
 			)
 		)
 		(property "Description" "Standalone 1-cell 3.0-A buck battery charger with power path and 1.2-A boost, WQFN-24 (SamacSys model)"
-			(at 0 0 0)
+			(at -99.265 130.96 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e7591642-19a2-4c00-9310-11c8b86a5872")
@@ -5985,7 +5985,7 @@
 			)
 		)
 		(property "KiLib_Generator" "package/no_lead"
-			(at 0 0 0)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "66de801e-4402-40df-890a-b4816488f969")
@@ -5997,7 +5997,7 @@
 			)
 		)
 		(property "MPN" "BQ25616RTWR"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6010,7 +6010,7 @@
 			)
 		)
 		(property "Manufacturer" "Texas Instruments"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6023,7 +6023,7 @@
 			)
 		)
 		(property "LCSC" "C2866447"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6036,7 +6036,7 @@
 			)
 		)
 		(property "LCSC Part #" "C2866447"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -6366,7 +6366,7 @@
 			(uuid "6450b23f-2470-4b93-bab1-d44660327b01")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(uuid "c4d27d90-a1ba-4c1b-8f0b-71eb35e0eec5")
 			(effects
@@ -6377,35 +6377,35 @@
 			)
 		)
 		(pad "" smd roundrect
-			(at -0.675 -0.675)
+			(at -0.675 -0.675 270)
 			(size 1.13 1.13)
 			(layers "F.Paste")
 			(roundrect_rratio 0.221239)
 			(uuid "59d915d5-0a63-480f-a181-aa49ddf68ea8")
 		)
 		(pad "" smd roundrect
-			(at -0.675 0.675)
+			(at -0.675 0.675 270)
 			(size 1.13 1.13)
 			(layers "F.Paste")
 			(roundrect_rratio 0.221239)
 			(uuid "ac569d5b-f41f-47d3-861b-2d33a0767c49")
 		)
 		(pad "" smd roundrect
-			(at 0.675 -0.675)
+			(at 0.675 -0.675 270)
 			(size 1.13 1.13)
 			(layers "F.Paste")
 			(roundrect_rratio 0.221239)
 			(uuid "3f728773-c950-4ec5-9c7b-c06ac21823cc")
 		)
 		(pad "" smd roundrect
-			(at 0.675 0.675)
+			(at 0.675 0.675 270)
 			(size 1.13 1.13)
 			(layers "F.Paste")
 			(roundrect_rratio 0.221239)
 			(uuid "37dc9fd7-0be0-42eb-9455-5575cbb26d14")
 		)
 		(pad "1" smd roundrect
-			(at -1.9625 -1.25)
+			(at -1.9625 -1.25 270)
 			(size 0.825 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -6415,7 +6415,7 @@
 			(uuid "64018037-3704-43ad-98e3-5dd27c7696ae")
 		)
 		(pad "2" smd roundrect
-			(at -1.9625 -0.75)
+			(at -1.9625 -0.75 270)
 			(size 0.825 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -6425,7 +6425,7 @@
 			(uuid "35943a42-7f6f-403c-855f-42a9d9966329")
 		)
 		(pad "3" smd roundrect
-			(at -1.9625 -0.25)
+			(at -1.9625 -0.25 270)
 			(size 0.825 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -6435,7 +6435,7 @@
 			(uuid "2d910df6-8765-45d2-84fa-acef67d736c0")
 		)
 		(pad "4" smd roundrect
-			(at -1.9625 0.25)
+			(at -1.9625 0.25 270)
 			(size 0.825 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -6445,7 +6445,7 @@
 			(uuid "6d259a33-32dd-43c3-8c66-5f31e186fe6b")
 		)
 		(pad "5" smd roundrect
-			(at -1.9625 0.75)
+			(at -1.9625 0.75 270)
 			(size 0.825 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -6455,7 +6455,7 @@
 			(uuid "b368015c-bb04-4e14-b3ab-41307b0a6d35")
 		)
 		(pad "6" smd roundrect
-			(at -1.9625 1.25)
+			(at -1.9625 1.25 270)
 			(size 0.825 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -6465,7 +6465,7 @@
 			(uuid "72f982d3-e5d4-431e-be23-55e9fe2ac859")
 		)
 		(pad "7" smd roundrect
-			(at -1.25 1.9625)
+			(at -1.25 1.9625 270)
 			(size 0.25 0.825)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -6475,7 +6475,7 @@
 			(uuid "cf3ebef3-1172-4331-ace2-92018ef85539")
 		)
 		(pad "8" smd roundrect
-			(at -0.75 1.9625)
+			(at -0.75 1.9625 270)
 			(size 0.25 0.825)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -6485,7 +6485,7 @@
 			(uuid "dd5a297c-082c-481f-98a4-080ee7a6d0f2")
 		)
 		(pad "9" smd roundrect
-			(at -0.25 1.9625)
+			(at -0.25 1.9625 270)
 			(size 0.25 0.825)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -6495,7 +6495,7 @@
 			(uuid "fd82ac66-40aa-4384-b139-34d6dc329fa7")
 		)
 		(pad "10" smd roundrect
-			(at 0.25 1.9625)
+			(at 0.25 1.9625 270)
 			(size 0.25 0.825)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -6505,7 +6505,7 @@
 			(uuid "e8d47472-1827-40c2-baf1-1859c4610673")
 		)
 		(pad "11" smd roundrect
-			(at 0.75 1.9625)
+			(at 0.75 1.9625 270)
 			(size 0.25 0.825)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -6515,7 +6515,7 @@
 			(uuid "4bb07864-9c2d-41cf-8d44-3d2ed9173a7b")
 		)
 		(pad "12" smd roundrect
-			(at 1.25 1.9625)
+			(at 1.25 1.9625 270)
 			(size 0.25 0.825)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -6525,7 +6525,7 @@
 			(uuid "1a2e7999-9fb0-41a8-9a91-66d267491b0d")
 		)
 		(pad "13" smd roundrect
-			(at 1.9625 1.25)
+			(at 1.9625 1.25 270)
 			(size 0.825 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -6535,7 +6535,7 @@
 			(uuid "d93543c0-7316-44b1-a984-da7639b35acc")
 		)
 		(pad "14" smd roundrect
-			(at 1.9625 0.75)
+			(at 1.9625 0.75 270)
 			(size 0.825 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -6545,7 +6545,7 @@
 			(uuid "5a7c5b08-3d78-47e9-b804-bd55579bea53")
 		)
 		(pad "15" smd roundrect
-			(at 1.9625 0.25)
+			(at 1.9625 0.25 270)
 			(size 0.825 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -6555,7 +6555,7 @@
 			(uuid "085f274b-fd69-4e67-86ed-97cfd7f56d11")
 		)
 		(pad "16" smd roundrect
-			(at 1.9625 -0.25)
+			(at 1.9625 -0.25 270)
 			(size 0.825 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -6565,7 +6565,7 @@
 			(uuid "9dfc9262-a08a-4d0e-9bb5-268d8c2f89db")
 		)
 		(pad "17" smd roundrect
-			(at 1.9625 -0.75)
+			(at 1.9625 -0.75 270)
 			(size 0.825 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -6575,7 +6575,7 @@
 			(uuid "114a61e8-76b6-4d4d-af5e-351652642a11")
 		)
 		(pad "18" smd roundrect
-			(at 1.9625 -1.25)
+			(at 1.9625 -1.25 270)
 			(size 0.825 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -6585,7 +6585,7 @@
 			(uuid "4734a8cf-33e0-4901-a6b7-097f447bc2c7")
 		)
 		(pad "19" smd roundrect
-			(at 1.25 -1.9625)
+			(at 1.25 -1.9625 270)
 			(size 0.25 0.825)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -6595,7 +6595,7 @@
 			(uuid "0cf96862-51fc-4f0e-b268-fa2fce17c9bd")
 		)
 		(pad "20" smd roundrect
-			(at 0.75 -1.9625)
+			(at 0.75 -1.9625 270)
 			(size 0.25 0.825)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -6605,7 +6605,7 @@
 			(uuid "80c29b9a-1ad5-4898-84bc-c9b0a6b056a9")
 		)
 		(pad "21" smd roundrect
-			(at 0.25 -1.9625)
+			(at 0.25 -1.9625 270)
 			(size 0.25 0.825)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -6615,7 +6615,7 @@
 			(uuid "9096ecf5-a52c-46d8-a58a-e184f42347d5")
 		)
 		(pad "22" smd roundrect
-			(at -0.25 -1.9625)
+			(at -0.25 -1.9625 270)
 			(size 0.25 0.825)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -6625,7 +6625,7 @@
 			(uuid "65c7ec86-4438-42c5-bb34-ce789b9a11dd")
 		)
 		(pad "23" smd roundrect
-			(at -0.75 -1.9625)
+			(at -0.75 -1.9625 270)
 			(size 0.25 0.825)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -6635,7 +6635,7 @@
 			(uuid "ff30e98b-3ead-430d-9628-70df4f33a80a")
 		)
 		(pad "24" smd roundrect
-			(at -1.25 -1.9625)
+			(at -1.25 -1.9625 270)
 			(size 0.25 0.825)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -6645,7 +6645,7 @@
 			(uuid "2b05890e-c1dd-4780-9761-133c498e4cde")
 		)
 		(pad "25" thru_hole circle
-			(at -1.1 -1.1)
+			(at -1.1 -1.1 270)
 			(size 0.5 0.5)
 			(drill 0.2)
 			(property pad_prop_heatsink)
@@ -6657,7 +6657,7 @@
 			(uuid "2e12c2e0-b30d-4054-88c7-17482486e44a")
 		)
 		(pad "25" thru_hole circle
-			(at -1.1 0)
+			(at -1.1 0 270)
 			(size 0.5 0.5)
 			(drill 0.2)
 			(property pad_prop_heatsink)
@@ -6669,7 +6669,7 @@
 			(uuid "6c011398-30ce-40eb-962c-edb9a56816ea")
 		)
 		(pad "25" thru_hole circle
-			(at -1.1 1.1)
+			(at -1.1 1.1 270)
 			(size 0.5 0.5)
 			(drill 0.2)
 			(property pad_prop_heatsink)
@@ -6681,7 +6681,7 @@
 			(uuid "cccc183e-8010-48b8-b147-51c8f7b1c4be")
 		)
 		(pad "25" thru_hole circle
-			(at 0 -1.1)
+			(at 0 -1.1 270)
 			(size 0.5 0.5)
 			(drill 0.2)
 			(property pad_prop_heatsink)
@@ -6693,7 +6693,7 @@
 			(uuid "70bffb1d-4ff2-45b7-86f9-c9e8d0ad6844")
 		)
 		(pad "25" thru_hole circle
-			(at 0 0)
+			(at 0 0 270)
 			(size 0.5 0.5)
 			(drill 0.2)
 			(property pad_prop_heatsink)
@@ -6705,7 +6705,7 @@
 			(uuid "a49feee9-e6e3-4f3f-8da3-7ee3ac8e136f")
 		)
 		(pad "25" smd rect
-			(at 0 0)
+			(at 0 0 270)
 			(size 2.7 2.7)
 			(property pad_prop_heatsink)
 			(layers "F.Cu" "F.Mask")
@@ -6716,7 +6716,7 @@
 			(uuid "37dd87cc-c88c-4f73-b373-1926308fd741")
 		)
 		(pad "25" smd rect
-			(at 0 0)
+			(at 0 0 270)
 			(size 2.7 2.7)
 			(property pad_prop_heatsink)
 			(layers "B.Cu")
@@ -6727,7 +6727,7 @@
 			(uuid "ae0f2c58-cef1-42ad-ad45-c35ca77abe8c")
 		)
 		(pad "25" thru_hole circle
-			(at 0 1.1)
+			(at 0 1.1 270)
 			(size 0.5 0.5)
 			(drill 0.2)
 			(property pad_prop_heatsink)
@@ -6739,7 +6739,7 @@
 			(uuid "b2b99d70-a7cd-44f0-b1be-39318f484eeb")
 		)
 		(pad "25" thru_hole circle
-			(at 1.1 -1.1)
+			(at 1.1 -1.1 270)
 			(size 0.5 0.5)
 			(drill 0.2)
 			(property pad_prop_heatsink)
@@ -6751,7 +6751,7 @@
 			(uuid "648900e9-254d-4973-a777-f6cc5f60882e")
 		)
 		(pad "25" thru_hole circle
-			(at 1.1 0)
+			(at 1.1 0 270)
 			(size 0.5 0.5)
 			(drill 0.2)
 			(property pad_prop_heatsink)
@@ -6763,7 +6763,7 @@
 			(uuid "a4bae714-a71d-4b3b-9777-7bf0c70efce2")
 		)
 		(pad "25" thru_hole circle
-			(at 1.1 1.1)
+			(at 1.1 1.1 270)
 			(size 0.5 0.5)
 			(drill 0.2)
 			(property pad_prop_heatsink)
@@ -47033,14 +47033,14 @@
 		(layer "F.Cu")
 		(uuid "d184350f-0d3e-4cf7-9674-6c7d7121b8a5")
 		(transform
-			(translate 126.2 111.5)
-			(rotate 0)
+			(translate 66 90)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "Low-profile SMD Tactile Switch, https://www.e-switch.com/system/asset/product_line/data_sheet/165/TL3342.pdf")
 		(tags "SPST Tactile Switch")
 		(property "Reference" "SW4"
-			(at 0 -3.75 0)
+			(at -17.75 60.2 90)
 			(layer "F.SilkS")
 			(uuid "d634d1f3-c812-4466-b81e-c00937c2d69d")
 			(effects
@@ -47051,7 +47051,7 @@
 			)
 		)
 		(property "Value" "BOOT"
-			(at 0 3.75 0)
+			(at -25.25 60.2 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "4c294040-728f-46d1-a53e-019fc335aaa3")
@@ -47063,7 +47063,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at -21.5 60.2 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -47076,7 +47076,7 @@
 			)
 		)
 		(property "Description" "ESP32 boot"
-			(at 0 0 0)
+			(at -21.5 60.2 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -47089,7 +47089,7 @@
 			)
 		)
 		(property "MPN" "TL3342F160QG/TR"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "32b2f1e7-20c5-41a6-ae46-98e692f16267")
@@ -47100,7 +47100,7 @@
 			)
 		)
 		(property "LCSC Part #" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "4793865b-43cf-4f43-8a24-639f5a75d12e")
@@ -47111,7 +47111,7 @@
 			)
 		)
 		(property "AliExpress search" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "b6cd8d0a-9ca5-4e3c-a861-7b377caa26af")
@@ -47584,7 +47584,7 @@
 			(uuid "f0c4a58c-0d90-4d5b-8919-92d26e465685")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 -3.75 0)
+			(at 0 -3.75 90)
 			(layer "F.Fab")
 			(uuid "423391a4-5760-494b-9fd9-0604518a99cb")
 			(effects
@@ -47595,7 +47595,7 @@
 			)
 		)
 		(pad "1" smd rect
-			(at -3.15 -1.9)
+			(at -3.15 -1.9 90)
 			(size 1.7 1)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "ESP_IO0")
@@ -47604,7 +47604,7 @@
 			(uuid "694f0d6d-2be0-4f63-853e-59ba59e574dc")
 		)
 		(pad "1" smd rect
-			(at 3.15 -1.9)
+			(at 3.15 -1.9 90)
 			(size 1.7 1)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "ESP_IO0")
@@ -47613,7 +47613,7 @@
 			(uuid "92a8eb11-7376-4bac-bd1f-b3dae96b91da")
 		)
 		(pad "2" smd rect
-			(at -3.15 1.9)
+			(at -3.15 1.9 90)
 			(size 1.7 1)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
@@ -47622,7 +47622,7 @@
 			(uuid "a50b78e3-8047-4530-bc2a-4ceafaffcf4c")
 		)
 		(pad "2" smd rect
-			(at 3.15 1.9)
+			(at 3.15 1.9 90)
 			(size 1.7 1)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
@@ -52413,14 +52413,14 @@
 		(layer "F.Cu")
 		(uuid "f2a94f20-43dc-4f13-8def-04e2ecea6671")
 		(transform
-			(translate 126.2 117.7)
-			(rotate 0)
+			(translate 66 99.5)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "Low-profile SMD Tactile Switch, https://www.e-switch.com/system/asset/product_line/data_sheet/165/TL3342.pdf")
 		(tags "SPST Tactile Switch")
 		(property "Reference" "SW5"
-			(at 0 -3.75 0)
+			(at -14.45 60.2 90)
 			(layer "F.SilkS")
 			(uuid "3b987933-3b50-4b98-8c6b-ef99f4772395")
 			(effects
@@ -52431,7 +52431,7 @@
 			)
 		)
 		(property "Value" "RESET"
-			(at 0 3.75 0)
+			(at -21.95 60.2 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "fa55b7d5-f2f0-4c5b-b537-385e6e783496")
@@ -52443,7 +52443,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at -18.2 60.2 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -52456,7 +52456,7 @@
 			)
 		)
 		(property "Description" "ESP32 reset"
-			(at 0 0 0)
+			(at -18.2 60.2 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -52469,7 +52469,7 @@
 			)
 		)
 		(property "MPN" "TL3342F160QG/TR"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "5db55ded-8b03-4a46-8202-fea7fbe1b81c")
@@ -52480,7 +52480,7 @@
 			)
 		)
 		(property "LCSC Part #" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "a107a5e8-4631-440b-8421-97dadfb22911")
@@ -52491,7 +52491,7 @@
 			)
 		)
 		(property "AliExpress search" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "84e40d6e-e769-49f1-a192-59be40452292")
@@ -52964,7 +52964,7 @@
 			(uuid "4285fca9-71a4-4b74-a931-9cc8710bc07e")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 -3.75 0)
+			(at 0 -3.75 90)
 			(layer "F.Fab")
 			(uuid "92c0ce4d-b75e-4c6c-9d85-103e6eff46da")
 			(effects
@@ -52975,7 +52975,7 @@
 			)
 		)
 		(pad "1" smd rect
-			(at -3.15 -1.9)
+			(at -3.15 -1.9 90)
 			(size 1.7 1)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "ESP_EN")
@@ -52984,7 +52984,7 @@
 			(uuid "041a0f15-2c32-4d69-ae84-8671388fe4ec")
 		)
 		(pad "1" smd rect
-			(at 3.15 -1.9)
+			(at 3.15 -1.9 90)
 			(size 1.7 1)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "ESP_EN")
@@ -52993,7 +52993,7 @@
 			(uuid "b8ea6df7-2ced-4200-94e1-79917bc75932")
 		)
 		(pad "2" smd rect
-			(at -3.15 1.9)
+			(at -3.15 1.9 90)
 			(size 1.7 1)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
@@ -53002,7 +53002,7 @@
 			(uuid "91277097-0d41-48ae-9626-30e54b21c809")
 		)
 		(pad "2" smd rect
-			(at 3.15 1.9)
+			(at 3.15 1.9 90)
 			(size 1.7 1)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
