@@ -6911,10 +6911,6 @@
 		(uuid "ad8b682a-d3dd-50e0-b49f-337d7d6d8f7e")
 	)
 	(no_connect
-		(at 109.22 91.44)
-		(uuid "b55d8283-fe77-57b5-9c65-2ea7453045f8")
-	)
-	(no_connect
 		(at 33.02 132.08)
 		(uuid "b9d95ae6-b7d6-5dcd-b789-3158ff1ef619")
 	)
@@ -6941,10 +6937,6 @@
 	(no_connect
 		(at 109.22 193.04)
 		(uuid "c8cab6ee-5b9a-535e-a6d2-4ca85496476f")
-	)
-	(no_connect
-		(at 109.22 147.32)
-		(uuid "cb1a3b36-e006-515e-b84e-4bcc3cd628e4")
 	)
 	(no_connect
 		(at 241.3 292.1)

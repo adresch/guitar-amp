@@ -10190,17 +10190,6 @@
 		)
 		(uuid "3e2ceca2-a0b2-55c1-9547-22d1f74fe504")
 	)
-	(text "Input limit: CHG_HI=0 -> 500 mA (USB default), CHG_HI=1 -> 1.34 A (only after FUSB302 sees 1.5/3 A Rp)."
-		(exclude_from_sim no)
-		(at 15.24 233.31 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left bottom)
-		)
-		(uuid "48ebb968-9dc6-5052-925b-a0f3a4115117")
-	)
 	(text "POWER TREE"
 		(exclude_from_sim no)
 		(at 15.24 209.31 0)
@@ -10233,17 +10222,6 @@
 			(justify left bottom)
 		)
 		(uuid "d9cf8184-f71e-5de1-bf67-a1458ed65cc5")
-	)
-	(text "USB-C VBUS -> BQ24074 (power path) -> VSYS 3.5-4.4 V"
-		(exclude_from_sim no)
-		(at 15.24 215.31 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left bottom)
-		)
-		(uuid "e9444e0d-36fe-5bf7-9545-aa806ccd4d0d")
 	)
 	(text "Both converters run forced-PWM (PS/SYNC high) to keep switching noise out of the audio band."
 		(exclude_from_sim no)
@@ -12110,16 +12088,6 @@
 		)
 		(uuid "103bb062-9a82-4fd2-90fb-8324ea8198f4")
 	)
-	(label "CHG_STAT"
-		(at 391.16 153.67 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "17eb4452-7154-4b8f-bbf8-351345b35a56")
-	)
 	(label "REGN"
 		(at 55.88 35.56 90)
 		(effects
@@ -12129,16 +12097,6 @@
 			(justify left bottom)
 		)
 		(uuid "18b0864c-8eb7-4bc8-9fb7-f18591820998")
-	)
-	(label "CHG_3A"
-		(at 345.44 140.97 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1a7f5eb8-88b6-49f2-9390-cac80256d8e5")
 	)
 	(label "ISET"
 		(at 109.22 26.67 90)
@@ -12390,16 +12348,6 @@
 		)
 		(uuid "877040ae-e6e2-56ee-b30b-386efa070a69")
 	)
-	(label "CHG_STAT"
-		(at 374.65 147.32 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "8bd7500c-f475-4880-8131-804461246c5f")
-	)
 	(label "PROT_OD"
 		(at 477.52 88.9 180)
 		(effects
@@ -12589,16 +12537,6 @@
 			(justify right bottom)
 		)
 		(uuid "c55f4ffc-848b-4d66-b5c4-88bbd52c73d4")
-	)
-	(label "CHG_3A"
-		(at 314.96 147.32 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "cb06e8d5-58e9-457f-aa29-73f2014acd7a")
 	)
 	(label "ILIM_A"
 		(at 274.32 153.67 180)
