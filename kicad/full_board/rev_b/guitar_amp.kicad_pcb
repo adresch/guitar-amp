@@ -7412,14 +7412,14 @@
 		(layer "F.Cu")
 		(uuid "1bc28349-ab22-42df-b2ab-a535abc815cc")
 		(transform
-			(translate 170 72)
-			(rotate 0)
+			(translate 126.888 114.4125)
+			(rotate -90)
 			(scale 1 1)
 		)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C2"
-			(at -28 41.82 0)
+			(at -0.5925 -15.112 270)
 			(layer "F.SilkS")
 			(uuid "407fa6e3-851a-47a6-b79a-0c9c1fb437f2")
 			(effects
@@ -7430,7 +7430,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at -28 45.18 0)
+			(at 2.7675 -15.112 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b59a813d-2859-4839-9e70-ccbbf8dec054")
@@ -7442,7 +7442,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -28 43.5 0)
+			(at 1.0875 -15.112 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "94aa6b16-df99-41f6-ba41-a89d608d0992")
@@ -7453,7 +7453,7 @@
 			)
 		)
 		(property "Description" "Capacitor 4.7u 25V X5R 0805"
-			(at -28 43.5 0)
+			(at 1.0875 -15.112 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "92d1e6da-47b3-4d08-8662-717a5137570a")
@@ -7464,7 +7464,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "d863caf4-f580-43cb-86c5-4cd74341abc2")
@@ -7476,7 +7476,7 @@
 			)
 		)
 		(property "MPN" "CL21A106KAYNNNE"
-			(at 0 0 0)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "dfb2e50b-80ab-4569-9417-2dfe03fefef8")
@@ -7487,7 +7487,7 @@
 			)
 		)
 		(property "LCSC Part #" "C15850"
-			(at 0 0 0)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "c3aa9696-49ea-4b09-8195-ce738482e3c3")
@@ -7498,7 +7498,7 @@
 			)
 		)
 		(property "AliExpress search" ""
-			(at 0 0 0)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "ab075142-b3f6-4121-9c12-3c24168642a2")
@@ -7509,7 +7509,7 @@
 			)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -7522,7 +7522,7 @@
 			)
 		)
 		(property "LCSC" "C15850"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -7589,7 +7589,7 @@
 			(uuid "cba4110d-4730-482f-a3e1-4854d23c148a")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(uuid "c18c2412-c7da-4b1b-bdf0-81e5238a8cc4")
 			(effects
@@ -7600,7 +7600,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.95 0)
+			(at -0.95 0 270)
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -7609,7 +7609,7 @@
 			(uuid "1faa3748-61ab-4e3b-b660-f3f7c3e0cab8")
 		)
 		(pad "2" smd roundrect
-			(at 0.95 0)
+			(at 0.95 0 270)
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -28974,14 +28974,14 @@
 		(layer "F.Cu")
 		(uuid "8a2b837b-2025-4d09-9733-bc530f500512")
 		(transform
-			(translate 170 78)
-			(rotate 180)
+			(translate 126.888 111.0105)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C4"
-			(at 37.7 -39.68 180)
+			(at -6.6695 5.412 90)
 			(layer "F.SilkS")
 			(uuid "809d8d77-7eaf-4fc5-b8d1-883ad5484e6f")
 			(effects
@@ -28992,7 +28992,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 37.7 -36.32 180)
+			(at -3.3095 5.412 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b7915029-a8b6-4e5f-af70-e8f8a1850e3d")
@@ -29004,7 +29004,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 37.7 -38 180)
+			(at -4.9895 5.412 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "0452c9f4-7ca1-4370-9ed6-9446020f617a")
@@ -29015,7 +29015,7 @@
 			)
 		)
 		(property "Description" "Capacitor 4.7u 25V X5R 0805"
-			(at 37.7 -38 180)
+			(at -4.9895 5.412 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "9e6623dc-89c2-4159-b6b6-b268b6f0b029")
@@ -29026,7 +29026,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 180)
+			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "4043c34e-5e13-4044-8a2d-245e061e02b4")
@@ -29038,7 +29038,7 @@
 			)
 		)
 		(property "MPN" "CL21A106KAYNNNE"
-			(at 0 0 0)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "ce6bad90-cb18-45b0-a060-1c24c1cc46ed")
@@ -29049,7 +29049,7 @@
 			)
 		)
 		(property "LCSC Part #" "C15850"
-			(at 0 0 0)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "8cae2e0f-e165-4f12-8611-3af4a12474c7")
@@ -29060,7 +29060,7 @@
 			)
 		)
 		(property "AliExpress search" ""
-			(at 0 0 0)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "fb5f1ee9-673b-4ddc-9b6a-451db6106375")
@@ -29071,7 +29071,7 @@
 			)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -29084,7 +29084,7 @@
 			)
 		)
 		(property "LCSC" "C15850"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -29151,7 +29151,7 @@
 			(uuid "6b55faf5-095a-4ac3-ae71-d80a6e3356dd")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 180)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "e0c693d7-170d-4827-8087-6daa7f76493f")
 			(effects
@@ -29162,7 +29162,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.95 0 180)
+			(at -0.95 0 90)
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -29171,7 +29171,7 @@
 			(uuid "bb4409f4-60dd-4c99-a470-1e75a125be0d")
 		)
 		(pad "2" smd roundrect
-			(at 0.95 0 180)
+			(at 0.95 0 90)
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
