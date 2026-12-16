@@ -13533,14 +13533,14 @@
 		(layer "F.Cu")
 		(uuid "3b66ca0c-131a-49f7-ac31-552d9aa8a4f2")
 		(transform
-			(translate 130.88 116.432)
+			(translate 131.3 116.3)
 			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "Inductor, APV, ANR4020, 4.0x4.0x2.0mm, (http://en.apvind.com/public/upload/20240407/3375c395e460caa8519b4d637d9113ce.pdf)")
 		(tags "wirewound power shielded")
 		(property "Reference" "L3"
-			(at 110.527 -117.865 90)
+			(at 110.395 -118.285 90)
 			(layer "F.SilkS")
 			(uuid "8d8427c0-b575-477c-80df-76b110855515")
 			(effects
@@ -13551,7 +13551,7 @@
 			)
 		)
 		(property "Value" "1u"
-			(at 104.627 -117.865 90)
+			(at 104.495 -118.285 90)
 			(layer "F.Fab")
 			(uuid "25cc5f55-3049-4b57-985f-78c697002a25")
 			(effects
@@ -13562,7 +13562,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 107.577 -117.865 90)
+			(at 107.445 -118.285 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1fdb299e-3a8a-47eb-9495-47645216268a")
@@ -13573,7 +13573,7 @@
 			)
 		)
 		(property "Description" "Inductor"
-			(at 107.577 -117.865 90)
+			(at 107.445 -118.285 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "0b1fda07-c6d9-423e-b692-0b6833abfc49")
@@ -15318,14 +15318,14 @@
 		(layer "F.Cu")
 		(uuid "3f356d25-57ba-46d1-bdda-8b0032fef411")
 		(transform
-			(translate 124.2 120.3)
+			(translate 123.6 120.3)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "JST XH series connector, S2B-XH-A (http://www.jst-mfg.com/product/pdf/eng/eXH.pdf)")
 		(tags "connector JST XH horizontal")
 		(property "Reference" "J1"
-			(at 1 0.35 0)
+			(at 1.6 0.35 0)
 			(layer "F.SilkS")
 			(uuid "f37e3a29-4a08-4357-b5c0-02afff5ccba5")
 			(effects
@@ -15336,7 +15336,7 @@
 			)
 		)
 		(property "Value" "BATT 1S"
-			(at 1 10.35 0)
+			(at 1.6 10.35 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "921d83a4-df48-42ce-8b03-95d65d520e78")
@@ -15348,7 +15348,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 2.9 0)
+			(at 0.6 2.9 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "6b6b3fc0-6594-4047-bbeb-966cc663fda8")
@@ -15359,7 +15359,7 @@
 			)
 		)
 		(property "Description" "Battery 1S2P (2x 21700 in parallel), bare cells: protection is on board (U14)"
-			(at 0 2.9 0)
+			(at 0.6 2.9 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "5e20c848-e618-4c00-bf7b-48a6da88d4a1")
@@ -17535,14 +17535,14 @@
 		(layer "F.Cu")
 		(uuid "4e272a97-c6c4-40c6-941b-ac272faa1ffd")
 		(transform
-			(translate 135.824 118.218)
+			(translate 137.1 118.6)
 			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R63"
-			(at 109.253 -129.409 90)
+			(at 109.635 -130.685 90)
 			(layer "F.SilkS")
 			(uuid "d47264e9-6eab-40a7-967c-2a1db27c5392")
 			(effects
@@ -17553,7 +17553,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 106.393 -129.409 90)
+			(at 106.775 -130.685 90)
 			(layer "F.Fab")
 			(uuid "66d1fc51-5656-4f8d-9c34-b3d127f6b724")
 			(effects
@@ -17564,7 +17564,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 107.823 -129.409 90)
+			(at 108.205 -130.685 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e17e32ed-e4e2-4533-bb4a-c125c327f6f1")
@@ -17575,7 +17575,7 @@
 			)
 		)
 		(property "Description" "Resistor 1k 1% 0603, DW01A current sense"
-			(at 107.823 -129.409 90)
+			(at 108.205 -130.685 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "565821e4-fd2c-4aa0-a771-289be42bf0d9")
@@ -18736,14 +18736,14 @@
 		(layer "F.Cu")
 		(uuid "55e3eb36-85de-4a62-a70e-f9bebfcc0aa1")
 		(transform
-			(translate 134.112 117.169)
+			(translate 134.8 117.2)
 			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C3"
-			(at 1.149 7.888 90)
+			(at 1.18 7.2 90)
 			(layer "F.SilkS")
 			(uuid "9fc2ff37-db69-460c-83f9-018b6bcfaeba")
 			(effects
@@ -18754,7 +18754,7 @@
 			)
 		)
 		(property "Value" "22u"
-			(at -2.211 7.888 90)
+			(at -2.18 7.2 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "afde849c-84b7-4fd8-8fc9-8137be3ce453")
@@ -18766,7 +18766,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -0.531 7.888 90)
+			(at -0.5 7.2 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "edacd3f2-59b5-4fa9-a11c-4320d9c64bb8")
@@ -18777,7 +18777,7 @@
 			)
 		)
 		(property "Description" "Capacitor 22u 10V X5R 0805"
-			(at -0.531 7.888 90)
+			(at -0.5 7.2 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "2c5da807-b466-4815-aef0-008a34b7d3e8")
@@ -32191,14 +32191,14 @@
 		(layer "F.Cu")
 		(uuid "96dfe4f4-c4a1-4bad-885f-d8cc85288a9e")
 		(transform
-			(translate 140 117)
+			(translate 140.4 116)
 			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "Q2"
-			(at 117.54 -132.265 90)
+			(at 116.54 -132.665 90)
 			(layer "F.SilkS")
 			(uuid "136fea73-9333-4a5b-8246-fd4cc1dd04c9")
 			(effects
@@ -32209,7 +32209,7 @@
 			)
 		)
 		(property "Value" "ESS2022A"
-			(at 110.74 -132.265 90)
+			(at 109.74 -132.665 90)
 			(layer "F.Fab")
 			(uuid "6b148958-ceec-4e66-9c6a-4e7637ecfb95")
 			(effects
@@ -32220,7 +32220,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.infineon.com/dgdl/irf7404.pdf?fileId=5546d462533600a4015355fa2b5b1b9e"
-			(at 114.14 -132.265 90)
+			(at 113.14 -132.665 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "657391bb-72e3-49b6-b79b-6b52b211febc")
@@ -32231,7 +32231,7 @@
 			)
 		)
 		(property "Description" "-6.7A Id, -20V Vds, P-Channel HEXFET Power MOSFET, SO-8"
-			(at 114.14 -132.265 90)
+			(at 113.14 -132.665 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "de2ffa1a-99a1-4f79-95b4-c0d02509e83f")
@@ -52257,14 +52257,14 @@
 		(layer "F.Cu")
 		(uuid "f2a94f20-43dc-4f13-8def-04e2ecea6671")
 		(transform
-			(translate 66 102.3)
+			(translate 66 101.3)
 			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "Low-profile SMD Tactile Switch, https://www.e-switch.com/system/asset/product_line/data_sheet/165/TL3342.pdf")
 		(tags "SPST Tactile Switch")
 		(property "Reference" "SW5"
-			(at -11.65 60.2 90)
+			(at -12.65 60.2 90)
 			(layer "F.SilkS")
 			(uuid "3b987933-3b50-4b98-8c6b-ef99f4772395")
 			(effects
@@ -52275,7 +52275,7 @@
 			)
 		)
 		(property "Value" "RESET"
-			(at -19.15 60.2 90)
+			(at -20.15 60.2 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "fa55b7d5-f2f0-4c5b-b537-385e6e783496")
@@ -52287,7 +52287,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -15.4 60.2 90)
+			(at -16.4 60.2 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -52300,7 +52300,7 @@
 			)
 		)
 		(property "Description" "ESP32 reset"
-			(at -15.4 60.2 90)
+			(at -16.4 60.2 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -54164,14 +54164,14 @@
 		(layer "F.Cu")
 		(uuid "fa4762bf-8e3a-4333-a575-92fb6d24aa44")
 		(transform
-			(translate 119.6 110.3)
+			(translate 119 110.3)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Through hole straight pin header, 1x05, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x05 2.54mm single row")
 		(property "Reference" "J8"
-			(at 0 -2.38 0)
+			(at 0.6 -2.38 0)
 			(layer "F.SilkS")
 			(uuid "0bd3c479-2372-4f43-9fe3-444d2f537546")
 			(effects
@@ -54182,7 +54182,7 @@
 			)
 		)
 		(property "Value" "ESP PROG"
-			(at 0 12.54 0)
+			(at 0.6 12.54 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "352388de-4e41-4e3a-a259-09cfe17eaa7d")
@@ -54194,7 +54194,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0.6 0 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "8b4742d1-a513-4786-835f-4fd84d3170a0")
@@ -54205,7 +54205,7 @@
 			)
 		)
 		(property "Description" "ESP32 UART flashing: GND, TX, RX, EN, IO0 (no 3V3: board powers itself)"
-			(at 0 0 0)
+			(at 0.6 0 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1d6a0232-daf9-4c4b-a67d-8b84e0b6b126")
