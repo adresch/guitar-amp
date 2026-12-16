@@ -6016,6 +6016,16 @@
 		)
 		(uuid "a73970c5-d76a-5264-a93f-e78c7ab7aa7c")
 	)
+	(label "BATT_N"
+		(at 492.76 33.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b5aa8bd9-9d81-4453-8eb8-7576102e492e")
+	)
 	(label "VBAT_RAW"
 		(at 535.94 38.1 90)
 		(effects
@@ -11631,7 +11641,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal"
 			(at 500.38 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -11653,7 +11663,7 @@
 				)
 			)
 		)
-		(property "Description" "1S Li-ion/LiPo (pack MUST have its own protection PCB)"
+		(property "Description" "Battery 1S2P (2x 21700 in parallel), bare cells: protection is on board (U14)"
 			(at 500.38 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -11664,7 +11674,7 @@
 				)
 			)
 		)
-		(property "MPN" "JST PH 2.0 2-pin right angle"
+		(property "MPN" "S2B-XH-A(LF)(SN)"
 			(at 500.38 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -11675,7 +11685,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" ""
+		(property "LCSC Part #" "C157931"
 			(at 500.38 30.48 0)
 			(hide yes)
 			(show_name no)
