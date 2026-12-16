@@ -143,6 +143,8 @@ def custom_lib():
         tbody, tpins]
     syms["+5VA"] = clone("power", "+5V", "+5VA")
     syms["+3V3A"] = clone("power", "+3V3", "+3V3A")
+    syms["VSYS"] = clone("power", "+5V", "VSYS")     # battery boards (kicad/full_board)
+    syms["VBAT"] = clone("power", "+5V", "VBAT")
     return syms
 
 CUSTOM = custom_lib()
@@ -389,8 +391,8 @@ def build_sheet(name, title):
 def write_sch(path, uuid_, paper, title, libsyms, items, extra=()):
     doc = [Sym("kicad_sch"), [Sym("version"), 20250114], [Sym("generator"), "eeschema"],
            [Sym("generator_version"), "9.0"], [Sym("uuid"), uuid_], [Sym("paper"), paper],
-           [Sym("title_block"), [Sym("title"), title], [Sym("date"), "2026-11-05"], [Sym("rev"), "P1"],
-            [Sym("company"), "Pocket guitar amp - Proto 1 (simplified Daisy Seed carrier)"]],
+           [Sym("title_block"), [Sym("title"), title], [Sym("date"), "2026-11-05"], [Sym("rev"), getattr(D, "REV", "P1")],
+            [Sym("company"), getattr(D, "COMPANY", "Pocket guitar amp - Proto 1 (simplified Daisy Seed carrier)")]],
            [Sym("lib_symbols")] + list(libsyms)] + list(items) + list(extra)
     open(path, "w", newline="\n").write(dumps(doc) + "\n")
 

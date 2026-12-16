@@ -100,10 +100,10 @@ def pin(name):
 # SHEET: power  (VIN from the carrier or USB-C -> 3.3 V digital, 3.3 V analog, 5 V analog)
 # ========================================================================================
 S = "power"
-P("J2", "Connector:USB_C_Receptacle_USB2.0_16P", "USB-C", "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+P("J2", "Connector:USB_C_Receptacle_USB2.0_16P", "USB-C", "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
   {"A1": "GND", "A12": "GND", "B1": "GND", "B12": "GND", "SH": "GND", "A4": "VBUS", "A9": "VBUS", "B4": "VBUS", "B9": "VBUS",
    "A5": "USB_CC1", "B5": "USB_CC2", "A6": "USB_DP", "B6": "USB_DP", "A7": "USB_DM", "B7": "USB_DM"}, S,
-  mpn="TYPE-C-31-M-12", mfr="Korean Hroparts", desc="USB-C receptacle, USB 2.0 (16 contacts), SMD",
+  mpn="USB4105-GF-A-120", mfr="GCT", desc="USB-C receptacle, USB 2.0 (16 contacts), SMD",
   note="Flashing (DFU) and the USB log, like the Daisy's micro-USB")
 R("R1", "5.1k", "USB_CC1", "GND", S, note="Rd: a USB-C source supplies 5 V")
 R("R2", "5.1k", "USB_CC2", "GND", S)

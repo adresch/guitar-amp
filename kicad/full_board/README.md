@@ -1,5 +1,7 @@
 # Pocket guitar headphone amp — Rev A (Daisy Seed carrier)
 
+> **Rev B** ([rev_b/](rev_b/README.md)) is this board with the brain rev B parts (STM32H723 + PSRAM + PCM3060) on board instead of the Daisy Seed. Schematic done, parts placed (not routed).
+
 Rev A is a **carrier board for the Daisy Seed**. The Seed plugs into two 1×20 sockets and supplies the STM32H750, the 24-bit codec, 64 MB SDRAM and 8 MB QSPI flash. The carrier adds everything else: guitar input buffer, headphone amp, line out, USB-C with charging, the ESP32, microSD, and the controls.
 
 | What | Where |

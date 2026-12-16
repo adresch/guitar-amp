@@ -140,7 +140,7 @@
         "min_track_width": 0.15,
         "min_via_annular_width": 0.1,
         "min_via_diameter": 0.5,
-        "solder_mask_to_copper_clearance": 0.0,
+        "solder_mask_to_copper_clearance": 0.005,
         "use_height_for_length_calcs": true
       },
       "teardrop_options": [
@@ -238,7 +238,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "P1"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -640,12 +640,48 @@
           "label": "Datasheet",
           "name": "Datasheet",
           "show": true
+        },
+        {
+          "group_by": false,
+          "label": "LCSC Part #",
+          "name": "LCSC Part #",
+          "show": false
+        },
+        {
+          "group_by": true,
+          "label": "MPN",
+          "name": "MPN",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Notes",
+          "name": "Notes",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "AliExpress search",
+          "name": "AliExpress search",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Description",
+          "name": "Description",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "#",
+          "name": "${ITEM_NUMBER}",
+          "show": false
         }
       ],
       "filter_string": "",
       "group_symbols": true,
       "include_excluded_from_bom": true,
-      "name": "Default Editing",
+      "name": "",
       "sort_asc": true,
       "sort_field": "Reference"
     },
@@ -687,13 +723,34 @@
       {
         "filename": "brain.kicad_sch",
         "name": "brain",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "uuid": "46bc165c-7bb3-5966-bdf0-7efe050649f7"
       }
     ],
     "used_designators": "",
     "variants": []
   },
-  "sheets": [],
+  "sheets": [
+    [
+      "46bc165c-7bb3-5966-bdf0-7efe050649f7",
+      "brain"
+    ],
+    [
+      "4dd34271-3b7e-5244-98fe-cda8d9222d1a",
+      "Power: VIN / USB-C, 3.3 V digital + analog, 5 V analog"
+    ],
+    [
+      "593e757e-d308-56f9-a398-6a3466811941",
+      "MCU: STM32H723, clock, boot, Seed header"
+    ],
+    [
+      "b0f0185c-2d76-5188-b01a-39ba92fd6d27",
+      "Memory: 8 MB PSRAM, 8 MB QSPI flash"
+    ],
+    [
+      "cc20e03e-0b04-592b-a62a-d3a1d66444b6",
+      "Codec: PCM3060 (hardware mode)"
+    ]
+  ],
   "text_variables": {},
   "tuning_profiles": {
     "meta": {
