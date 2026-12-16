@@ -15318,14 +15318,14 @@
 		(layer "F.Cu")
 		(uuid "3f356d25-57ba-46d1-bdda-8b0032fef411")
 		(transform
-			(translate 124.1 125)
+			(translate 124.1 123.4)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "JST XH series connector, S2B-XH-A (http://www.jst-mfg.com/product/pdf/eng/eXH.pdf)")
 		(tags "connector JST XH horizontal")
 		(property "Reference" "J1"
-			(at 1.1 -4.35 0)
+			(at 1.1 -2.75 0)
 			(layer "F.SilkS")
 			(uuid "f37e3a29-4a08-4357-b5c0-02afff5ccba5")
 			(effects
@@ -15336,7 +15336,7 @@
 			)
 		)
 		(property "Value" "BATT 1S"
-			(at 1.1 5.65 0)
+			(at 1.1 7.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "921d83a4-df48-42ce-8b03-95d65d520e78")
@@ -15348,7 +15348,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0.1 -1.8 0)
+			(at 0.1 -0.2 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "6b6b3fc0-6594-4047-bbeb-966cc663fda8")
@@ -15359,7 +15359,7 @@
 			)
 		)
 		(property "Description" "Battery 1S2P (2x 21700 in parallel), bare cells: protection is on board (U14)"
-			(at 0.1 -1.8 0)
+			(at 0.1 -0.2 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "5e20c848-e618-4c00-bf7b-48a6da88d4a1")
@@ -33895,14 +33895,14 @@
 		(layer "F.Cu")
 		(uuid "9cb0b5a1-4abe-4dff-92d6-d4d1867b0cb0")
 		(transform
-			(translate 134.0505 123.832)
+			(translate 134.65 124)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R62"
-			(at -127.6355 -117.377 0)
+			(at -128.235 -117.545 0)
 			(layer "F.SilkS")
 			(uuid "4a941dc1-75bb-4942-8915-4de5b5b25a04")
 			(effects
@@ -33913,7 +33913,7 @@
 			)
 		)
 		(property "Value" "100"
-			(at -127.6355 -114.517 0)
+			(at -128.235 -114.685 0)
 			(layer "F.Fab")
 			(uuid "e2e857d0-c207-4d4c-ac08-e563f94d412b")
 			(effects
@@ -33924,7 +33924,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -127.6355 -115.947 0)
+			(at -128.235 -116.115 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b1cb938d-b037-4cd1-bc47-1e5474333bb5")
@@ -33935,7 +33935,7 @@
 			)
 		)
 		(property "Description" "Resistor 100R 1% 0603, DW01A supply filter"
-			(at -127.6355 -115.947 0)
+			(at -128.235 -116.115 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "fb6d6469-ad51-4247-92b3-0f38abebe994")
@@ -50909,14 +50909,14 @@
 		(layer "F.Cu")
 		(uuid "eacd1b62-a4af-416f-9130-ed7315053ffa")
 		(transform
-			(translate 137.0125 123.832)
+			(translate 137.7 124)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C85"
-			(at -130.5975 -119.887 0)
+			(at -131.285 -120.055 0)
 			(layer "F.SilkS")
 			(uuid "9b011fbb-ab29-4c63-a56c-d56b00aabefb")
 			(effects
@@ -50927,7 +50927,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at -130.5975 -117.027 0)
+			(at -131.285 -117.195 0)
 			(layer "F.Fab")
 			(uuid "dd9e8b51-e2a5-4833-a53a-d91998a9358d")
 			(effects
@@ -50938,7 +50938,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -130.5975 -118.457 0)
+			(at -131.285 -118.625 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "250a0428-3dc1-468b-b372-59dd3313d52a")
@@ -50949,7 +50949,7 @@
 			)
 		)
 		(property "Description" "Capacitor 100n 50V X7R 0603, DW01A supply filter"
-			(at -130.5975 -118.457 0)
+			(at -131.285 -118.625 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3310e88a-c901-4be7-8dfa-9b25986cbcaf")
