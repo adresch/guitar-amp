@@ -15318,14 +15318,14 @@
 		(layer "F.Cu")
 		(uuid "3f356d25-57ba-46d1-bdda-8b0032fef411")
 		(transform
-			(translate 124.1 124.7)
+			(translate 124.1 125.3)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "JST XH series connector, B2B-XH-A (http://www.jst-mfg.com/product/pdf/eng/eXH.pdf)")
 		(tags "connector JST XH vertical")
 		(property "Reference" "J1"
-			(at 1.1 -4.05 0)
+			(at 1.1 -4.65 0)
 			(layer "F.SilkS")
 			(uuid "f37e3a29-4a08-4357-b5c0-02afff5ccba5")
 			(effects
@@ -15336,7 +15336,7 @@
 			)
 		)
 		(property "Value" "BATT 1S"
-			(at 1.1 5.95 0)
+			(at 1.1 5.35 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "921d83a4-df48-42ce-8b03-95d65d520e78")
@@ -15348,7 +15348,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0.1 -1.5 0)
+			(at 0.1 -2.1 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "6b6b3fc0-6594-4047-bbeb-966cc663fda8")
@@ -15359,7 +15359,7 @@
 			)
 		)
 		(property "Description" "Battery 1S2P (2x 21700 in parallel), bare cells: protection is on board (U14)"
-			(at 0.1 -1.5 0)
+			(at 0.1 -2.1 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "5e20c848-e618-4c00-bf7b-48a6da88d4a1")
