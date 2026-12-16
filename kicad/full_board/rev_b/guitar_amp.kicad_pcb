@@ -6022,19 +6022,6 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Texas Instruments"
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b0769c6a-b217-4cf6-b3f9-0933b48b2b89")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "LCSC" "C2866447"
 			(at 0 0 270)
 			(unlocked yes)
@@ -15380,17 +15367,6 @@
 				)
 			)
 		)
-		(property "MPN" "S2B-XH-A(LF)(SN)"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "8d8aea6c-0012-4742-8c93-b661917630c5")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "KiLib_Generator" "connector/JST"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -15400,17 +15376,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "MPN" "S2B-XH-A(LF)(SN)"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "8d8aea6c-0012-4742-8c93-b661917630c5")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
