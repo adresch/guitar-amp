@@ -9,7 +9,9 @@ float ClampParam(const ParamDesc& d, float v)
     if (!(v == v)) v = d.def;   // NaN
     if (v < d.min) v = d.min;
     if (v > d.max) v = d.max;
-    if (d.curve == 2 || d.unit == PA_UNIT_ENUM || d.unit == PA_UNIT_FILE) v = floorf(v + 0.5f);
+    // roundf, not floorf(v + 0.5f): above 2^23 the + 0.5 itself rounds to even, which changed odd
+    // file IDs (24-bit) by one.
+    if (d.curve == 2 || d.unit == PA_UNIT_ENUM || d.unit == PA_UNIT_FILE) v = roundf(v);
     return v;
 }
 

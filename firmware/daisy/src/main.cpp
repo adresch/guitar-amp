@@ -9,6 +9,9 @@
 #include "../core/protocol_server.h"
 #include "../core/file_store.h"
 #include "../core/ir.h"
+#include "../core/capture.h"
+
+extern "C" char __fini_array_end;   // end of the firmware image in AXI SRAM (linker script)
 
 using namespace daisy;
 
@@ -190,8 +193,26 @@ pa::FileStore files;
 pa::IrSpectra DSY_SDRAM_BSS irMem[pa::IrLibrary::kMax];
 pa::IrLibrary irLib;
 
+// Neural captures (FileStore kind 1) stay in QSPI; the Capture block reads one when it loads it.
+uintptr_t gCapHot = 0, gCapAxi = 0;   // capture pool addresses, for the log
+
+const uint8_t* CaptureLookup(uint32_t id, size_t* size)
+{
+    const pa::FileStore::Entry* e = files.Find(id);
+    if (!e || e->kind != pa::kFileCapture) return nullptr;
+    *size = e->size;
+    return files.Data(id);
+}
+
 void OnFileChanged(void*, const pa::FileStore::Entry& e, bool added)
 {
+    if (e.kind == pa::kFileCapture) {
+        const bool ok = !added || pa::CaptureParse(files.Data(e.id), e.size, nullptr);
+        ulog.Printf("file: capture %06lx \"%s\" %lu bytes %s", (unsigned long)e.id, e.name, (unsigned long)e.size,
+                    !added ? "removed" : ok ? "ok" : "REJECTED (not an A2-Lite .namb)");
+        engine.FilesChanged();   // a preset that uses it (re)loads it now
+        return;
+    }
     if (e.kind != 2) return;
     if (!added) { irLib.Remove(e.id); return; }
     const bool ok = irLib.Load(e.id, files.Data(e.id), e.size);
@@ -399,6 +420,11 @@ uint32_t engine_slot_cycles(int s) { return engine.GetChain().LastCycles(s); }
 int main()
 {
     hw.Init(true);   // 480 MHz
+    // Flush denormals to zero and use the default NaN, in this context (FPSCR) and in every
+    // interrupt's (FPDSCR): decaying signals otherwise hit the M7's slow denormal path. The NAM
+    // engine relies on it; the other blocks don't mind.
+    __set_FPSCR(__get_FPSCR() | (1u << 24) | (1u << 25));
+    FPU->FPDSCR |= (1u << 24) | (1u << 25);
     // Route faults to the recorders above (reboot + report) rather than libDaisy's lockup.
     SCB->SHCSR |= SCB_SHCSR_MEMFAULTENA_Msk | SCB_SHCSR_BUSFAULTENA_Msk | SCB_SHCSR_USGFAULTENA_Msk;
     SCB->CCR |= SCB_CCR_DIV_0_TRP_Msk;   // integer divide by zero: fault instead of a silent 0
@@ -454,6 +480,23 @@ int main()
     // ITCM (0x00000000, 64 KB) holds no code or data in this build: the Cab's convolution buffers
     // go there (0-wait, no cache misses). Start at 0x1000 so no pointer is near null.
     pa::SetConvolverPool(reinterpret_cast<void*>(0x00001000u), pa::ConvolverPoolBytes());
+    // The running neural capture: its weights and hot buffers (9 KB) in ITCM after the convolver's,
+    // its ring buffers (100 KB) in the AXI SRAM the firmware doesn't use (it runs from the start of
+    // the 480 KB the bootloader gives it).
+    {
+        const uintptr_t hot = (0x1000u + pa::ConvolverPoolBytes() + 31u) & ~uintptr_t(31);
+        const uintptr_t axiFree = (reinterpret_cast<uintptr_t>(&__fini_array_end) + 31u) & ~uintptr_t(31);
+        const uintptr_t axiEnd = 0x24000000u + 480u * 1024u;
+        const bool fits = hot + pa::CaptureHotBytes() <= 0x10000u && axiFree + pa::CaptureStateBytes() <= axiEnd;
+        gCapHot = hot; gCapAxi = fits ? axiFree : 0;
+        if (fits)
+            pa::SetCapturePool(reinterpret_cast<void*>(hot), pa::CaptureHotBytes(),
+                               reinterpret_cast<void*>(axiFree), pa::CaptureStateBytes());
+        ulog.Printf("capture memory: ITCM 0x%05lx, AXI SRAM 0x%08lx (%lu KB free after it)%s", (unsigned long)hot,
+                    (unsigned long)axiFree, (unsigned long)((axiEnd - axiFree - pa::CaptureStateBytes()) / 1024u),
+                    fits ? "" : " DOESN'T FIT: captures use the slot arena (slow)");
+    }
+    pa::SetCaptureSource(CaptureLookup);
     engine.Init(cfg);
     engine.SetMasterKnob(hw.adc.GetFloat(0));
 
@@ -476,6 +519,7 @@ int main()
     pa::SetIrLibrary(&irLib);
     for (int i = 0; i < files.Count(2); i++) OnFileChanged(nullptr, *files.At(2, i), true);
     server.SetFiles(&files, OnFileChanged, nullptr);
+    engine.FilesChanged();   // the boot preset may use a capture: the files are readable only now
     server.SetFirmware(&fwUpdate);
     usbLink.Init(&server, UsbFrameWrite, nullptr);
     ulog.SetFrameSink(UsbFrameSink, nullptr);
@@ -545,6 +589,8 @@ int main()
                         now, int(pot * 100.f + 0.5f), PeakDb(inPk), PeakDb(outPk),
                         engine.TunerOn() ? "ON (output muted)" : "off", hpEn.Read() ? "enabled" : "muted",
                         (unsigned long)engine.ChainFaults(), int(cpu.GetAvgCpuLoad() * 100.f + 0.5f));
+            ulog.Printf("%6lu capture: last load %d, pool ITCM 0x%05lx AXI 0x%08lx", now, pa::CaptureLastLoad(),
+                        (unsigned long)gCapHot, (unsigned long)gCapAxi);
             ulog.Printf("%6lu music: %s, in %lu Hz, fill %d frames, resyncs %lu, SAI restarts %lu (last SR 0x%02lX)", now,
                         !btRx.Ok() ? "SAI2 DMA init FAILED" : btRx.Started() ? "SAI2 running" : "SAI2 stopped",
                         (unsigned long)btRx.InRate(), btRx.Fill(), (unsigned long)btRx.Resyncs(),

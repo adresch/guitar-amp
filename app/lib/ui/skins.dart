@@ -65,6 +65,14 @@ final Map<String, AmpSkin> skins = {
     grilleTexture: () => DotsPainter(const Color(0xFF2B2B2F), 7, radius: 1.4),
     knob: KnobStyle.ring, plateText: 'HG-100 · 3 CHANNEL', pilot: const Color(0xFFFF4A3D),
   ),
+  'amp.capture': AmpSkin(
+    key: 'amp.capture', logo: 'CAPTURE', accent: const Color(0xFF9D8CFF), logoFont: _michroma,
+    panelColor: const Color(0xFF1B1A24), grilleColor: const Color(0xFF101017), plateColor: const Color(0xFF262433),
+    labelColor: const Color(0xFFA9A4C8), logoColor: const Color(0xFFE6E2FF),
+    panelTexture: () => DotsPainter(const Color(0x0DFFFFFF), 4),
+    grilleTexture: () => DotsPainter(const Color(0xFF2A2840), 6, radius: 1.2),
+    knob: KnobStyle.ring, plateText: 'NEURAL AMP MODEL · NAM A2', pilot: const Color(0xFF9D8CFF),
+  ),
   'amp.velvet': AmpSkin(
     key: 'amp.velvet', logo: 'VELVET', accent: const Color(0xFF7FC4B0), logoFont: _cinzel,
     panelColor: const Color(0xFFE8E2D2), grilleColor: const Color(0xFF3B4A45), plateColor: const Color(0xFFB9BCC0),

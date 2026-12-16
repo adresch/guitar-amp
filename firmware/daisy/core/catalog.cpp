@@ -46,6 +46,12 @@ const BlockDesc kCatalog[] = {
         KNOB("gain", "Gain", 5.f), KNOB("bass", "Bass", 5.f), KNOB("mid", "Mid", 6.f),
         KNOB("treble", "Treble", 5.f), KNOB("presence", "Presence", 5.f), KNOB("master", "Master", 5.f),
         LEVEL_HIDDEN}},
+    // A neural capture (NAM A2-Lite) instead of a modelled amp. CPU measured on board 1:
+    // 44.6 % average, 45.4 % peak (TONE3000 quote about 41 % for their engine).
+    {kCapture, "amp.capture", "Capture", 450, false, 3, {
+        {"capture", "Capture", FILE_, STEP, HIDDEN, 0.f, 16777215.f, 0.f, 0, nullptr},
+        {"input", "Input", DB, LIN, MAIN, -12.f, 12.f, 0.f, 0, nullptr},
+        {"level", "Level", DB, LIN, MAIN, -20.f, 10.f, 0.f, 0, nullptr}}},
     {kCab, "cab.ir", "Cab", 90, false, 9, {
         {"cab", "Cab", EN, STEP, MAIN, 0.f, 3.f, 0.f, 4, kCabNames},
         {"ir", "IR set", FILE_, STEP, HIDDEN, 0.f, 16777215.f, 0.f, 0, nullptr},

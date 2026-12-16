@@ -26,6 +26,11 @@ Third-party components keep their own licences
 
 - firmware/third_party/libDaisy, firmware/third_party/DaisySP: MIT
   (see the LICENSE file in each)
+- firmware/third_party/nam-a2-engine (TONE3000, with code from
+  NeuralAmpModelerCore by Steven Atkinson): MIT (see its LICENSE and NOTICE)
+- app/lib/protocol/namb.dart is ported from TONE3000's nam-binary-loader
+  (tools/nam2namb.cpp): MIT, Copyright (c) 2026 TONE3000. That file stays
+  under the MIT License; the rest of the app is under PolyForm Noncommercial.
 - ESP-IDF (not included, used to build firmware/esp32): Apache 2.0
 - Fonts in app/assets/google_fonts/: SIL Open Font License 1.1
 - Dart and Flutter packages used by the app: their own licences, listed in

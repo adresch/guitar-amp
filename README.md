@@ -13,6 +13,7 @@ Everything is in this repository: the circuit boards (KiCad), the 3D-printed cas
 ## Features
 
 - **4 amp models**, from clean to high gain (Ranchero 57, Velvet ODS, Albion JTM, Obsidian HG), each with its own knobs and its own faceplate in the app. Oversampled gain stages, tone stack and power-amp sag.
+- **Neural amp captures**: load NAM A2 captures of real amps and pedals (for example from [TONE3000](https://www.tone3000.com)) from the app. The amp runs them at their A2-Lite size, using TONE3000's open-source engine.
 - **Speaker cab**: a built-in model, or load your own impulse response (WAV) from the app.
 - **Effects**: noise gate, compressor, clean boost, overdrive, 5-band EQ, chorus, tremolo, digital delay, tape echo, spring, plate and hall reverbs. Up to 8 blocks in any order.
 - **64 presets** stored on the amp. Step through them with the two buttons, no phone needed.
@@ -132,7 +133,6 @@ cd app && flutter test
 
 - Battery-powered main board with the brain module on board
 - Host the web app online, installable and usable offline
-- Neural amp captures
 - USB audio interface mode
 - Flash the ESP32 through the Daisy with no adapter, even when it's blank
 
@@ -164,6 +164,8 @@ The details of what each licence covers are in [LICENSE](LICENSE).
 | [libDaisy](https://github.com/electro-smith/libDaisy), [DaisySP](https://github.com/electro-smith/DaisySP) | MIT |
 | [ESP-IDF](https://github.com/espressif/esp-idf) | Apache 2.0 |
 | [flutter_blue_plus](https://pub.dev/packages/flutter_blue_plus) | Free for personal and non-profit use. A product sold commercially needs its paid license |
+| [nam-a2-engine](https://github.com/tone-3000/nam-a2-engine) (TONE3000), which includes code from [NeuralAmpModelerCore](https://github.com/sdatkinson/NeuralAmpModelerCore) | MIT |
+| The app's `.nam` → `.namb` converter, ported from TONE3000's [nam-binary-loader](https://github.com/tone-3000/nam-binary-loader) | MIT |
 | Bundled fonts (Yellowtail, Cinzel, Michroma, Bebas Neue, Inter) | SIL Open Font License |
 
 ## Acknowledgements

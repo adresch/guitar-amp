@@ -19,6 +19,8 @@ public:
     void Move(int from, int to);                                             // paused only
     void SetEnabled(int slot, bool on);
     void SetParam(int slot, int param, float value);
+    bool HeavyParam(int slot, int param) const;   // see Block::HeavyParam
+    void Prepare(int slot);                                                  // paused only
     void SnapBypass();   // paused only: jump bypass crossfades to their targets
 
     // mono input in l; stereo result in l and r. n <= kMaxBlockSize

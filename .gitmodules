@@ -4,3 +4,6 @@
 [submodule "firmware/third_party/DaisySP"]
 	path = firmware/third_party/DaisySP
 	url = https://github.com/electro-smith/DaisySP
+[submodule "firmware/third_party/nam-a2-engine"]
+	path = firmware/third_party/nam-a2-engine
+	url = https://github.com/tone-3000/nam-a2-engine

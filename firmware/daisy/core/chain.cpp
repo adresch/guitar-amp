@@ -40,6 +40,7 @@ bool Chain::Build(int s, uint16_t typeId, const float* values, bool enabled)
     if (!sl.block) { Clear(s); return false; }
     sl.desc = d;
     for (int p = 0; p < d->paramCount; p++) sl.block->SetParam(p, values ? values[p] : d->params[p].def);
+    sl.block->Prepare();
     sl.enabled = enabled;
     sl.mix = enabled ? 1.f : 0.f;
     return true;
@@ -62,6 +63,16 @@ void Chain::SetEnabled(int s, bool on)
 void Chain::SetParam(int s, int p, float v)
 {
     if (s >= 0 && s < kSlots && slots_[s].block) slots_[s].block->SetParam(p, v);
+}
+
+bool Chain::HeavyParam(int s, int p) const
+{
+    return s >= 0 && s < kSlots && slots_[s].block && slots_[s].block->HeavyParam(p);
+}
+
+void Chain::Prepare(int s)
+{
+    if (s >= 0 && s < kSlots && slots_[s].block) slots_[s].block->Prepare();
 }
 
 void Chain::SnapBypass()

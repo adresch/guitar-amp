@@ -85,7 +85,7 @@ A **block type** is one processing algorithm: an amp model, a delay, and so on. 
 | `0x08` | Reverb | `rev.spring` · `rev.plate` · `rev.hall` · `rev.shimmer` |
 | `0x09` | Utility | `utl.volume` |
 
-The catalog only lists what the running firmware implements. Daisy firmware 0.1 has all of the above except `drv.fuzz`, `mod.phaser`, `rev.shimmer` and `amp.capture`; their parameters are listed in [daisy-firmware.md](daisy-firmware.md#block-catalog).
+The catalog only lists what the running firmware implements. Daisy firmware 0.1 has all of the above except `drv.fuzz`, `mod.phaser`, `rev.shimmer` and `amp.capture` (added in 0.4); their parameters are listed in [daisy-firmware.md](daisy-firmware.md#block-catalog).
 
 ### 3.2 Parameter descriptor (from the catalog)
 | Field | Type | Notes |
@@ -130,7 +130,7 @@ Each slot is 60 bytes. Any `values` beyond the block's parameter count are 0.
 
 | `kind` | Folder | Content |
 |---|---|---|
-| 1 | `/captures` | Neural amp captures (`.nam`-style JSON or compact binary, ≤ 64 KB) |
+| 1 | `/captures` | Neural amp captures: NAM A2-Lite in TONE3000's `.namb` binary format v1 (1,871 weights, 48 kHz, about 8 KB). The app converts `.nam` files before uploading. The amp refuses other models (A1, A2-Full) at load time |
 | 2 | `/irs` | Cab IRs: one impulse response per file, 48 kHz mono float, up to 2048 samples (format "PAIR" v1, see `firmware/daisy/core/ir.h`). The app converts WAV files before uploading. Multi-mic IR sets may come later |
 | 3 | `/backups` | Full preset banks exported by the app |
 
@@ -268,5 +268,5 @@ The ESP32 consumes every `0xE*` frame, whichever side it comes from, and answers
 
 ## 6. Open points (decide before v1.0 is final)
 - Firmware update (§4.9) works for the Daisy from firmware 0.3; older firmware answers `ACK UNKNOWN_TYPE` and needs one USB DFU flash. File transfer (§4.8) works from Daisy firmware 0.2 (cab IRs).
-- Neural capture format and size limit: depends on which capture size runs in real time on the H7 (to measure).
+- Neural captures: decided. NAM A2-Lite in `.namb` (§3.6). A2-Full would need about 190 % of one Cortex-M7; A1 isn't supported by the engine.
 - Whether "Tuner monitoring" (hear yourself while tuning) is needed.

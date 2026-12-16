@@ -1,4 +1,5 @@
 #include "protocol_server.h"
+#include <cmath>
 #include <cstring>
 
 namespace pa {
@@ -163,7 +164,7 @@ int ProtocolServer::MissingFiles(const pa_preset_t& pr) const
         if (!d) continue;
         for (int i = 0; i < d->paramCount; i++) {
             if (d->params[i].unit != PA_UNIT_FILE) continue;
-            const uint32_t id = uint32_t(s.values[i] + 0.5f);
+            const uint32_t id = uint32_t(roundf(s.values[i]));
             if (id != 0 && !files_->Find(id)) n++;
         }
     }

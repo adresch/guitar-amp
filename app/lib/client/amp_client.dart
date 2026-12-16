@@ -6,6 +6,7 @@ import 'package:crypto/crypto.dart' show sha256;
 import 'package:flutter/foundation.dart';
 
 import '../protocol/ir_file.dart';
+import '../protocol/namb.dart';
 import '../protocol/protocol.dart';
 import '../transport/transport.dart';
 
@@ -44,6 +45,8 @@ class AmpClient extends ChangeNotifier {
 
   /// Cab IRs on the amp (empty on firmware without file transfer).
   List<AmpFile> irs = [];
+  /// Neural captures (NAM A2-Lite) on the amp, for the Capture amp block.
+  List<AmpFile> captures = [];
   bool filesSupported = false;
   /// From the last PRESET_DATA: file parameters (IRs) pointing at files the amp no longer has.
   int missingFiles = 0;
@@ -64,6 +67,11 @@ class AmpClient extends ChangeNotifier {
     }
     return n;
   }
+
+  /// The capture ID is set but the file isn't on the amp: that Capture block passes the guitar through.
+  bool captureMissing(int id) => id != 0 && filesSupported && !captures.any((f) => f.id == id);
+  String captureName(int id) =>
+      captures.where((f) => f.id == id).firstOrNull?.name ?? 'Missing capture ${id.toRadixString(16)}';
 
   String irName(int id) => irs.where((f) => f.id == id).firstOrNull?.name ?? 'Missing IR ${id.toRadixString(16)}';
 
@@ -384,28 +392,33 @@ class AmpClient extends ChangeNotifier {
   /// Best effort: older amp firmware answers "not supported" and the list stays empty.
   Future<void> refreshFiles() async {
     try {
-      final list = <AmpFile>[];
-      var first = 0, total = 1;
-      while (first < total) {
-        final f = await request(Msg.fileList, [FileKind.ir, first & 0xFF, first >> 8]);
-        if (f.type != Msg.fileListResp) break;
-        final r = f.reader;
-        r.u8();
-        total = r.u16();
-        r.u16();
-        final n = r.u8();
-        for (var i = 0; i < n; i++) {
-          list.add(AmpFile(r.u32(), r.u32(), r.str(32)));
-        }
-        if (n == 0) break;
-        first += n;
-      }
-      irs = list;
+      irs = await _listFiles(FileKind.ir);
+      captures = await _listFiles(FileKind.capture);
       filesSupported = true;
     } catch (_) {
       filesSupported = false;
     }
     notifyListeners();
+  }
+
+  Future<List<AmpFile>> _listFiles(int kind) async {
+    final list = <AmpFile>[];
+    var first = 0, total = 1;
+    while (first < total) {
+      final f = await request(Msg.fileList, [kind, first & 0xFF, first >> 8]);
+      if (f.type != Msg.fileListResp) break;
+      final r = f.reader;
+      r.u8();
+      total = r.u16();
+      r.u16();
+      final n = r.u8();
+      for (var i = 0; i < n; i++) {
+        list.add(AmpFile(r.u32(), r.u32(), r.str(32)));
+      }
+      if (n == 0) break;
+      first += n;
+    }
+    return list;
   }
 
   /// Uploads a file (FILE_BEGIN, FILE_CHUNKs 8 at a time, FILE_END). Returns its file ID.
@@ -513,6 +526,11 @@ class AmpClient extends ChangeNotifier {
   /// Converts a WAV (or .pair) file and uploads it as a cab IR. Returns its file ID.
   Future<int> uploadIr(String name, Uint8List file, {void Function(double)? onProgress}) =>
       uploadFile(FileKind.ir, name, irFromFile(file), onProgress: onProgress);
+
+  /// Converts a .nam (or checks a .namb) and uploads it as a neural capture. Returns its file ID.
+  /// Throws [CaptureFormatError] for files the amp can't run (A1 captures, other models).
+  Future<int> uploadCapture(String name, Uint8List file, {void Function(double)? onProgress}) =>
+      uploadFile(FileKind.capture, name, captureFromFile(file).namb, onProgress: onProgress);
 
   Future<void> deleteFile(int id) => _guard(() async {
         await request(Msg.fileDelete, (ByteWriter()..u32(id)).take(), timeout: const Duration(seconds: 3));

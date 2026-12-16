@@ -15,6 +15,13 @@ public:
     // In-place processing. Mono blocks use l only; stereo blocks get a valid r as well.
     virtual void Process(float* l, float* r, size_t n) = 0;
 
+    // Parameters whose change needs heavy work (loading a file): the engine applies them on the
+    // main loop with audio paused, then calls Prepare().
+    virtual bool HeavyParam(int) const { return false; }
+    // Main loop, audio paused: load what the current parameters need. Called after Chain::Build
+    // has set the parameters, after a heavy parameter changes, and when files change.
+    virtual void Prepare() {}
+
     // Main loop: store the value (display units, already clamped). The audio thread
     // recomputes coefficients at the start of its next buffer.
     void SetParam(int i, float v)

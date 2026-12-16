@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../protocol/protocol.dart';
+import '../capture_upload.dart';
 import '../common.dart';
 import '../knob.dart';
 import '../skins.dart';
@@ -27,6 +28,10 @@ class AmpScreen extends StatelessWidget {
           transitionBuilder: (child, a) => FadeTransition(opacity: a, child: ScaleTransition(scale: Tween(begin: 0.96, end: 1.0).animate(a), child: child)),
           child: AmpPanel(key: ValueKey(c.ampBlock!.key), slot: slot),
         ),
+      if (slot >= 0 && c.ampBlock?.key == 'amp.capture') ...[
+        const SizedBox(height: 12),
+        CaptureSelector(slot: slot),
+      ],
       const SizedBox(height: 16),
       if (slot >= 0) Center(child: _ModelPill(slot: slot)),
       const SizedBox(height: 22),
@@ -188,7 +193,8 @@ class _ModelPill extends StatelessWidget {
         onPressed: () => showModalBottomSheet<void>(
           context: context,
           backgroundColor: Palette.card,
-          builder: (ctx) => ListView(shrinkWrap: true, padding: const EdgeInsets.symmetric(vertical: 12), children: [
+          // The bottom padding keeps the last amp clear of Android's navigation bar.
+          builder: (ctx) => ListView(shrinkWrap: true, padding: EdgeInsets.only(top: 12, bottom: 12 + MediaQuery.paddingOf(ctx).bottom), children: [
             for (final a in amps)
               ListTile(
                 leading: _SkinThumb(typeKey: a.key, name: a.name),

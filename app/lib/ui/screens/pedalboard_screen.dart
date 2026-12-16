@@ -95,7 +95,7 @@ class _PedalboardScreenState extends State<PedalboardScreen> {
       builder: (ctx) => DraggableScrollableSheet(
         expand: false,
         initialChildSize: 0.7,
-        builder: (ctx, scroll) => ListView(controller: scroll, children: [
+        builder: (ctx, scroll) => ListView(controller: scroll, padding: EdgeInsets.only(bottom: 12 + MediaQuery.paddingOf(ctx).bottom), children: [
           const Padding(padding: EdgeInsets.all(16), child: Text('Add to the chain', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600))),
           for (final g in groups.entries) ...[
             Padding(

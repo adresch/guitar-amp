@@ -16,7 +16,8 @@ The audio and control firmware for the Daisy Seed. It speaks the protocol in [pr
 | **Compiled, not run** | Builds for the STM32H750 with ARM GCC 13.3 and current libDaisy with no warnings from this code: a 131 KB image (run from SRAM through the Daisy bootloader), 108 KB of the 128 KB fast data RAM (DTCM) used, and 8 MB of SDRAM for the effect arenas. It has never run on a Daisy, so the first power-up is still the real test. |
 | **Not listened to** | The amp, cab and effect voicings are designed and measured, not tuned by ear. Expect to adjust them once you hear them through the real input stage. |
 | **Firmware update from the app** | Daisy firmware 0.3 updates itself over Bluetooth or USB (app: Device → Amp firmware → Update…; computer: `amp_usb.py daisy-flash`). Tried on board 1 over USB: 183 KB sent in 5 s, installed in 3 s, back after a restart, both from `amp_usb.py` and from the app's own code (`app/test/usb_amp_test.dart`). How it works and what happens if it fails: [core/fw_update.h](../firmware/daisy/core/fw_update.h). |
-| **Not implemented** | Neural captures, USB audio. |
+| **Neural captures** | The Capture amp block plays NAM A2-Lite captures with TONE3000's [nam-a2-engine](https://github.com/tone-3000/nam-a2-engine). On a computer its output matches the NAM reference within -134 dB ESR (`make test`, test_capture). Runs on board 1: 44.6 % CPU on average, 45.4 % at peak, 52 % for the whole chain with a Cab, with no blow-ups. Not yet listened to with a guitar. See [Neural captures](#neural-captures). |
+| **Not implemented** | USB audio. |
 
 ## How it works
 ```
@@ -114,11 +115,25 @@ The Cab block plays an uploaded impulse response when its `ir` parameter holds t
 
 ```
 python firmware/tools/amp_usb.py ir-upload COM8 my_cab.wav --slot 3   # upload and select in slot 3
+python firmware/tools/amp_usb.py capture-upload COM8 my_amp.namb --slot 3   # NAM A2-Lite capture into slot 3
 python firmware/tools/amp_usb.py files COM8
 python firmware/tools/amp_usb.py delete COM8 2a3906
 python firmware/tools/amp_usb.py esp-flash COM8 firmware/esp32/build/pocket_amp_esp32.bin   # update the ESP32 through the Daisy
 python firmware/tools/amp_usb.py daisy-flash COM8 firmware/daisy/build/pocket_amp.bin       # update the Daisy itself (0.3+)
 ```
+
+## Neural captures
+
+The **Capture** amp block (`amp.capture`, `0x0305`) runs a [Neural Amp Modeler](https://github.com/sdatkinson/neural-amp-modeler) A2 capture at its A2-Lite size: a WaveNet of 23 layers × 3 channels, 1,871 weights, receptive field 6,346 samples. The engine is TONE3000's [nam-a2-engine](https://github.com/tone-3000/nam-a2-engine) (MIT), a git submodule in `firmware/third_party/nam-a2-engine`, built with its Cortex-M7 kernels and `-ffast-math`. On a computer the same C code runs in its plain C version.
+
+- **Files** (`core/capture.*`): file kind 1, `.namb` v1 (TONE3000's compact binary). `CaptureParse` checks the CRC, that the model is exactly A2-Lite, and 48 kHz. The app converts `.nam` files (A2 captures hold both sizes; it takes the Lite one). `amp_usb.py capture-upload` sends a `.namb` file.
+- **Parameters:** 0 capture (file ID, hidden; the app shows a picker), 1 Input -12 to 12 dB (smoothed), 2 Level -20 to 10 dB. A missing or refused file makes the block pass the guitar through at the Level.
+- **Level:** like TONE3000's pedal, the output is normalised to -18 dB using the capture's loudness metadata when it has some. Input calibration by the capture's `input_level_dbu` isn't done, because the Proto 1 input's dBu at full scale hasn't been measured.
+- **Memory:** a preset has at most one amp, so one Capture uses a shared pool, like the Cab: the 9.2 KB instance and weights in the ITCM right after the convolver pool, and the 100 KB of layer state in the AXI SRAM just past the image. `main.cpp` logs both addresses at boot and checks they fit. Without a pool (on a computer) they come from the slot's arena.
+- **Loading** (`Block::HeavyParam`/`Prepare`): choosing a capture, or a file being uploaded or deleted (`Engine::FilesChanged`), pauses the audio for a moment while the weights load and the model's state is warmed up over one receptive field (6,347 samples). Preset loads do the same as part of building the chain.
+- **Precision:** the firmware sets the FPU to flush denormals to zero and to the default NaN, which the engine expects.
+- **CPU:** measured on board 1: 44.6 % of the 480 MHz core on average, 45.4 % at peak (TONE3000 quote about 41 %). The catalog says 45 %. With the 90 % budget that leaves room for the gate, cab and a couple of light effects, or one reverb (spring 19 %, plate 17 %) with little else.
+- **The log** prints `capture: last load N` every 5 s: 1 loaded, 0 none chosen, -2 file not found, -3 file refused, -4 weights refused (see `CaptureLastLoad` in `core/capture.h`).
 
 ## Robustness
 - **ESP32 resets:** when the ESP32 resets, its UART line glitches. libDaisy then leaves an interrupt firing forever: the UART IDLE flag is only cleared in listener mode, and a DMA interrupt that arrives while the listener restarts is ignored without being cleared. Audio kept playing, but the main loop, USB and the app link stopped. The firmware puts a guard in front of the USART1 interrupt (a RAM copy of the vector table), restarts the UART listener with its DMA interrupt masked, and logs `uart restarts`.
@@ -150,6 +165,7 @@ This is what the app receives through `GET_CATALOG`. It was generated from [cata
 | `0x0302` | `amp.albion` | Albion JTM | no | 15.3 % | 0: Presence 0–10, default 5<br>1: Bass 0–10, default 5<br>2: Middle 0–10, default 6<br>3: Treble 0–10, default 6<br>4: Drive 0–10, default 6<br>5: Master 0–10, default 5<br>6: Level -20 to 10 dB, default 0 *(hidden)* |
 | `0x0303` | `amp.obsidian` | Obsidian HG | no | 17.5 % | 0: Channel (Clean / Crunch / Lead / Tight, default Lead)<br>1: Gain 0–10, default 7<br>2: Low 0–10, default 5<br>3: Mid 0–10, default 4<br>4: High 0–10, default 6<br>5: Master 0–10, default 5<br>6: Level -20 to 10 dB, default 0 *(hidden)* |
 | `0x0304` | `amp.velvet` | Velvet ODS | no | 16.0 % | 0: Gain 0–10, default 5<br>1: Bass 0–10, default 5<br>2: Mid 0–10, default 6<br>3: Treble 0–10, default 5<br>4: Presence 0–10, default 5<br>5: Master 0–10, default 5<br>6: Level -20 to 10 dB, default 0 *(hidden)* |
+| `0x0305` | `amp.capture` | Capture | no | 45.0 % | 0: Capture (file ID, 0 = none) *(hidden; the app shows a capture picker)*<br>1: Input -12 to 12 dB, default 0<br>2: Level -20 to 10 dB, default 0 |
 | `0x0401` | `cab.ir` | Cab | no | 9.0 % | 0: Cab (1x12 Open / 2x12 Alnico / 4x12 Closed / 4x10 Tweed, default 1x12 Open)<br>1: IR (file ID, 0 = built-in model) *(hidden; the app shows an IR picker)*<br>2: Mic A position 0 to 100 %, default 20<br>3: Mic A distance 0 to 100 %, default 10<br>4: Mic B position 0 to 100 %, default 60<br>5: Mic B distance 0 to 100 %, default 40<br>6: Mic blend 0 to 100 %, default 65<br>7: Low cut 20 to 300 Hz, default 70<br>8: High cut 3000 to 16000 Hz, default 9000 |
 | `0x0501` | `eq.5band` | 5-band EQ | no | 1.6 % | 0: 100 Hz -12 to 12 dB, default 0<br>1: 400 Hz -12 to 12 dB, default 0<br>2: 800 Hz -12 to 12 dB, default 0<br>3: 1.6 kHz -12 to 12 dB, default 0<br>4: 3.2 kHz -12 to 12 dB, default 0<br>5: Level -12 to 12 dB, default 0 |
 | `0x0601` | `mod.chorus` | Chorus | yes | 4.2 % | 0: Rate 0.1 to 5 Hz, default 0.8<br>1: Depth 0 to 100 %, default 50<br>2: Mix 0 to 100 %, default 50 |

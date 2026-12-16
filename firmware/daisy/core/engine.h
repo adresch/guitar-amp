@@ -75,6 +75,9 @@ public:
     bool GlobalSupported(uint8_t key) const;
     float Global(uint8_t key) const { return key < kGlobalCount ? globals_[key] : 0.f; }
     void SetMasterKnob(float v01);           // the hardware volume pot (global 4)
+    // A capture file was added or removed: reload the blocks that use files (audio fades out
+    // only if the chain has such a block).
+    void FilesChanged();
 
     void SetTuner(bool on);
     bool TunerOn() const { return tunerOn_; }

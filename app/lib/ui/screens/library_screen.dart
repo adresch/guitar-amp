@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../common.dart';
+import '../capture_upload.dart';
 import '../ir_upload.dart';
 import '../skins.dart';
 
@@ -17,11 +18,20 @@ class LibraryScreen extends StatelessWidget {
       Row(children: [
         const Text('Library', style: TextStyle(fontSize: 30, fontWeight: FontWeight.w600)),
         const Spacer(),
-        IconButton.filled(
-          tooltip: 'Upload a cab IR (WAV)',
-          style: IconButton.styleFrom(backgroundColor: c.accent, foregroundColor: Colors.black),
-          onPressed: () => pickAndUploadIr(context, c),
-          icon: const Icon(Icons.upload),
+        PopupMenuButton<int>(
+          tooltip: 'Upload',
+          onSelected: (v) => v == 0 ? pickAndUploadCapture(context, c) : pickAndUploadIr(context, c),
+          itemBuilder: (_) => const [
+            PopupMenuItem(value: 0, child: ListTile(leading: Icon(Icons.memory), title: Text('Amp capture (.nam)'))),
+            PopupMenuItem(value: 1, child: ListTile(leading: Icon(Icons.graphic_eq), title: Text('Cab IR (WAV)'))),
+          ],
+          child: IgnorePointer(
+            child: IconButton.filled(
+              style: IconButton.styleFrom(backgroundColor: c.accent, foregroundColor: Colors.black),
+              onPressed: () {},
+              icon: const Icon(Icons.upload),
+            ),
+          ),
         ),
       ]),
       const SizedBox(height: 16),
@@ -55,7 +65,7 @@ class LibraryScreen extends StatelessWidget {
                     padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(a.name, style: const TextStyle(fontWeight: FontWeight.w600)),
-                      Text('Built in · ${a.params.where((p) => !p.hidden).length} controls',
+                      Text(a.key == 'amp.capture' ? 'Plays your NAM captures' : 'Built in · ${a.params.where((p) => !p.hidden).length} controls',
                           style: const TextStyle(color: Palette.muted, fontSize: 11)),
                     ]),
                   ),
@@ -64,6 +74,42 @@ class LibraryScreen extends StatelessWidget {
             }),
         ],
       ),
+      const SizedBox(height: 22),
+      const Text('CAPTURES', style: TextStyle(color: Palette.faint, fontSize: 11, letterSpacing: 2, fontWeight: FontWeight.w700)),
+      const SizedBox(height: 10),
+      if (c.captures.isEmpty)
+        const Padding(
+          padding: EdgeInsets.only(bottom: 4),
+          child: Text('Neural captures of real amps (NAM A2, from TONE3000). Upload one, then pick the Capture amp '
+              'on the pedalboard.', style: TextStyle(color: Palette.muted, fontSize: 12)),
+        ),
+      for (final f in c.captures)
+        Card(
+          color: Palette.card,
+          child: ListTile(
+            leading: const Icon(Icons.memory),
+            title: Text(f.name),
+            subtitle: Text('NAM A2 capture · ${formatIrSize(f)}'),
+            trailing: IconButton(
+              tooltip: 'Delete from the amp',
+              icon: const Icon(Icons.delete_outline),
+              onPressed: () async {
+                final ok = await showDialog<bool>(
+                  context: context,
+                  builder: (ctx) => AlertDialog(
+                    title: Text('Delete "${f.name}"?'),
+                    content: const Text('Presets that use it pass the guitar straight through until you pick another capture.'),
+                    actions: [
+                      TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+                      TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Delete')),
+                    ],
+                  ),
+                );
+                if (ok == true) await c.deleteFile(f.id);
+              },
+            ),
+          ),
+        ),
       const SizedBox(height: 22),
       const Text('CABS', style: TextStyle(color: Palette.faint, fontSize: 11, letterSpacing: 2, fontWeight: FontWeight.w700)),
       const SizedBox(height: 10),
@@ -109,8 +155,8 @@ class LibraryScreen extends StatelessWidget {
           Expanded(
             child: Text(
               !c.filesSupported
-                  ? 'Update the amp firmware to upload cab IRs'
-                  : '${c.irs.length} IR${c.irs.length == 1 ? '' : 's'} on the amp · ${c.status.storageFreeMb} MB free',
+                  ? 'Update the amp firmware to upload captures and cab IRs'
+                  : '${c.captures.length} capture${c.captures.length == 1 ? '' : 's'} · ${c.irs.length} IR${c.irs.length == 1 ? '' : 's'} on the amp · ${c.status.storageFreeMb} MB free',
               style: const TextStyle(color: Palette.muted),
             ),
           ),

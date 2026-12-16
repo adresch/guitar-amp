@@ -1,6 +1,7 @@
 // All effect blocks. Parameter indexes must match the order in catalog.cpp.
 #include "block.h"
 #include "ir.h"
+#include "capture.h"
 #include "catalog.h"
 
 namespace pa {
@@ -305,7 +306,7 @@ protected:
         bLp_.Lowpass(sr_, 7000.f * lerpf(1.f, 0.6f, bp), 0.6f);
         bProx_.LowShelf(sr_, 150.f, lerpf(8.f, 0.f, bd));
         blend_ = clampf(p_[6], 0, 100) * .01f;
-        irId_ = uint32_t(clampf(p_[1], 0.f, 16777215.f) + 0.5f);
+        irId_ = uint32_t(roundf(clampf(p_[1], 0.f, 16777215.f)));
         loCut_.Highpass(sr_, clampf(p_[7], 20.f, 300.f), 0.7f);
         hiCut_.Lowpass(sr_, clampf(p_[8], 3000.f, 16000.f), 0.7f);
     }
@@ -602,6 +603,7 @@ Block* CreateBlock(uint16_t id, float sr, Arena& a)
     case kObsidian: b = make<Amp>(a, vObsidian); break;
     case kVelvet: b = make<Amp>(a, vVelvet); break;
     case kCab: b = make<Cab>(a); break;
+    case kCapture: return CreateCaptureBlock(sr, a);
     case kEq5: b = make<Eq5>(a); break;
     case kChorus: b = make<Chorus>(a); break;
     case kTremolo: b = make<Tremolo>(a); break;

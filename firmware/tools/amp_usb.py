@@ -4,6 +4,10 @@
   amp_usb.py ir-convert cab.wav cab.pair         WAV -> amp IR file (48 kHz mono, 2048 samples)
   amp_usb.py ir-upload COM8 cab.wav [--slot N]   convert, upload, and (optionally) select it in
                                                  the Cab block in slot N (1-8) of the edit buffer
+  amp_usb.py capture-upload COM8 amp.namb [--slot N]
+                                                 upload a NAM A2-Lite capture (.namb, as TONE3000's
+                                                 nam2namb or the app writes it) and (optionally)
+                                                 select it in the Capture block in slot N (1-8)
   amp_usb.py files COM8                          list the files on the amp
   amp_usb.py delete COM8 ID                      delete a file (ID in hex, as listed)
   amp_usb.py esp-flash COM8 pocket_amp_esp32.bin update the ESP32 firmware through the Daisy
@@ -405,6 +409,9 @@ def main():
     c = sub.add_parser('ir-upload'); c.add_argument('port'); c.add_argument('file')
     c.add_argument('--slot', type=int, help='Cab block slot (1-8) to switch to this IR')
     c.add_argument('--name', help='name shown in the app (default: the file name)')
+    c = sub.add_parser('capture-upload'); c.add_argument('port'); c.add_argument('file')
+    c.add_argument('--slot', type=int, help='Capture block slot (1-8) to switch to this capture')
+    c.add_argument('--name', help='name shown in the app (default: the file name)')
     c = sub.add_parser('files'); c.add_argument('port')
     c = sub.add_parser('delete'); c.add_argument('port'); c.add_argument('id')
     c = sub.add_parser('daisy-flash'); c.add_argument('port'); c.add_argument('bin', help='Daisy image (firmware/daisy/build/pocket_amp.bin)')
@@ -476,6 +483,21 @@ def main():
             while after is None and time.time() < t_end:
                 after = amp.esp_info(1.0)
             print(f'ESP32 back: firmware {after[1]}' if after else 'the ESP32 did not answer within 20 s')
+        elif a.cmd == 'capture-upload':
+            data = open(a.file, 'rb').read()
+            if data[:4] != b'BMAN':  # "NAMB" as a little-endian u32
+                print('not a .namb file: convert the .nam in the app, or with TONE3000\'s nam2namb')
+                return 1
+            name = a.name or a.file.replace('\\', '/').split('/')[-1].rsplit('.', 1)[0]
+            print(f'uploading "{name}" ({len(data)} bytes)')
+            fid = amp.upload(1, name, data)
+            print(f'stored as {fid:06x}')
+            if a.slot:
+                amp.set_param(a.slot - 1, 0, float(fid))
+                print(f'slot {a.slot} Capture now plays it (edit buffer; save the preset to keep it)')
+            t_end = time.time() + 1.0
+            while time.time() < t_end:
+                amp._pump()
         elif a.cmd == 'ir-upload':
             data = open(a.file, 'rb').read()
             if data[:4] != b'PAIR':

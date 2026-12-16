@@ -12,7 +12,7 @@ struct DeviceInfo {
 #ifndef PA_FW_PATCH
 #define PA_FW_PATCH 0
 #endif
-    uint8_t fwDaisy[3] = {0, 3, PA_FW_PATCH};   // 0.3: firmware update from the app (0.2: files, cab IRs)
+    uint8_t fwDaisy[3] = {0, 4, PA_FW_PATCH};   // 0.4: neural captures (0.3: firmware update from the app; 0.2: files, cab IRs)
     uint8_t hwRev = 1;               // Proto 1
     char serial[12] = {};
 };

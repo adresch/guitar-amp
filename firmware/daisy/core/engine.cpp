@@ -269,10 +269,27 @@ pa_status_t Engine::SetParam(int slot, int param, float value, float* applied)
     if (!d || param < 0 || param >= d->paramCount) return PA_ERR_BAD_ARG;
     float v = ClampParam(d->params[param], value);
     edit_.slots[slot].values[param] = v;
-    chain_.SetParam(slot, param, v);
+    if (chain_.HeavyParam(slot, param)) {   // e.g. a new capture: load it with the audio faded out
+        Pause();
+        chain_.SetParam(slot, param, v);
+        chain_.Prepare(slot);
+        Resume();
+    } else {
+        chain_.SetParam(slot, param, v);
+    }
     dirty_ = true;
     if (applied) *applied = v;
     return PA_OK;
+}
+
+void Engine::FilesChanged()
+{
+    bool any = false;
+    for (int s = 0; s < kSlots; s++) any = any || chain_.HeavyParam(s, 0);
+    if (!any) return;
+    Pause();
+    for (int s = 0; s < kSlots; s++) if (chain_.HeavyParam(s, 0)) chain_.Prepare(s);
+    Resume();
 }
 
 pa_status_t Engine::SetPresetField(uint8_t field, const uint8_t* value, size_t len)
