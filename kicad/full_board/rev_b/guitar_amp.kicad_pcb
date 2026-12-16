@@ -5934,14 +5934,14 @@
 		(layer "F.Cu")
 		(uuid "17a7a119-c498-4a9a-9218-f7c754621a36")
 		(transform
-			(translate 137.5 111)
+			(translate 130.5 111.5)
 			(rotate -90)
 			(scale 1 1)
 		)
 		(descr "Texas RTW WQFN, 24 Pin (http://www.ti.com/lit/ds/symlink/bq25601.pdf#page=54)")
 		(tags "Texas WQFN NoLead")
 		(property "Reference" "U1"
-			(at -105.095 130.46 270)
+			(at -105.595 123.46 270)
 			(layer "F.SilkS")
 			(uuid "2f57b42b-28ca-41e7-95cc-1fa989e14ec1")
 			(effects
@@ -5952,7 +5952,7 @@
 			)
 		)
 		(property "Value" "BQ25616RTWR"
-			(at -98.435 130.46 270)
+			(at -98.935 123.46 270)
 			(layer "F.Fab")
 			(uuid "aaac52b4-a3ba-4fcb-b747-bd1aaf76656a")
 			(effects
@@ -5963,7 +5963,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/bq25616.pdf"
-			(at -101.765 130.46 270)
+			(at -102.265 123.46 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "00c88cc9-00d1-4072-8859-d549f772a461")
@@ -5974,7 +5974,7 @@
 			)
 		)
 		(property "Description" "Standalone 1-cell 3.0-A buck battery charger with power path and 1.2-A boost, WQFN-24 (SamacSys model)"
-			(at -101.765 130.46 270)
+			(at -102.265 123.46 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e7591642-19a2-4c00-9310-11c8b86a5872")
@@ -13689,14 +13689,14 @@
 		(layer "F.Cu")
 		(uuid "3b66ca0c-131a-49f7-ac31-552d9aa8a4f2")
 		(transform
-			(translate 13.015 8.855)
-			(rotate 0)
+			(translate 130.88 116.432)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "Inductor, APV, ANR4020, 4.0x4.0x2.0mm, (http://en.apvind.com/public/upload/20240407/3375c395e460caa8519b4d637d9113ce.pdf)")
 		(tags "wirewound power shielded")
 		(property "Reference" "L3"
-			(at 0 -2.95 0)
+			(at 110.527 -117.865 90)
 			(layer "F.SilkS")
 			(uuid "8d8427c0-b575-477c-80df-76b110855515")
 			(effects
@@ -13707,7 +13707,7 @@
 			)
 		)
 		(property "Value" "1u"
-			(at 0 2.95 0)
+			(at 104.627 -117.865 90)
 			(layer "F.Fab")
 			(uuid "25cc5f55-3049-4b57-985f-78c697002a25")
 			(effects
@@ -13718,7 +13718,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 107.577 -117.865 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1fdb299e-3a8a-47eb-9495-47645216268a")
@@ -13729,7 +13729,7 @@
 			)
 		)
 		(property "Description" "Inductor"
-			(at 0 0 0)
+			(at 107.577 -117.865 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "0b1fda07-c6d9-423e-b692-0b6833abfc49")
@@ -13740,7 +13740,7 @@
 			)
 		)
 		(property "KiLib_Generator" "inductor/SMD"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "8a2704e9-8c8e-4446-b268-da9157f4f522")
@@ -13752,7 +13752,7 @@
 			)
 		)
 		(property "MPN" "PNR4020-1R0M"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -13765,7 +13765,7 @@
 			)
 		)
 		(property "Manufacturer" "APV"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -13778,7 +13778,7 @@
 			)
 		)
 		(property "LCSC" "C54620134"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -13791,7 +13791,7 @@
 			)
 		)
 		(property "LCSC Part #" "C54620134"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -13967,7 +13967,7 @@
 			(uuid "2a5f96ce-5281-463c-b65a-673596d76b12")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "e4f2707b-b48f-4c14-ad41-245ac17612c3")
 			(effects
@@ -13978,7 +13978,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -1.5 0)
+			(at -1.5 0 90)
 			(size 1.1 3.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.227273)
@@ -13988,7 +13988,7 @@
 			(uuid "39a1cb5a-eee4-44f4-812e-8b81c6357e3b")
 		)
 		(pad "2" smd roundrect
-			(at 1.5 0)
+			(at 1.5 0 90)
 			(size 1.1 3.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.227273)
@@ -20489,14 +20489,14 @@
 		(layer "F.Cu")
 		(uuid "5d888f87-734c-47ce-8cff-0447049c0b77")
 		(transform
-			(translate 170 69)
-			(rotate 90)
+			(translate 133.862 111.025)
+			(rotate -90)
 			(scale 1 1)
 		)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1"
-			(at -41.4 -31.13 90)
+			(at -0.625 -5.008 270)
 			(layer "F.SilkS")
 			(uuid "d4213a73-2848-44b1-afda-3262ba1215f7")
 			(effects
@@ -20507,7 +20507,7 @@
 			)
 		)
 		(property "Value" "1u"
-			(at -41.4 -28.27 90)
+			(at -0.625 -7.868 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e2cde602-bdf6-4418-bd86-92f5c7cd7863")
@@ -20519,7 +20519,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -41.4 -29.7 90)
+			(at -0.625 -6.438 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e1b88f03-6383-4ac3-b928-02d031d2bf3a")
@@ -20530,7 +20530,7 @@
 			)
 		)
 		(property "Description" "Capacitor 1u 25V X5R 0603"
-			(at -41.4 -29.7 90)
+			(at -0.625 -6.438 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "bb0b2ba1-428c-4897-857e-98e70941820f")
@@ -20541,7 +20541,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "625487c7-e5b6-48ad-9ec3-23a9c6352d8b")
@@ -20553,7 +20553,7 @@
 			)
 		)
 		(property "MPN" "CL10A105KB8NNNC"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "430a236a-5fe2-40dc-8325-d8d6c7ff76bb")
@@ -20564,7 +20564,7 @@
 			)
 		)
 		(property "LCSC Part #" "C15849"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "859716a2-f1de-421f-aa47-76a2b1236c7a")
@@ -20575,7 +20575,7 @@
 			)
 		)
 		(property "AliExpress search" ""
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "005a33c3-9b4f-42a7-bd41-009fa925ad6d")
@@ -20586,7 +20586,7 @@
 			)
 		)
 		(property "Notes" "BQ25616 VBUS, 50 V"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "84852da4-c315-4d33-a792-8950feffa029")
@@ -20597,7 +20597,7 @@
 			)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -20610,7 +20610,7 @@
 			)
 		)
 		(property "LCSC" "C15849"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -20677,7 +20677,7 @@
 			(uuid "372dcfc9-0d12-49fb-8e9a-a580680c2027")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(uuid "4fc269d2-e2b8-4c0b-ade4-4bf6967b85b7")
 			(effects
@@ -20688,7 +20688,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.775 0 90)
+			(at -0.775 0 270)
 			(size 0.9 0.95)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -20697,7 +20697,7 @@
 			(uuid "cc1baaee-b483-4928-8c93-72eb0767fb83")
 		)
 		(pad "2" smd roundrect
-			(at 0.775 0 90)
+			(at 0.775 0 270)
 			(size 0.9 0.95)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -37561,14 +37561,14 @@
 		(layer "F.Cu")
 		(uuid "aeaf410e-d506-4c24-a847-cdce79e0a930")
 		(transform
-			(translate 5.735 13.895)
+			(translate 136.294 110.75)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C88"
-			(at 0 -1.68 0)
+			(at -130.559 -98.535 0)
 			(layer "F.SilkS")
 			(uuid "b1819ff9-58e4-437b-8736-be185625c86b")
 			(effects
@@ -37579,7 +37579,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 0 1.68 0)
+			(at -130.559 -95.175 0)
 			(layer "F.Fab")
 			(uuid "c373e82c-b02a-48d2-9de7-96073cf3944e")
 			(effects
@@ -37590,7 +37590,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at -130.559 -96.855 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "62b61595-0849-49c8-a87f-365c3a75bfc7")
@@ -37601,7 +37601,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 0 0 0)
+			(at -130.559 -96.855 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "ddaded96-0301-4d18-b907-9e09f2052438")
@@ -40825,14 +40825,14 @@
 		(layer "F.Cu")
 		(uuid "bc5e9de9-1d7f-40a9-9089-4a53d69bc15d")
 		(transform
-			(translate 1.505 3.265)
-			(rotate 0)
+			(translate 133.862 113.987)
+			(rotate -90)
 			(scale 1 1)
 		)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C87"
-			(at 0 -1.43 0)
+			(at -112.152 132.357 270)
 			(layer "F.SilkS")
 			(uuid "d81b7e18-4d10-4f4b-86a7-5b58d15acc8d")
 			(effects
@@ -40843,7 +40843,7 @@
 			)
 		)
 		(property "Value" "4.7u"
-			(at 0 1.43 0)
+			(at -109.292 132.357 270)
 			(layer "F.Fab")
 			(uuid "fcfa7810-0637-4dcc-b223-b471a590f38b")
 			(effects
@@ -40854,7 +40854,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at -110.722 132.357 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7f44ed84-cbeb-41e7-bcdb-cba6b389dbc9")
@@ -40865,7 +40865,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 0 0 0)
+			(at -110.722 132.357 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7f776914-a4c0-4410-9560-d761c5b4b8fd")
@@ -40876,7 +40876,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "1a9f8698-3b09-4d0d-b754-4db0fda03a4f")
@@ -40888,7 +40888,7 @@
 			)
 		)
 		(property "MPN" "CL10A475KO8NNNC"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -40901,7 +40901,7 @@
 			)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -40914,7 +40914,7 @@
 			)
 		)
 		(property "LCSC" "C19666"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -40927,7 +40927,7 @@
 			)
 		)
 		(property "LCSC Part #" "C19666"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -40994,7 +40994,7 @@
 			(uuid "c80f6607-0085-4539-b7da-676e78f1719a")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(uuid "376ec45f-faf5-44e3-b8f6-862e8b37dc21")
 			(effects
@@ -41005,7 +41005,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.775 0)
+			(at -0.775 0 270)
 			(size 0.9 0.95)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -41014,7 +41014,7 @@
 			(uuid "e0ed1e23-3775-47a7-b568-99870caf7a2f")
 		)
 		(pad "2" smd roundrect
-			(at 0.775 0)
+			(at 0.775 0 270)
 			(size 0.9 0.95)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -53910,14 +53910,14 @@
 		(layer "F.Cu")
 		(uuid "f9e564d0-fb4c-4fb2-9ea5-57340f43e9ff")
 		(transform
-			(translate 1.505 0.755)
-			(rotate 0)
+			(translate 135.324 113.212)
+			(rotate -90)
 			(scale 1 1)
 		)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C86"
-			(at 0 -1.43 0)
+			(at -113.887 133.819 270)
 			(layer "F.SilkS")
 			(uuid "b20e0b99-1814-49be-856e-15984cb48ee5")
 			(effects
@@ -53928,7 +53928,7 @@
 			)
 		)
 		(property "Value" "47n"
-			(at 0 1.43 0)
+			(at -111.027 133.819 270)
 			(layer "F.Fab")
 			(uuid "0b0687f6-f403-4b4c-ba40-f612150536da")
 			(effects
@@ -53939,7 +53939,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at -112.457 133.819 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f5e52bf5-d3a8-4d1b-8a00-b7670e893dfb")
@@ -53950,7 +53950,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 0 0 0)
+			(at -112.457 133.819 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "80c07577-4283-4e03-b2d4-54c6f7978c4a")
@@ -53961,7 +53961,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "1006a6de-2cf9-4e5e-9665-2f361e1fb015")
@@ -53973,7 +53973,7 @@
 			)
 		)
 		(property "MPN" "CL10B473KB8NNNC"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -53986,7 +53986,7 @@
 			)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -53999,7 +53999,7 @@
 			)
 		)
 		(property "LCSC" "C1622"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -54012,7 +54012,7 @@
 			)
 		)
 		(property "LCSC Part #" "C1622"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -54079,7 +54079,7 @@
 			(uuid "704a3efa-7af2-4d4e-9057-ba620ef357ee")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(uuid "5063191b-b2cf-4068-9056-91176eb26b85")
 			(effects
@@ -54090,7 +54090,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.775 0)
+			(at -0.775 0 270)
 			(size 0.9 0.95)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -54099,7 +54099,7 @@
 			(uuid "93aeda9e-f1f1-4178-8386-d3f1f075cdca")
 		)
 		(pad "2" smd roundrect
-			(at 0.775 0)
+			(at 0.775 0 270)
 			(size 0.9 0.95)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
