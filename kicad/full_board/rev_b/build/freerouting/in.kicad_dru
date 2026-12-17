@@ -1,0 +1,18 @@
+(version 2)
+
+(rule "through_vias_only"
+	(condition "A.Type == 'Via' && A.Via_Type != 'Through'")
+	(constraint disallow)
+)
+
+(rule "via_min"
+	(condition "A.Type == 'Via'")
+	(constraint via_diameter (min 0.55mm))
+	(constraint hole_size (min 0.25mm))
+)
+
+(rule "neck_fine_pitch"
+	(condition "A.insideCourtyard('U9') || A.insideCourtyard('U1')")
+	(constraint track_width (min 0.12mm))
+	(constraint clearance (min 0.13mm))
+)
