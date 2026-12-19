@@ -66,7 +66,7 @@ void MakeInitPreset(pa_preset_t& p)
     SetSlotBlock(p, 1, kCab);
 }
 
-// Factory presets: the six shown in the app mockups, two for "Boulevard", the rest Init.
+// Factory presets: the six shown in the app mockups, two for "Boulevard", one for bass, the rest Init.
 void MakeFactoryBank(pa_preset_t bank[PA_PRESET_COUNT])
 {
     for (unsigned i = 0; i < PA_PRESET_COUNT; i++) MakeInitPreset(bank[i]);
@@ -131,6 +131,13 @@ void MakeFactoryBank(pa_preset_t bank[PA_PRESET_COUNT])
     p = &bank[7]; bank[7] = bank[6]; SetName(*p, "Boulevard intro");
     SetSlotParam(*p, 3, "low_cut", 300); SetSlotParam(*p, 3, "high_cut", 3000);
     SetSlotBlock(*p, 4, kTremolo); SetSlotParam(*p, 4, "rate", 4); SetSlotParam(*p, 4, "depth", 30);
+
+    // For a bass guitar: compressed, warm valve bass into an 8x10, low cut opened right up.
+    p = &bank[8]; Header(*p, "Bass DI");
+    SetSlotBlock(*p, 0, kSqueeze); SetSlotParam(*p, 0, "sustain", 4); SetSlotParam(*p, 0, "attack", 15);
+    SetSlotBlock(*p, 1, kTitan);
+    SetSlotBlock(*p, 2, kCab); SetSlotParam(*p, 2, "cab", 6); SetSlotParam(*p, 2, "low_cut", 30);
+    SetSlotParam(*p, 2, "high_cut", 5000);
 }
 
 bool IsInitPreset(const pa_preset_t& p)

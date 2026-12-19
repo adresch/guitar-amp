@@ -10,7 +10,7 @@ enum BlockTypeId : uint16_t {
     kGate = 0x0101, kSqueeze = 0x0102,
     kBoost = 0x0201, kEmber = 0x0202, kFuzz = 0x0203, kDistortion = 0x0204,
     kRanchero = 0x0301, kAlbion = 0x0302, kObsidian = 0x0303, kVelvet = 0x0304, kCapture = 0x0305,
-    kBluebird = 0x0306, kRegent = 0x0307, kSovereign = 0x0308, kRedwood = 0x0309,
+    kBluebird = 0x0306, kRegent = 0x0307, kSovereign = 0x0308, kRedwood = 0x0309, kTitan = 0x030A,
     kCab = 0x0401,
     kEq5 = 0x0501,
     kChorus = 0x0601, kPhaser = 0x0602, kTremolo = 0x0603, kWah = 0x0604, kFlanger = 0x0605,

@@ -12,9 +12,9 @@ Everything is in this repository: the circuit boards (KiCad), the 3D-printed cas
 
 ## Features
 
-- **8 amp models**, from clean to high gain (Bluebird 65, Ranchero 57, Regent 30, Velvet ODS, Albion JTM, Sovereign 83, Redwood Lead, Obsidian HG), each with its own knobs and its own faceplate in the app. Oversampled gain stages, tone stack and power-amp sag.
+- **9 amp models**, from clean to high gain (Bluebird 65, Ranchero 57, Regent 30, Velvet ODS, Albion JTM, Sovereign 83, Redwood Lead, Obsidian HG) plus a bass amp (Titan 300B), each with its own knobs and its own faceplate in the app. Oversampled gain stages, tone stack and power-amp sag.
 - **Neural amp captures**: load NAM A2 captures of real amps and pedals (for example from [TONE3000](https://www.tone3000.com)) from the app. The amp runs them at their A2-Lite size, using TONE3000's open-source engine.
-- **Speaker cab**: a built-in model, or load your own impulse response (WAV) from the app.
+- **Speaker cab**: 8 built-in models (six guitar cabs from 1x10 to 4x12, plus 8x10 and 1x15 bass cabs), or load your own impulse response (WAV) from the app.
 - **Effects**: noise gate, compressor, clean boost, overdrive, fuzz, distortion, 5-band EQ, wah (auto or fixed), chorus, phaser, flanger, tremolo, digital delay, tape echo, spring, plate and hall reverbs. Up to 8 blocks in any order.
 - **64 presets** stored on the amp. Step through them with the two buttons, no phone needed.
 - **Tuner** in the app, accurate to about 1 cent.

@@ -14,7 +14,9 @@ constexpr uint8_t SYNC = 1, HIDDEN = 2, MAIN = 4;
 const char* const kChannels[] = {"Clean", "Crunch", "Lead", "Tight"};
 const char* const kWahModes[] = {"Auto", "Fixed"};
 const char* const kBright[] = {"Normal", "Bright"};
-const char* const kCabNames[] = {"1x12 Open", "2x12 Alnico", "4x12 Closed", "4x10 Tweed"};
+const char* const kCabNames[] = {"1x12 Open", "2x12 Alnico", "4x12 Closed", "4x10 Tweed",
+                                 "1x10 Small", "2x10 Open", "8x10 Bass", "1x15 Bass"};
+const char* const kMidFreqs[] = {"220 Hz", "450 Hz", "800 Hz", "1.6 kHz", "3 kHz"};
 
 #define KNOB(k, n, d) {k, n, K10, LIN, MAIN, 0.f, 10.f, d, 0, nullptr}
 #define LEVEL_HIDDEN {"level", "Level", DB, LIN, HIDDEN, -20.f, 10.f, 0.f, 0, nullptr}
@@ -55,7 +57,7 @@ const BlockDesc kCatalog[] = {
         KNOB("gain", "Gain", 5.f), KNOB("bass", "Bass", 5.f), KNOB("mid", "Mid", 6.f),
         KNOB("treble", "Treble", 5.f), KNOB("presence", "Presence", 5.f), KNOB("master", "Master", 5.f),
         LEVEL_HIDDEN}},
-    // CPU costs of the four below are estimates from amps with the same number of stages,
+    // CPU costs of the five below are estimates from amps with the same number of stages,
     // not yet measured on the Daisy.
     {kBluebird, "amp.bluebird", "Bluebird 65", 130, false, 7, {
         KNOB("volume", "Volume", 4.f), KNOB("treble", "Treble", 6.f), KNOB("middle", "Middle", 4.f),
@@ -72,6 +74,10 @@ const BlockDesc kCatalog[] = {
         KNOB("gain", "Gain", 7.f), KNOB("bass", "Bass", 5.f), KNOB("middle", "Middle", 4.f),
         KNOB("treble", "Treble", 6.f), KNOB("presence", "Presence", 5.f), KNOB("master", "Master", 5.f),
         LEVEL_HIDDEN}},
+    {kTitan, "amp.titan", "Titan 300B", 155, false, 7, {
+        KNOB("gain", "Gain", 4.f), KNOB("bass", "Bass", 6.f), KNOB("mid", "Mid", 5.f),
+        {"mid_freq", "Mid freq", EN, STEP, MAIN, 0.f, 4.f, 1.f, 5, kMidFreqs},
+        KNOB("treble", "Treble", 5.f), KNOB("master", "Master", 5.f), LEVEL_HIDDEN}},
     // A neural capture (NAM A2-Lite) instead of a modelled amp. CPU measured on board 1:
     // 44.6 % average, 45.4 % peak (TONE3000 quote about 41 % for their engine).
     {kCapture, "amp.capture", "Capture", 450, false, 3, {
@@ -79,7 +85,7 @@ const BlockDesc kCatalog[] = {
         {"input", "Input", DB, LIN, MAIN, -12.f, 12.f, 0.f, 0, nullptr},
         {"level", "Level", DB, LIN, MAIN, -20.f, 10.f, 0.f, 0, nullptr}}},
     {kCab, "cab.ir", "Cab", 90, false, 9, {
-        {"cab", "Cab", EN, STEP, MAIN, 0.f, 3.f, 0.f, 4, kCabNames},
+        {"cab", "Cab", EN, STEP, MAIN, 0.f, 7.f, 0.f, 8, kCabNames},
         {"ir", "IR set", FILE_, STEP, HIDDEN, 0.f, 16777215.f, 0.f, 0, nullptr},
         {"mic_a_pos", "Mic A position", PCT, LIN, 0, 0.f, 100.f, 20.f, 0, nullptr},
         {"mic_a_dist", "Mic A distance", PCT, LIN, 0, 0.f, 100.f, 10.f, 0, nullptr},

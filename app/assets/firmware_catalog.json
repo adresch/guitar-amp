@@ -1,5 +1,5 @@
 {
-  "catalogHash": 1799314132,
+  "catalogHash": 1616725994,
   "blocks": [
     {"typeId": 257, "key": "dyn.gate", "name": "Gate", "cpuCost": 5, "stereo": false, "params": [
       {"key": "threshold", "name": "Threshold", "unit": 1, "curve": 0, "flags": 4, "min": -90, "max": -20, "def": -60, "enum": []},
@@ -85,12 +85,20 @@
       {"key": "presence", "name": "Presence", "unit": 8, "curve": 0, "flags": 4, "min": 0, "max": 10, "def": 5, "enum": []},
       {"key": "master", "name": "Master", "unit": 8, "curve": 0, "flags": 4, "min": 0, "max": 10, "def": 5, "enum": []},
       {"key": "level", "name": "Level", "unit": 1, "curve": 0, "flags": 2, "min": -20, "max": 10, "def": 0, "enum": []}]},
+    {"typeId": 778, "key": "amp.titan", "name": "Titan 300B", "cpuCost": 155, "stereo": false, "params": [
+      {"key": "gain", "name": "Gain", "unit": 8, "curve": 0, "flags": 4, "min": 0, "max": 10, "def": 4, "enum": []},
+      {"key": "bass", "name": "Bass", "unit": 8, "curve": 0, "flags": 4, "min": 0, "max": 10, "def": 6, "enum": []},
+      {"key": "mid", "name": "Mid", "unit": 8, "curve": 0, "flags": 4, "min": 0, "max": 10, "def": 5, "enum": []},
+      {"key": "mid_freq", "name": "Mid freq", "unit": 6, "curve": 2, "flags": 4, "min": 0, "max": 4, "def": 1, "enum": ["220 Hz", "450 Hz", "800 Hz", "1.6 kHz", "3 kHz"]},
+      {"key": "treble", "name": "Treble", "unit": 8, "curve": 0, "flags": 4, "min": 0, "max": 10, "def": 5, "enum": []},
+      {"key": "master", "name": "Master", "unit": 8, "curve": 0, "flags": 4, "min": 0, "max": 10, "def": 5, "enum": []},
+      {"key": "level", "name": "Level", "unit": 1, "curve": 0, "flags": 2, "min": -20, "max": 10, "def": 0, "enum": []}]},
     {"typeId": 773, "key": "amp.capture", "name": "Capture", "cpuCost": 450, "stereo": false, "params": [
       {"key": "capture", "name": "Capture", "unit": 7, "curve": 2, "flags": 2, "min": 0, "max": 1.67772e+07, "def": 0, "enum": []},
       {"key": "input", "name": "Input", "unit": 1, "curve": 0, "flags": 4, "min": -12, "max": 12, "def": 0, "enum": []},
       {"key": "level", "name": "Level", "unit": 1, "curve": 0, "flags": 4, "min": -20, "max": 10, "def": 0, "enum": []}]},
     {"typeId": 1025, "key": "cab.ir", "name": "Cab", "cpuCost": 90, "stereo": false, "params": [
-      {"key": "cab", "name": "Cab", "unit": 6, "curve": 2, "flags": 4, "min": 0, "max": 3, "def": 0, "enum": ["1x12 Open", "2x12 Alnico", "4x12 Closed", "4x10 Tweed"]},
+      {"key": "cab", "name": "Cab", "unit": 6, "curve": 2, "flags": 4, "min": 0, "max": 7, "def": 0, "enum": ["1x12 Open", "2x12 Alnico", "4x12 Closed", "4x10 Tweed", "1x10 Small", "2x10 Open", "8x10 Bass", "1x15 Bass"]},
       {"key": "ir", "name": "IR set", "unit": 7, "curve": 2, "flags": 2, "min": 0, "max": 1.67772e+07, "def": 0, "enum": []},
       {"key": "mic_a_pos", "name": "Mic A position", "unit": 4, "curve": 0, "flags": 0, "min": 0, "max": 100, "def": 20, "enum": []},
       {"key": "mic_a_dist", "name": "Mic A distance", "unit": 4, "curve": 0, "flags": 0, "min": 0, "max": 100, "def": 10, "enum": []},
@@ -168,7 +176,7 @@
     {"name": "Ambient swells", "levelDb": 0, "tempo": 120, "slots": [{"typeId": 257, "enabled": true, "values": [-66, 80]}, {"typeId": 769, "enabled": true, "values": [3, 6, 5, 6, 0]}, {"typeId": 1025, "enabled": true, "values": [0, 0, 20, 10, 60, 40, 65, 70, 9000]}, {"typeId": 1537, "enabled": true, "values": [0.8, 50, 35]}, {"typeId": 1794, "enabled": true, "values": [420, 50, 30, 4]}, {"typeId": 2051, "enabled": true, "values": [8, 5, 40, 30]}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}]},
     {"name": "Boulevard", "levelDb": 0, "tempo": 120, "slots": [{"typeId": 257, "enabled": true, "values": [-62, 80]}, {"typeId": 513, "enabled": true, "values": [5, 6]}, {"typeId": 770, "enabled": true, "values": [6, 4.5, 7, 6, 6.5, 6, 0]}, {"typeId": 1025, "enabled": true, "values": [2, 0, 20, 10, 60, 40, 70, 90, 7500]}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}]},
     {"name": "Boulevard intro", "levelDb": 0, "tempo": 120, "slots": [{"typeId": 257, "enabled": true, "values": [-62, 80]}, {"typeId": 513, "enabled": true, "values": [5, 6]}, {"typeId": 770, "enabled": true, "values": [6, 4.5, 7, 6, 6.5, 6, 0]}, {"typeId": 1025, "enabled": true, "values": [2, 0, 20, 10, 60, 40, 70, 300, 3000]}, {"typeId": 1539, "enabled": true, "values": [4, 30, 0]}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}]},
-    {"name": "Init", "levelDb": 0, "tempo": 120, "slots": [{"typeId": 769, "enabled": true, "values": [4, 6, 5, 6, 0]}, {"typeId": 1025, "enabled": true, "values": [0, 0, 20, 10, 60, 40, 65, 70, 9000]}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}]},
+    {"name": "Bass DI", "levelDb": 0, "tempo": 120, "slots": [{"typeId": 258, "enabled": true, "values": [4, 15, 0, 100]}, {"typeId": 778, "enabled": true, "values": [4, 6, 5, 1, 5, 5, 0]}, {"typeId": 1025, "enabled": true, "values": [6, 0, 20, 10, 60, 40, 65, 30, 5000]}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}]},
     {"name": "Init", "levelDb": 0, "tempo": 120, "slots": [{"typeId": 769, "enabled": true, "values": [4, 6, 5, 6, 0]}, {"typeId": 1025, "enabled": true, "values": [0, 0, 20, 10, 60, 40, 65, 70, 9000]}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}]},
     {"name": "Init", "levelDb": 0, "tempo": 120, "slots": [{"typeId": 769, "enabled": true, "values": [4, 6, 5, 6, 0]}, {"typeId": 1025, "enabled": true, "values": [0, 0, 20, 10, 60, 40, 65, 70, 9000]}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}]},
     {"name": "Init", "levelDb": 0, "tempo": 120, "slots": [{"typeId": 769, "enabled": true, "values": [4, 6, 5, 6, 0]}, {"typeId": 1025, "enabled": true, "values": [0, 0, 20, 10, 60, 40, 65, 70, 9000]}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}, {"typeId": 0, "enabled": false, "values": []}]},

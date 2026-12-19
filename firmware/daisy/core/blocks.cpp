@@ -193,7 +193,7 @@ private:
 };
 
 // ---------------------------------------------------------------- amps
-enum Role : int8_t { R_NONE = -1, R_GAIN, R_BASS, R_MID, R_TREBLE, R_PRESENCE, R_MASTER, R_SAG, R_TONE, R_CHANNEL, R_LEVEL, R_BRIGHT, R_CUT, R_COUNT };
+enum Role : int8_t { R_NONE = -1, R_GAIN, R_BASS, R_MID, R_TREBLE, R_PRESENCE, R_MASTER, R_SAG, R_TONE, R_CHANNEL, R_LEVEL, R_BRIGHT, R_CUT, R_MIDFREQ, R_COUNT };
 
 struct AmpVoicing {
     float gainMinDb, gainMaxDb;
@@ -238,6 +238,11 @@ const AmpVoicing vSovereign = {0, 36, 3, {3.0f, 4.5f, 3.5f}, {0.15f, 0.25f, 0.1f
 const AmpVoicing vRedwood = {4, 40, 4, {3.0f, 4.5f, 4.5f, 2.5f}, {0.15f, 0.1f, 0.2f, 0.05f}, {90, 140, 200, 250}, 5500, 1500, 2,
                              90, 650, 0.8f, 3000, 11, 4000, 0.6f, 1.8f, 0.15f, -8,
                              {R_GAIN, R_BASS, R_MID, R_TREBLE, R_PRESENCE, R_MASTER, R_LEVEL, R_NONE, R_NONE, R_NONE}};
+// Bass amp (big all-tube head): low coupling corners keep the lows, a low bass shelf, a wide
+// tone range, a five-position mid frequency, and a power stage that growls when pushed.
+const AmpVoicing vTitan = {-6, 30, 3, {2.0f, 3.0f, 2.5f}, {0.05f, 0.15f, 0.05f}, {12, 18, 25}, 8000, 2000, 2,
+                           50, 450, 0.8f, 3500, 12, 5000, 0.5f, 2.0f, 0.35f, -4,
+                           {R_GAIN, R_BASS, R_MID, R_MIDFREQ, R_TREBLE, R_MASTER, R_LEVEL, R_NONE, R_NONE, R_NONE}};
 
 // Generic tube-style amp: 4x oversampled cascade of asymmetric soft-clipping stages,
 // passive-style tone stack, then a sagging power stage with presence.
@@ -288,7 +293,7 @@ public:
 protected:
     void Update() override
     {
-        float r[R_COUNT] = {5, 5, 5, 5, 5, 5, 0, 5, 2, 0, 0, 0};   // defaults for roles a model lacks
+        float r[R_COUNT] = {5, 5, 5, 5, 5, 5, 0, 5, 2, 0, 0, 0, 1};   // defaults for roles a model lacks
         bool has[R_COUNT] = {};
         for (int i = 0; i < kMaxParams; i++) {
             int role = v_.roles[i];
@@ -321,7 +326,9 @@ protected:
             mid_.Peak(sr_, v_.midHz, v_.midQ, 0.f);
         } else {
             bass_.LowShelf(sr_, v_.bassHz, range * bip(r[R_BASS]));
-            mid_.Peak(sr_, v_.midHz, v_.midQ, range * bip(r[R_MID]));
+            static const float kMidHz[5] = {220.f, 450.f, 800.f, 1600.f, 3000.f};
+            float midHz = has[R_MIDFREQ] ? kMidHz[int(clampf(r[R_MIDFREQ], 0.f, 4.f) + 0.5f)] : v_.midHz;
+            mid_.Peak(sr_, midHz, v_.midQ, range * bip(r[R_MID]));
             treble_.HighShelf(sr_, v_.trebleHz, range * bip(r[R_TREBLE]));
         }
         float presenceDb = hasPresence ? 6.f * bip(r[R_PRESENCE]) : 0.f;
@@ -342,11 +349,16 @@ private:
 
 // ---------------------------------------------------------------- cab
 struct CabVoicing { float resHz, resQ, shelfHz, shelfDb, lpHz, peakHz, peakDb, notchHz, notchDb; };
-const CabVoicing kCabs[4] = {
+constexpr int kCabCount = 8;   // indexes are stored in presets: only ever append
+const CabVoicing kCabs[kCabCount] = {
     {110, 1.2f, 150, -3, 5500, 2400, 4, 900, -3},    // 1x12 open back
     {100, 1.3f, 150, 0, 6000, 2800, 5, 1200, -2},    // 2x12 alnico
     {85, 1.6f, 150, 3, 5000, 2200, 5, 700, -4},      // 4x12 closed
     {120, 1.1f, 200, -2, 6500, 3000, 3, 1000, -2},   // 4x10 tweed
+    {140, 1.0f, 200, -4, 6000, 2600, 3, 1100, -2},   // 1x10 small combo: little low end, boxy
+    {115, 1.1f, 180, -2, 6500, 3000, 4, 1000, -2},   // 2x10 open back: bright, airy
+    {55, 1.4f, 120, 4, 4500, 1500, 2, 600, -3},      // 8x10 bass: deep, no tweeter
+    {45, 1.2f, 100, 3, 3500, 1000, 2, 450, -3},      // 1x15 bass: round, dark
 };
 
 // Built-in cab simulation with two virtual mics (A dynamic, B ribbon).
@@ -381,7 +393,7 @@ public:
 protected:
     void Update() override
     {
-        const CabVoicing& c = kCabs[int(clampf(p_[0], 0.f, 3.f) + 0.5f) & 3];
+        const CabVoicing& c = kCabs[int(clampf(p_[0], 0.f, float(kCabCount - 1)) + 0.5f)];
         res_.Highpass(sr_, c.resHz, c.resQ);
         shelf_.LowShelf(sr_, c.shelfHz, c.shelfDb);
         peak_.Peak(sr_, c.peakHz, 1.5f, c.peakDb);
@@ -816,6 +828,7 @@ Block* CreateBlock(uint16_t id, float sr, Arena& a)
     case kRegent: b = make<Amp>(a, vRegent); break;
     case kSovereign: b = make<Amp>(a, vSovereign); break;
     case kRedwood: b = make<Amp>(a, vRedwood); break;
+    case kTitan: b = make<Amp>(a, vTitan); break;
     case kCab: b = make<Cab>(a); break;
     case kCapture: return CreateCaptureBlock(sr, a);
     case kEq5: b = make<Eq5>(a); break;

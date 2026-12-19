@@ -116,6 +116,14 @@ final Map<String, AmpSkin> skins = {
     grilleTexture: () => DotsPainter(const Color(0xFF2E2A28), 6, radius: 1.3),
     knob: KnobStyle.ring, plateText: 'LEAD · 100 WATT', pilot: const Color(0xFFD9653B),
   ),
+  'amp.titan': AmpSkin(
+    key: 'amp.titan', logo: 'TITAN', accent: const Color(0xFF9FB4C8), logoFont: _michroma,
+    panelColor: const Color(0xFF141416), grilleColor: const Color(0xFF1E1E22), plateColor: const Color(0xFFC7CACF),
+    labelColor: const Color(0xFF1A1A1C), logoColor: const Color(0xFFF2F3F5),
+    panelTexture: () => DotsPainter(const Color(0x0AFFFFFF), 4),
+    grilleTexture: () => WeavePainter(const Color(0x14FFFFFF), const Color(0x40000000)),
+    knob: KnobStyle.generic, plateText: 'BASS · 300 WATT', pilot: const Color(0xFF6FA8DC),
+  ),
 };
 
 AmpSkin skinFor(String? key, String name) =>
