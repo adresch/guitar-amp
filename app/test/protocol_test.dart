@@ -53,7 +53,7 @@ void main() {
     final c = AmpClient();
     await c.connect(sim);
     expect(c.state, LinkState.ready, reason: c.error);
-    expect(c.catalog.length, 19); // 18 + the Capture amp (NAM)
+    expect(c.catalog.length, 23); // 22 + the Capture amp (NAM)
     expect(c.presets[0]!.name, 'Sunday clean');
     expect(c.ampBlock!.key, 'amp.ranchero57');
 

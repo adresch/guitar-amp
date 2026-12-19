@@ -17,6 +17,8 @@ class AmpSkin {
   final KnobStyle knob;
   final String plateText;
   final Color pilot;
+  /// Script logo (Yellowtail): drawn larger than the block-letter ones.
+  final bool script;
 
   const AmpSkin({
     required this.key,
@@ -33,6 +35,7 @@ class AmpSkin {
     required this.knob,
     required this.plateText,
     required this.pilot,
+    this.script = false,
   });
 }
 
@@ -47,7 +50,7 @@ final Map<String, AmpSkin> skins = {
     labelColor: const Color(0xFF3A2A1C), logoColor: const Color(0xFFF6EAD0),
     panelTexture: () => TwillPainter(const Color(0x29502814), const Color(0x1AFFF0C8)),
     grilleTexture: () => WeavePainter(const Color(0x1AFFDCAA), const Color(0x38000000)),
-    knob: KnobStyle.chickenHead, plateText: 'MODEL 57 · 5 WATT', pilot: const Color(0xFFF0A530),
+    knob: KnobStyle.chickenHead, plateText: 'MODEL 57 · 5 WATT', pilot: const Color(0xFFF0A530), script: true,
   ),
   'amp.albion': AmpSkin(
     key: 'amp.albion', logo: 'Albion', accent: const Color(0xFFD6B65E), logoFont: _cinzel,
@@ -80,6 +83,38 @@ final Map<String, AmpSkin> skins = {
     panelTexture: () => DotsPainter(const Color(0x14000000), 5),
     grilleTexture: () => WeavePainter(const Color(0x1AFFFFFF), const Color(0x26000000)),
     knob: KnobStyle.cream, plateText: 'OVERDRIVE SPECIAL', pilot: const Color(0xFF6FE0B8),
+  ),
+  'amp.bluebird': AmpSkin(
+    key: 'amp.bluebird', logo: 'Bluebird', accent: const Color(0xFF6FA8DC), logoFont: _yellowtail,
+    panelColor: const Color(0xFF17171A), grilleColor: const Color(0xFF6E6C68), plateColor: const Color(0xFF1F1F22),
+    labelColor: const Color(0xFFCFD3D8), logoColor: const Color(0xFFF2F4F7),
+    panelTexture: () => DotsPainter(const Color(0x0AFFFFFF), 4),
+    grilleTexture: () => WeavePainter(const Color(0x33FFFFFF), const Color(0x33000000)),
+    knob: KnobStyle.generic, plateText: 'MODEL 65 · BLACK PANEL', pilot: const Color(0xFF4FA3FF), script: true,
+  ),
+  'amp.regent': AmpSkin(
+    key: 'amp.regent', logo: 'REGENT', accent: const Color(0xFFC8884A), logoFont: _cinzel,
+    panelColor: const Color(0xFF241A16), grilleColor: const Color(0xFF4A2E22), plateColor: const Color(0xFFB08A5A),
+    labelColor: const Color(0xFF2A1A0E), logoColor: const Color(0xFFF1DDBF),
+    panelTexture: () => TwillPainter(const Color(0x22000000), const Color(0x10FFE6C8)),
+    grilleTexture: () => TwillPainter(const Color(0x30000000), const Color(0x24FFD7A8)),
+    knob: KnobStyle.chickenHead, plateText: 'THIRTY · CLASS A', pilot: const Color(0xFFE2412A),
+  ),
+  'amp.sovereign': AmpSkin(
+    key: 'amp.sovereign', logo: 'Sovereign', accent: const Color(0xFFE0C066), logoFont: _yellowtail,
+    panelColor: const Color(0xFF101010), grilleColor: const Color(0xFF26262A), plateColor: const Color(0xFFCDB15A),
+    labelColor: const Color(0xFF1D1608), logoColor: const Color(0xFFF7F3E8),
+    panelTexture: () => DotsPainter(const Color(0x0DFFFFFF), 4),
+    grilleTexture: () => WeavePainter(const Color(0x1FFFFFFF), const Color(0x40000000)),
+    knob: KnobStyle.goldCap, plateText: 'MASTER LEAD · 100 WATT', pilot: const Color(0xFFE2412A), script: true,
+  ),
+  'amp.redwood': AmpSkin(
+    key: 'amp.redwood', logo: 'REDWOOD', accent: const Color(0xFFD9653B), logoFont: _michroma,
+    panelColor: const Color(0xFF3A2418), grilleColor: const Color(0xFF151313), plateColor: const Color(0xFF1C1A19),
+    labelColor: const Color(0xFFD8C7B5), logoColor: const Color(0xFFF0E6DA),
+    panelTexture: () => TwillPainter(const Color(0x1E000000), const Color(0x0EFFFFFF)),
+    grilleTexture: () => DotsPainter(const Color(0xFF2E2A28), 6, radius: 1.3),
+    knob: KnobStyle.ring, plateText: 'LEAD · 100 WATT', pilot: const Color(0xFFD9653B),
   ),
 };
 

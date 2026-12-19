@@ -77,7 +77,7 @@ A **block type** is one processing algorithm: an amp model, a delay, and so on. 
 |---|---|---|
 | `0x01` | Dynamics | `dyn.gate` Gate · `dyn.comp` Squeeze |
 | `0x02` | Drive | `drv.boost` Clean boost · `drv.ember` Ember OD · `drv.fuzz` Fuzz |
-| `0x03` | Amp | `amp.ranchero57` · `amp.albion` Albion JTM · `amp.obsidian` Obsidian HG · `amp.velvet` Velvet ODS · `amp.capture` Neural capture (file) |
+| `0x03` | Amp | `amp.ranchero57` · `amp.albion` Albion JTM · `amp.obsidian` Obsidian HG · `amp.velvet` Velvet ODS · `amp.bluebird` Bluebird 65 · `amp.regent` Regent 30 · `amp.sovereign` Sovereign 83 · `amp.redwood` Redwood Lead · `amp.capture` Neural capture (file) |
 | `0x04` | Cab | `cab.ir` Cab with dual-mic IR set (file) |
 | `0x05` | EQ | `eq.5band` |
 | `0x06` | Modulation | `mod.chorus` · `mod.phaser` · `mod.trem` |

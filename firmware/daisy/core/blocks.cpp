@@ -124,7 +124,7 @@ private:
 };
 
 // ---------------------------------------------------------------- amps
-enum Role : int8_t { R_NONE = -1, R_GAIN, R_BASS, R_MID, R_TREBLE, R_PRESENCE, R_MASTER, R_SAG, R_TONE, R_CHANNEL, R_LEVEL, R_COUNT };
+enum Role : int8_t { R_NONE = -1, R_GAIN, R_BASS, R_MID, R_TREBLE, R_PRESENCE, R_MASTER, R_SAG, R_TONE, R_CHANNEL, R_LEVEL, R_BRIGHT, R_CUT, R_COUNT };
 
 struct AmpVoicing {
     float gainMinDb, gainMaxDb;
@@ -152,6 +152,23 @@ const AmpVoicing vObsidian = {6, 42, 4, {3, 5, 5, 3}, {0.2f, 0.1f, 0.25f, 0.1f},
 const AmpVoicing vVelvet = {-3, 30, 3, {2.0f, 3.5f, 2.5f}, {0.05f, 0.1f, 0.05f}, {60, 100, 140}, 6000, 2500, 2,
                             110, 800, 0.6f, 2800, 9, 4000, 0.5f, 2.2f, 0.35f, -6,
                             {R_GAIN, R_BASS, R_MID, R_TREBLE, R_PRESENCE, R_MASTER, R_LEVEL, R_NONE, R_NONE, R_NONE}};
+// Blackface-style clean: two gentle stages and lots of headroom, scooped mids, Bright switch.
+const AmpVoicing vBluebird = {-4, 16, 2, {1.5f, 2.0f}, {0.05f, 0.1f}, {30, 60}, 11000, 2500, 2,
+                              100, 500, 0.6f, 3000, 10, 4000, 0.5f, 1.6f, 0.4f, -1,
+                              {R_GAIN, R_TREBLE, R_MID, R_BASS, R_BRIGHT, R_MASTER, R_LEVEL, R_NONE, R_NONE, R_NONE}};
+// Class-A chime: asymmetric stages that break up early, top-boost treble, a power stage that
+// distorts and sags, and a Cut control taming the highs after the tone stack.
+const AmpVoicing vRegent = {-4, 26, 2, {2.5f, 3.0f}, {0.2f, 0.3f}, {60, 120}, 10000, 2800, 4,
+                            120, 900, 0.7f, 2200, 10, 2500, 0.8f, 3.5f, 0.6f, -5,
+                            {R_GAIN, R_TREBLE, R_BASS, R_CUT, R_MASTER, R_LEVEL, R_NONE, R_NONE, R_NONE, R_NONE}};
+// 80s British crunch: three hot, tighter stages than the Albion, mid-forward.
+const AmpVoicing vSovereign = {0, 36, 3, {3.0f, 4.5f, 3.5f}, {0.15f, 0.25f, 0.1f}, {100, 160, 200}, 6500, 1800, 4,
+                               100, 700, 0.8f, 2800, 10, 3800, 0.6f, 2.4f, 0.25f, -7,
+                               {R_GAIN, R_BASS, R_MID, R_TREBLE, R_PRESENCE, R_MASTER, R_LEVEL, R_NONE, R_NONE, R_NONE}};
+// Californian lead: four cascaded stages with a darker inter-stage filter for a smooth, compressed lead.
+const AmpVoicing vRedwood = {4, 40, 4, {3.0f, 4.5f, 4.5f, 2.5f}, {0.15f, 0.1f, 0.2f, 0.05f}, {90, 140, 200, 250}, 5500, 1500, 2,
+                             90, 650, 0.8f, 3000, 11, 4000, 0.6f, 1.8f, 0.15f, -8,
+                             {R_GAIN, R_BASS, R_MID, R_TREBLE, R_PRESENCE, R_MASTER, R_LEVEL, R_NONE, R_NONE, R_NONE}};
 
 // Generic tube-style amp: 4x oversampled cascade of asymmetric soft-clipping stages,
 // passive-style tone stack, then a sagging power stage with presence.
@@ -171,7 +188,6 @@ public:
             coupling_[s].SetCutoff(osr, v_.couplingHz[s]);
             stageLp_[s].SetCutoff(osr, v_.stageLpHz);
         }
-        bright_.HighShelf(sr, v_.brightHz, v_.brightDb);
         dc_.SetCutoff(sr, 20.f);
         sagEnv_.SetCutoff(sr, 8.f);
         return true;
@@ -203,7 +219,7 @@ public:
 protected:
     void Update() override
     {
-        float r[R_COUNT] = {5, 5, 5, 5, 5, 5, 0, 5, 2, 0};   // defaults for roles a model lacks
+        float r[R_COUNT] = {5, 5, 5, 5, 5, 5, 0, 5, 2, 0, 0, 0};   // defaults for roles a model lacks
         bool has[R_COUNT] = {};
         for (int i = 0; i < kMaxParams; i++) {
             int role = v_.roles[i];
@@ -221,6 +237,10 @@ protected:
             if (channel == 3) tightHz = 180.f;
         }
         preGain_ = dbToLin(gainDb);
+        // Bright switch: a cap across the volume pot, so it adds most at low volume.
+        float brightDb = v_.brightDb;
+        if (r[R_BRIGHT] > 0.5f) brightDb += 6.f * (1.f - 0.7f * knob(r[R_GAIN]));
+        bright_.HighShelf(sr_, v_.brightHz, brightDb);
         tight_.Highpass(sr_, tightHz, 0.7f);
         for (int s = 0; s < v_.stages; s++) biasOut_[s] = softClip(v_.bias[s]);
 
@@ -235,7 +255,9 @@ protected:
             mid_.Peak(sr_, v_.midHz, v_.midQ, range * bip(r[R_MID]));
             treble_.HighShelf(sr_, v_.trebleHz, range * bip(r[R_TREBLE]));
         }
-        presence_.HighShelf(sr_, v_.presenceHz, hasPresence ? 6.f * bip(r[R_PRESENCE]) : 0.f);
+        float presenceDb = hasPresence ? 6.f * bip(r[R_PRESENCE]) : 0.f;
+        if (has[R_CUT]) presenceDb = -12.f * knob(r[R_CUT]);   // Cut: highs down after the tone stack
+        presence_.HighShelf(sr_, v_.presenceHz, presenceDb);
         float m = knob(r[R_MASTER]);
         power_ = lerpf(v_.powerMin, v_.powerMax, m);
         sag_ = v_.sagMax * (has[R_SAG] ? knob(r[R_SAG]) : 0.5f);
@@ -602,6 +624,10 @@ Block* CreateBlock(uint16_t id, float sr, Arena& a)
     case kAlbion: b = make<Amp>(a, vAlbion); break;
     case kObsidian: b = make<Amp>(a, vObsidian); break;
     case kVelvet: b = make<Amp>(a, vVelvet); break;
+    case kBluebird: b = make<Amp>(a, vBluebird); break;
+    case kRegent: b = make<Amp>(a, vRegent); break;
+    case kSovereign: b = make<Amp>(a, vSovereign); break;
+    case kRedwood: b = make<Amp>(a, vRedwood); break;
     case kCab: b = make<Cab>(a); break;
     case kCapture: return CreateCaptureBlock(sr, a);
     case kEq5: b = make<Eq5>(a); break;

@@ -153,7 +153,7 @@ The **Capture** amp block (`amp.capture`, `0x0305`) runs a [Neural Amp Modeler](
 | 07–64 | Init | Ranchero 57 → Cab |
 
 ## Block catalog
-This is what the app receives through `GET_CATALOG`. It was generated from [catalog.cpp](../firmware/daisy/core/catalog.cpp). Parameter indexes are what `SET_PARAM` uses. CPU figures were measured on the Daisy (see above); the Cab's is with an IR.
+This is what the app receives through `GET_CATALOG`. It was generated from [catalog.cpp](../firmware/daisy/core/catalog.cpp). Parameter indexes are what `SET_PARAM` uses. CPU figures were measured on the Daisy (see above), except those marked *est.*: the four newer amps, estimated from the amps with the same number of gain stages until they are measured on the board. The Cab's is with an IR.
 
 | Type | Key | Name | Stereo | CPU | Parameters (index: name, range, default) |
 |---|---|---|---|---|---|
@@ -166,6 +166,10 @@ This is what the app receives through `GET_CATALOG`. It was generated from [cata
 | `0x0303` | `amp.obsidian` | Obsidian HG | no | 17.5 % | 0: Channel (Clean / Crunch / Lead / Tight, default Lead)<br>1: Gain 0–10, default 7<br>2: Low 0–10, default 5<br>3: Mid 0–10, default 4<br>4: High 0–10, default 6<br>5: Master 0–10, default 5<br>6: Level -20 to 10 dB, default 0 *(hidden)* |
 | `0x0304` | `amp.velvet` | Velvet ODS | no | 16.0 % | 0: Gain 0–10, default 5<br>1: Bass 0–10, default 5<br>2: Mid 0–10, default 6<br>3: Treble 0–10, default 5<br>4: Presence 0–10, default 5<br>5: Master 0–10, default 5<br>6: Level -20 to 10 dB, default 0 *(hidden)* |
 | `0x0305` | `amp.capture` | Capture | no | 45.0 % | 0: Capture (file ID, 0 = none) *(hidden; the app shows a capture picker)*<br>1: Input -12 to 12 dB, default 0<br>2: Level -20 to 10 dB, default 0 |
+| `0x0306` | `amp.bluebird` | Bluebird 65 | no | 13.0 % *(est.)* | 0: Volume 0–10, default 4<br>1: Treble 0–10, default 6<br>2: Middle 0–10, default 4<br>3: Bass 0–10, default 5<br>4: Bright (Normal / Bright, default Normal)<br>5: Master 0–10, default 6<br>6: Level -20 to 10 dB, default 0 *(hidden)* |
+| `0x0307` | `amp.regent` | Regent 30 | no | 13.0 % *(est.)* | 0: Volume 0–10, default 5<br>1: Treble 0–10, default 6<br>2: Bass 0–10, default 5<br>3: Cut 0–10, default 3<br>4: Master 0–10, default 6<br>5: Level -20 to 10 dB, default 0 *(hidden)* |
+| `0x0308` | `amp.sovereign` | Sovereign 83 | no | 15.5 % *(est.)* | 0: Gain 0–10, default 6<br>1: Bass 0–10, default 5<br>2: Middle 0–10, default 7<br>3: Treble 0–10, default 6<br>4: Presence 0–10, default 5<br>5: Master 0–10, default 5<br>6: Level -20 to 10 dB, default 0 *(hidden)* |
+| `0x0309` | `amp.redwood` | Redwood Lead | no | 17.5 % *(est.)* | 0: Gain 0–10, default 7<br>1: Bass 0–10, default 5<br>2: Middle 0–10, default 4<br>3: Treble 0–10, default 6<br>4: Presence 0–10, default 5<br>5: Master 0–10, default 5<br>6: Level -20 to 10 dB, default 0 *(hidden)* |
 | `0x0401` | `cab.ir` | Cab | no | 9.0 % | 0: Cab (1x12 Open / 2x12 Alnico / 4x12 Closed / 4x10 Tweed, default 1x12 Open)<br>1: IR (file ID, 0 = built-in model) *(hidden; the app shows an IR picker)*<br>2: Mic A position 0 to 100 %, default 20<br>3: Mic A distance 0 to 100 %, default 10<br>4: Mic B position 0 to 100 %, default 60<br>5: Mic B distance 0 to 100 %, default 40<br>6: Mic blend 0 to 100 %, default 65<br>7: Low cut 20 to 300 Hz, default 70<br>8: High cut 3000 to 16000 Hz, default 9000 |
 | `0x0501` | `eq.5band` | 5-band EQ | no | 1.6 % | 0: 100 Hz -12 to 12 dB, default 0<br>1: 400 Hz -12 to 12 dB, default 0<br>2: 800 Hz -12 to 12 dB, default 0<br>3: 1.6 kHz -12 to 12 dB, default 0<br>4: 3.2 kHz -12 to 12 dB, default 0<br>5: Level -12 to 12 dB, default 0 |
 | `0x0601` | `mod.chorus` | Chorus | yes | 4.2 % | 0: Rate 0.1 to 5 Hz, default 0.8<br>1: Depth 0 to 100 %, default 50<br>2: Mix 0 to 100 %, default 50 |

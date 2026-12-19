@@ -57,7 +57,7 @@ class LibraryScreen extends StatelessWidget {
                       color: s.panelColor,
                       child: CustomPaint(
                         painter: s.panelTexture(),
-                        child: Center(child: Text(s.logo, style: s.logoFont(s.key == 'amp.ranchero57' ? 28 : 16).copyWith(color: s.key == 'amp.velvet' ? s.grilleColor : s.logoColor))),
+                        child: Center(child: Text(s.logo, style: s.logoFont(s.script ? 28 : 16).copyWith(color: s.key == 'amp.velvet' ? s.grilleColor : s.logoColor))),
                       ),
                     ),
                   ),

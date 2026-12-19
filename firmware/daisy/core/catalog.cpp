@@ -12,6 +12,7 @@ constexpr uint8_t LIN = 0, LOG = 1, STEP = 2;
 constexpr uint8_t SYNC = 1, HIDDEN = 2, MAIN = 4;
 
 const char* const kChannels[] = {"Clean", "Crunch", "Lead", "Tight"};
+const char* const kBright[] = {"Normal", "Bright"};
 const char* const kCabNames[] = {"1x12 Open", "2x12 Alnico", "4x12 Closed", "4x10 Tweed"};
 
 #define KNOB(k, n, d) {k, n, K10, LIN, MAIN, 0.f, 10.f, d, 0, nullptr}
@@ -45,6 +46,23 @@ const BlockDesc kCatalog[] = {
     {kVelvet, "amp.velvet", "Velvet ODS", 160, false, 7, {
         KNOB("gain", "Gain", 5.f), KNOB("bass", "Bass", 5.f), KNOB("mid", "Mid", 6.f),
         KNOB("treble", "Treble", 5.f), KNOB("presence", "Presence", 5.f), KNOB("master", "Master", 5.f),
+        LEVEL_HIDDEN}},
+    // CPU costs of the four below are estimates from amps with the same number of stages,
+    // not yet measured on the Daisy.
+    {kBluebird, "amp.bluebird", "Bluebird 65", 130, false, 7, {
+        KNOB("volume", "Volume", 4.f), KNOB("treble", "Treble", 6.f), KNOB("middle", "Middle", 4.f),
+        KNOB("bass", "Bass", 5.f), {"bright", "Bright", EN, STEP, MAIN, 0.f, 1.f, 0.f, 2, kBright},
+        KNOB("master", "Master", 6.f), LEVEL_HIDDEN}},
+    {kRegent, "amp.regent", "Regent 30", 130, false, 6, {
+        KNOB("volume", "Volume", 5.f), KNOB("treble", "Treble", 6.f), KNOB("bass", "Bass", 5.f),
+        KNOB("cut", "Cut", 3.f), KNOB("master", "Master", 6.f), LEVEL_HIDDEN}},
+    {kSovereign, "amp.sovereign", "Sovereign 83", 155, false, 7, {
+        KNOB("gain", "Gain", 6.f), KNOB("bass", "Bass", 5.f), KNOB("middle", "Middle", 7.f),
+        KNOB("treble", "Treble", 6.f), KNOB("presence", "Presence", 5.f), KNOB("master", "Master", 5.f),
+        LEVEL_HIDDEN}},
+    {kRedwood, "amp.redwood", "Redwood Lead", 175, false, 7, {
+        KNOB("gain", "Gain", 7.f), KNOB("bass", "Bass", 5.f), KNOB("middle", "Middle", 4.f),
+        KNOB("treble", "Treble", 6.f), KNOB("presence", "Presence", 5.f), KNOB("master", "Master", 5.f),
         LEVEL_HIDDEN}},
     // A neural capture (NAM A2-Lite) instead of a modelled amp. CPU measured on board 1:
     // 44.6 % average, 45.4 % peak (TONE3000 quote about 41 % for their engine).

@@ -100,7 +100,7 @@ class AmpPanel extends StatelessWidget {
                   child: Transform.rotate(
                     angle: skin.key == 'amp.ranchero57' ? -0.1 : 0,
                     child: Text(skin.logo,
-                        style: skin.logoFont(skin.key == 'amp.ranchero57' ? 46 : 26).copyWith(
+                        style: skin.logoFont(skin.script ? 46 : 26).copyWith(
                           color: skin.logoColor,
                           shadows: const [Shadow(color: Color(0xAA000000), blurRadius: 8, offset: Offset(0, 3))],
                         )),
