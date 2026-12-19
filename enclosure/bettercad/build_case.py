@@ -221,4 +221,37 @@ for i, (bx, by) in enumerate(BUTTONS, 1):
     c("add_shape", kind="cone", size={"x": 7.0, "z": 2.5}, position={"x": bx, "y": by, "z": Z_CEIL - 1.8}, id=f"cone{i}", name=f"Plunger {i} taper")
     c("combine_bodies", target=f"plunger{i}", tools=[{"body": f"flange{i}", "op": "join"}, {"body": f"cone{i}", "op": "join"}], name=f"Plunger {i}")
 
+# ---- volume pot extension: pushes onto the pot's 6 mm D-shaft, gives the knob a new D-shaft 8 mm above the lid ----
+# The pot shaft ends about 10 mm above the well floor (27.6 in the pot model, which is approximate). A 10 mm sleeve
+# grips it by friction through a D bore made slightly tight; the flat stops it slipping. On top, a 6 mm D stub with
+# its flat the same way as the pot's, so a knob's pointer reads the same as on the bare shaft.
+# Print it upright (stub up): the bore's roof is a 6 mm bridge. PLA holes come out ~0.1 mm small: if it won't go
+# on, open EXT_BORE / EXT_BORE_FLAT by 0.05-0.1 mm.
+EXT_BORE, EXT_BORE_FLAT = 5.95, 4.45       # pot shaft: 6.0 mm, 4.5 mm across the flat
+EXT_OD, EXT_STUB, EXT_STUB_FLAT = 10.0, 6.0, 4.5
+SHAFT_TOP = 27.6
+EXT_Z0 = FLOOR_Z + 1.6 + 0.3               # 0.3 mm off the well floor so it doesn't rub
+EXT_BORE_TOP = SHAFT_TOP + 0.4             # room in case the real shaft is a bit longer
+EXT_SLEEVE_TOP = EXT_BORE_TOP + 1.2
+EXT_TOP = Z_TOP + 8.0
+def d_shape(d, flat, n=72):
+    """A D outline round the pot axis, flat on the +y side at flat - d/2 from the axis."""
+    r, yf = d / 2, flat - d / 2
+    a0 = math.asin(yf / r)                 # the circle meets the flat at angles a0 and pi - a0
+    pts = [[round(POT[0] + r * math.cos(a), 3), round(POT[1] + r * math.sin(a), 3)]
+           for a in [math.pi - a0 + (2 * math.pi - (math.pi - 2 * a0)) * k / n for k in range(n + 1)]]
+    return {"type": "outline", "points": pts}
+c("add_shape", kind="cylinder", size={"x": EXT_OD, "z": EXT_SLEEVE_TOP - EXT_Z0}, position={"x": POT[0], "y": POT[1], "z": EXT_Z0},
+  id="potExt", name="Pot extension", colour="#e0702a")
+c("add_sketch", plane="XY", offset=EXT_SLEEVE_TOP - 0.01, name="Pot extension stub", shapes=[d_shape(EXT_STUB, EXT_STUB_FLAT)])
+c("extrude", sketch="sketch14", distance=EXT_TOP - EXT_SLEEVE_TOP + 0.01, operation="join", targets=["potExt"], name="Pot extension stub")
+# The D part of the bore is only the top 7 mm (Alps D-flats can be that short); below it the bore is round, 6.0 mm.
+EXT_FLAT_LEN = 7.0
+c("add_shape", kind="cylinder", size={"x": 6.0, "z": EXT_BORE_TOP - EXT_FLAT_LEN - EXT_Z0 + 0.02},
+  position={"x": POT[0], "y": POT[1], "z": EXT_Z0 - 0.01}, id="extRound", name="Pot extension bore, round part")
+c("combine_bodies", target="potExt", tools=[{"body": "extRound", "op": "cut"}], name="Pot extension bore, round part")
+c("add_sketch", plane="XY", offset=EXT_BORE_TOP - EXT_FLAT_LEN, name="Pot extension bore", shapes=[d_shape(EXT_BORE, EXT_BORE_FLAT)])
+c("extrude", sketch="sketch15", distance=EXT_FLAT_LEN, operation="cut", targets=["potExt"], name="Pot extension bore")
+c("chamfer_edges", body="potExt", edges=["top"], distance=0.4)
+
 json.dump(calls, sys.stdout)
