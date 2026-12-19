@@ -84,7 +84,7 @@ The amp runs a chain of up to {SLOT_COUNT} blocks, processed in order. Rules:
 - At most one amp block and at most one cab block.
 - The sum of the blocks' cpu costs must stay at or below {CPU_BUDGET}, counting bypassed blocks.
 - Use only the blocks and parameter keys listed below, with values in the listed ranges. Choice parameters take the number of the choice.
-- A typical order is: dynamics, drive, amp, cab, EQ, modulation, delay, reverb, utility.
+- A typical order is: dynamics, drive, amp, cab, EQ, modulation, delay, reverb, utility. The exception is the wah: put it before the drives and the amp, as on a real pedalboard. There is no expression pedal: use the wah's Auto mode for a picking-controlled wah and Fixed for a parked (cocked) wah.
 - Parameters you leave out get their default value, but set every parameter that matters for the tone.
 - Add blocks that the song needs only in some parts (a boost for the solo, a delay for the bridge) bypassed (enabled false) and say so in the tips.
 - tempo_bpm is the song's tempo; tempo-synced delays and tremolos follow it.

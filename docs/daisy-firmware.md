@@ -153,7 +153,7 @@ The **Capture** amp block (`amp.capture`, `0x0305`) runs a [Neural Amp Modeler](
 | 07–64 | Init | Ranchero 57 → Cab |
 
 ## Block catalog
-This is what the app receives through `GET_CATALOG`. It was generated from [catalog.cpp](../firmware/daisy/core/catalog.cpp). Parameter indexes are what `SET_PARAM` uses. CPU figures were measured on the Daisy (see above), except those marked *est.*: the four newer amps, estimated from the amps with the same number of gain stages until they are measured on the board. The Cab's is with an IR.
+This is what the app receives through `GET_CATALOG`. It was generated from [catalog.cpp](../firmware/daisy/core/catalog.cpp). Parameter indexes are what `SET_PARAM` uses. CPU figures were measured on the Daisy (see above), except those marked *est.*: the four newer amps, estimated from the amps with the same number of gain stages, and the five newer pedals, estimated from similar blocks. They will be replaced once measured on the board. The Cab's is with an IR.
 
 | Type | Key | Name | Stereo | CPU | Parameters (index: name, range, default) |
 |---|---|---|---|---|---|
@@ -161,6 +161,8 @@ This is what the app receives through `GET_CATALOG`. It was generated from [cata
 | `0x0102` | `dyn.comp` | Squeeze | no | 4.2 % | 0: Sustain 0–10, default 5<br>1: Attack 1 to 50 ms, default 8<br>2: Level -12 to 12 dB, default 0<br>3: Blend 0 to 100 %, default 100 |
 | `0x0201` | `drv.boost` | Clean boost | no | 0.6 % | 0: Gain 0 to 20 dB, default 6<br>1: Tone 0–10, default 5 |
 | `0x0202` | `drv.ember` | Ember OD | no | 1.2 % | 0: Drive 0–10, default 5<br>1: Tone 0–10, default 5<br>2: Level -20 to 10 dB, default 0 |
+| `0x0203` | `drv.fuzz` | Hornet Fuzz | no | 1.5 % *(est.)* | 0: Fuzz 0–10, default 7<br>1: Tone 0–10, default 5<br>2: Level -20 to 10 dB, default 0 |
+| `0x0204` | `drv.dist` | Grinder DS | no | 1.5 % *(est.)* | 0: Distortion 0–10, default 6<br>1: Filter 0–10, default 4 (clockwise is darker)<br>2: Level -20 to 10 dB, default 0 |
 | `0x0301` | `amp.ranchero57` | Ranchero 57 | no | 12.8 % | 0: Volume 0–10, default 4<br>1: Tone 0–10, default 6<br>2: Sag 0–10, default 5<br>3: Master 0–10, default 6<br>4: Level -20 to 10 dB, default 0 *(hidden)* |
 | `0x0302` | `amp.albion` | Albion JTM | no | 15.3 % | 0: Presence 0–10, default 5<br>1: Bass 0–10, default 5<br>2: Middle 0–10, default 6<br>3: Treble 0–10, default 6<br>4: Drive 0–10, default 6<br>5: Master 0–10, default 5<br>6: Level -20 to 10 dB, default 0 *(hidden)* |
 | `0x0303` | `amp.obsidian` | Obsidian HG | no | 17.5 % | 0: Channel (Clean / Crunch / Lead / Tight, default Lead)<br>1: Gain 0–10, default 7<br>2: Low 0–10, default 5<br>3: Mid 0–10, default 4<br>4: High 0–10, default 6<br>5: Master 0–10, default 5<br>6: Level -20 to 10 dB, default 0 *(hidden)* |
@@ -173,7 +175,10 @@ This is what the app receives through `GET_CATALOG`. It was generated from [cata
 | `0x0401` | `cab.ir` | Cab | no | 9.0 % | 0: Cab (1x12 Open / 2x12 Alnico / 4x12 Closed / 4x10 Tweed, default 1x12 Open)<br>1: IR (file ID, 0 = built-in model) *(hidden; the app shows an IR picker)*<br>2: Mic A position 0 to 100 %, default 20<br>3: Mic A distance 0 to 100 %, default 10<br>4: Mic B position 0 to 100 %, default 60<br>5: Mic B distance 0 to 100 %, default 40<br>6: Mic blend 0 to 100 %, default 65<br>7: Low cut 20 to 300 Hz, default 70<br>8: High cut 3000 to 16000 Hz, default 9000 |
 | `0x0501` | `eq.5band` | 5-band EQ | no | 1.6 % | 0: 100 Hz -12 to 12 dB, default 0<br>1: 400 Hz -12 to 12 dB, default 0<br>2: 800 Hz -12 to 12 dB, default 0<br>3: 1.6 kHz -12 to 12 dB, default 0<br>4: 3.2 kHz -12 to 12 dB, default 0<br>5: Level -12 to 12 dB, default 0 |
 | `0x0601` | `mod.chorus` | Chorus | yes | 4.2 % | 0: Rate 0.1 to 5 Hz, default 0.8<br>1: Depth 0 to 100 %, default 50<br>2: Mix 0 to 100 %, default 50 |
+| `0x0602` | `mod.phaser` | Phaser | no | 3.0 % *(est.)* | 0: Rate 0.05 to 8 Hz, default 0.5<br>1: Depth 0 to 100 %, default 70<br>2: Feedback 0 to 90 %, default 30<br>3: Mix 0 to 100 %, default 50 |
 | `0x0603` | `mod.trem` | Tremolo | no | 2.1 % | 0: Rate 1 to 12 Hz, default 5<br>1: Depth 0 to 100 %, default 50<br>2: Shape 0 to 100 %, default 0 |
+| `0x0604` | `mod.wah` | Wah | no | 1.5 % *(est.)* | 0: Mode (Auto / Fixed, default Auto)<br>1: Position 0–10, default 2<br>2: Sensitivity 0–10, default 6 (Auto only)<br>3: Resonance 0–10, default 5<br>4: Level -20 to 10 dB, default 0 |
+| `0x0605` | `mod.flanger` | Flanger | no | 2.5 % *(est.)* | 0: Rate 0.05 to 5 Hz, default 0.3<br>1: Depth 0 to 100 %, default 60<br>2: Manual 0–10, default 3<br>3: Feedback 0 to 90 %, default 50<br>4: Mix 0 to 100 %, default 50 |
 | `0x0701` | `dly.digital` | Digital delay | yes | 1.3 % | 0: Time 20 to 2000 ms, default 380<br>1: Repeats 0 to 95 %, default 30<br>2: Mix 0 to 100 %, default 25<br>3: Tone 0–10, default 7 |
 | `0x0702` | `dly.tape` | Tape echo | yes | 5.5 % | 0: Time 50 to 1000 ms, default 420<br>1: Repeats 0 to 100 %, default 38<br>2: Mix 0 to 100 %, default 24<br>3: Wobble 0–10, default 4 |
 | `0x0801` | `rev.spring` | Spring | yes | 19.2 % | 0: Decay 0–10, default 5<br>1: Tone 0–10, default 5<br>2: Mix 0 to 100 %, default 25<br>3: Pre-delay 0 to 100 ms, default 0 |

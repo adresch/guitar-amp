@@ -12,6 +12,7 @@ constexpr uint8_t LIN = 0, LOG = 1, STEP = 2;
 constexpr uint8_t SYNC = 1, HIDDEN = 2, MAIN = 4;
 
 const char* const kChannels[] = {"Clean", "Crunch", "Lead", "Tight"};
+const char* const kWahModes[] = {"Auto", "Fixed"};
 const char* const kBright[] = {"Normal", "Bright"};
 const char* const kCabNames[] = {"1x12 Open", "2x12 Alnico", "4x12 Closed", "4x10 Tweed"};
 
@@ -32,6 +33,13 @@ const BlockDesc kCatalog[] = {
         KNOB("tone", "Tone", 5.f)}},
     {kEmber, "drv.ember", "Ember OD", 12, false, 3, {
         KNOB("drive", "Drive", 5.f), KNOB("tone", "Tone", 5.f),
+        {"level", "Level", DB, LIN, MAIN, -20.f, 10.f, 0.f, 0, nullptr}}},
+    // CPU costs of the five pedals below are estimates, not yet measured on the Daisy.
+    {kFuzz, "drv.fuzz", "Hornet Fuzz", 15, false, 3, {
+        KNOB("fuzz", "Fuzz", 7.f), KNOB("tone", "Tone", 5.f),
+        {"level", "Level", DB, LIN, MAIN, -20.f, 10.f, 0.f, 0, nullptr}}},
+    {kDistortion, "drv.dist", "Grinder DS", 15, false, 3, {
+        KNOB("distortion", "Distortion", 6.f), KNOB("filter", "Filter", 4.f),
         {"level", "Level", DB, LIN, MAIN, -20.f, 10.f, 0.f, 0, nullptr}}},
     {kRanchero, "amp.ranchero57", "Ranchero 57", 128, false, 5, {
         KNOB("volume", "Volume", 4.f), KNOB("tone", "Tone", 6.f), KNOB("sag", "Sag", 5.f),
@@ -95,6 +103,22 @@ const BlockDesc kCatalog[] = {
         {"rate", "Rate", HZ, LOG, MAIN | SYNC, 1.f, 12.f, 5.f, 0, nullptr},
         {"depth", "Depth", PCT, LIN, MAIN, 0.f, 100.f, 50.f, 0, nullptr},
         {"shape", "Shape", PCT, LIN, MAIN, 0.f, 100.f, 0.f, 0, nullptr}}},
+    {kPhaser, "mod.phaser", "Phaser", 30, false, 4, {
+        {"rate", "Rate", HZ, LOG, MAIN, 0.05f, 8.f, 0.5f, 0, nullptr},
+        {"depth", "Depth", PCT, LIN, MAIN, 0.f, 100.f, 70.f, 0, nullptr},
+        {"feedback", "Feedback", PCT, LIN, MAIN, 0.f, 90.f, 30.f, 0, nullptr},
+        {"mix", "Mix", PCT, LIN, 0, 0.f, 100.f, 50.f, 0, nullptr}}},
+    {kWah, "mod.wah", "Wah", 15, false, 5, {
+        {"mode", "Mode", EN, STEP, MAIN, 0.f, 1.f, 0.f, 2, kWahModes},
+        KNOB("position", "Position", 2.f), KNOB("sensitivity", "Sensitivity", 6.f),
+        KNOB("resonance", "Resonance", 5.f),
+        {"level", "Level", DB, LIN, MAIN, -20.f, 10.f, 0.f, 0, nullptr}}},
+    {kFlanger, "mod.flanger", "Flanger", 25, false, 5, {
+        {"rate", "Rate", HZ, LOG, MAIN, 0.05f, 5.f, 0.3f, 0, nullptr},
+        {"depth", "Depth", PCT, LIN, MAIN, 0.f, 100.f, 60.f, 0, nullptr},
+        KNOB("manual", "Manual", 3.f),
+        {"feedback", "Feedback", PCT, LIN, MAIN, 0.f, 90.f, 50.f, 0, nullptr},
+        {"mix", "Mix", PCT, LIN, 0, 0.f, 100.f, 50.f, 0, nullptr}}},
     {kDigitalDelay, "dly.digital", "Digital delay", 13, true, 4, {
         {"time", "Time", MS, LOG, MAIN | SYNC, 20.f, 2000.f, 380.f, 0, nullptr},
         {"repeats", "Repeats", PCT, LIN, MAIN, 0.f, 95.f, 30.f, 0, nullptr},

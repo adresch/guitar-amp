@@ -1,5 +1,5 @@
 {
-  "catalogHash": 3932398612,
+  "catalogHash": 1799314132,
   "blocks": [
     {"typeId": 257, "key": "dyn.gate", "name": "Gate", "cpuCost": 5, "stereo": false, "params": [
       {"key": "threshold", "name": "Threshold", "unit": 1, "curve": 0, "flags": 4, "min": -90, "max": -20, "def": -60, "enum": []},
@@ -15,6 +15,14 @@
     {"typeId": 514, "key": "drv.ember", "name": "Ember OD", "cpuCost": 12, "stereo": false, "params": [
       {"key": "drive", "name": "Drive", "unit": 8, "curve": 0, "flags": 4, "min": 0, "max": 10, "def": 5, "enum": []},
       {"key": "tone", "name": "Tone", "unit": 8, "curve": 0, "flags": 4, "min": 0, "max": 10, "def": 5, "enum": []},
+      {"key": "level", "name": "Level", "unit": 1, "curve": 0, "flags": 4, "min": -20, "max": 10, "def": 0, "enum": []}]},
+    {"typeId": 515, "key": "drv.fuzz", "name": "Hornet Fuzz", "cpuCost": 15, "stereo": false, "params": [
+      {"key": "fuzz", "name": "Fuzz", "unit": 8, "curve": 0, "flags": 4, "min": 0, "max": 10, "def": 7, "enum": []},
+      {"key": "tone", "name": "Tone", "unit": 8, "curve": 0, "flags": 4, "min": 0, "max": 10, "def": 5, "enum": []},
+      {"key": "level", "name": "Level", "unit": 1, "curve": 0, "flags": 4, "min": -20, "max": 10, "def": 0, "enum": []}]},
+    {"typeId": 516, "key": "drv.dist", "name": "Grinder DS", "cpuCost": 15, "stereo": false, "params": [
+      {"key": "distortion", "name": "Distortion", "unit": 8, "curve": 0, "flags": 4, "min": 0, "max": 10, "def": 6, "enum": []},
+      {"key": "filter", "name": "Filter", "unit": 8, "curve": 0, "flags": 4, "min": 0, "max": 10, "def": 4, "enum": []},
       {"key": "level", "name": "Level", "unit": 1, "curve": 0, "flags": 4, "min": -20, "max": 10, "def": 0, "enum": []}]},
     {"typeId": 769, "key": "amp.ranchero57", "name": "Ranchero 57", "cpuCost": 128, "stereo": false, "params": [
       {"key": "volume", "name": "Volume", "unit": 8, "curve": 0, "flags": 4, "min": 0, "max": 10, "def": 4, "enum": []},
@@ -106,6 +114,23 @@
       {"key": "rate", "name": "Rate", "unit": 3, "curve": 1, "flags": 5, "min": 1, "max": 12, "def": 5, "enum": []},
       {"key": "depth", "name": "Depth", "unit": 4, "curve": 0, "flags": 4, "min": 0, "max": 100, "def": 50, "enum": []},
       {"key": "shape", "name": "Shape", "unit": 4, "curve": 0, "flags": 4, "min": 0, "max": 100, "def": 0, "enum": []}]},
+    {"typeId": 1538, "key": "mod.phaser", "name": "Phaser", "cpuCost": 30, "stereo": false, "params": [
+      {"key": "rate", "name": "Rate", "unit": 3, "curve": 1, "flags": 4, "min": 0.05, "max": 8, "def": 0.5, "enum": []},
+      {"key": "depth", "name": "Depth", "unit": 4, "curve": 0, "flags": 4, "min": 0, "max": 100, "def": 70, "enum": []},
+      {"key": "feedback", "name": "Feedback", "unit": 4, "curve": 0, "flags": 4, "min": 0, "max": 90, "def": 30, "enum": []},
+      {"key": "mix", "name": "Mix", "unit": 4, "curve": 0, "flags": 0, "min": 0, "max": 100, "def": 50, "enum": []}]},
+    {"typeId": 1540, "key": "mod.wah", "name": "Wah", "cpuCost": 15, "stereo": false, "params": [
+      {"key": "mode", "name": "Mode", "unit": 6, "curve": 2, "flags": 4, "min": 0, "max": 1, "def": 0, "enum": ["Auto", "Fixed"]},
+      {"key": "position", "name": "Position", "unit": 8, "curve": 0, "flags": 4, "min": 0, "max": 10, "def": 2, "enum": []},
+      {"key": "sensitivity", "name": "Sensitivity", "unit": 8, "curve": 0, "flags": 4, "min": 0, "max": 10, "def": 6, "enum": []},
+      {"key": "resonance", "name": "Resonance", "unit": 8, "curve": 0, "flags": 4, "min": 0, "max": 10, "def": 5, "enum": []},
+      {"key": "level", "name": "Level", "unit": 1, "curve": 0, "flags": 4, "min": -20, "max": 10, "def": 0, "enum": []}]},
+    {"typeId": 1541, "key": "mod.flanger", "name": "Flanger", "cpuCost": 25, "stereo": false, "params": [
+      {"key": "rate", "name": "Rate", "unit": 3, "curve": 1, "flags": 4, "min": 0.05, "max": 5, "def": 0.3, "enum": []},
+      {"key": "depth", "name": "Depth", "unit": 4, "curve": 0, "flags": 4, "min": 0, "max": 100, "def": 60, "enum": []},
+      {"key": "manual", "name": "Manual", "unit": 8, "curve": 0, "flags": 4, "min": 0, "max": 10, "def": 3, "enum": []},
+      {"key": "feedback", "name": "Feedback", "unit": 4, "curve": 0, "flags": 4, "min": 0, "max": 90, "def": 50, "enum": []},
+      {"key": "mix", "name": "Mix", "unit": 4, "curve": 0, "flags": 0, "min": 0, "max": 100, "def": 50, "enum": []}]},
     {"typeId": 1793, "key": "dly.digital", "name": "Digital delay", "cpuCost": 13, "stereo": true, "params": [
       {"key": "time", "name": "Time", "unit": 2, "curve": 1, "flags": 5, "min": 20, "max": 2000, "def": 380, "enum": []},
       {"key": "repeats", "name": "Repeats", "unit": 4, "curve": 0, "flags": 4, "min": 0, "max": 95, "def": 30, "enum": []},

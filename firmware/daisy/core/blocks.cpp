@@ -123,6 +123,75 @@ private:
     float g_ = 1, level_ = 1;
 };
 
+// Silicon fuzz: a big, asymmetric, nearly square clip with a mid-scooped tone blend.
+class Fuzz : public Block {   // 0 fuzz, 1 tone, 2 level dB
+public:
+    bool Init(float sr, Arena&) override
+    {
+        sr_ = sr;
+        hp_.SetCutoff(sr, 90.f);
+        pre_.Lowpass(sr, 5000.f);
+        post_.Lowpass(sr, 7000.f);
+        toneLp_.SetCutoff(sr, 450.f);
+        toneHp_.SetCutoff(sr, 1100.f);
+        return true;
+    }
+    void Process(float* l, float*, size_t n) override
+    {
+        CheckUpdate();
+        for (size_t i = 0; i < n; i++) {
+            float x = pre_.Process(hp_.Highpass(l[i])) * g_;
+            float y = softClip(softClip(x + 0.35f) * 3.f) - biasOut_;   // two stages, the second near square
+            y = post_.Process(y);
+            float lo = toneLp_.Lowpass(y), hi = toneHp_.Highpass(y);
+            l[i] = (lo * (1.f - t_) + hi * t_ * 1.6f) * level_;
+        }
+    }
+protected:
+    void Update() override
+    {
+        g_ = dbToLin(lerpf(18.f, 50.f, knob(p_[0])));
+        t_ = knob(p_[1]);
+        biasOut_ = softClip(softClip(0.35f) * 3.f);
+        level_ = dbToLin(p_[2]) * 0.25f;
+    }
+private:
+    OnePole hp_, toneLp_, toneHp_;
+    Biquad pre_, post_;
+    float g_ = 1, t_ = .5f, biasOut_ = 0, level_ = 1;
+};
+
+// Op-amp distortion: gain into hard-ish diode clipping, the op-amp's bandwidth shrinking as gain
+// goes up, then a lowpass Filter knob (clockwise = darker, as on the classic pedal).
+class Distortion : public Block {   // 0 distortion, 1 filter, 2 level dB
+public:
+    bool Init(float sr, Arena&) override { sr_ = sr; hp_.SetCutoff(sr, 60.f); gainHp_.SetCutoff(sr, 500.f); return true; }
+    void Process(float* l, float*, size_t n) override
+    {
+        CheckUpdate();
+        for (size_t i = 0; i < n; i++) {
+            float x = hp_.Highpass(l[i]);
+            float a = opamp_.Process(x + gainHp_.Highpass(x) * g_);   // gain rises above 500 Hz
+            float y = clampf(a, -3.f, 3.f);
+            y = softClip(y * 1.5f);                                   // silicon diodes to ground
+            l[i] = filter_.Lowpass(y) * level_;
+        }
+    }
+protected:
+    void Update() override
+    {
+        float d = knob(p_[0]);
+        g_ = dbToLin(lerpf(14.f, 50.f, d));
+        opamp_.Lowpass(sr_, lerpf(14000.f, 4500.f, d), 0.6f);
+        filter_.SetCutoff(sr_, 16000.f * powf(500.f / 16000.f, knob(p_[1])));
+        level_ = dbToLin(p_[2]) * 0.22f;
+    }
+private:
+    OnePole hp_, gainHp_, filter_;
+    Biquad opamp_;
+    float g_ = 1, level_ = 1;
+};
+
 // ---------------------------------------------------------------- amps
 enum Role : int8_t { R_NONE = -1, R_GAIN, R_BASS, R_MID, R_TREBLE, R_PRESENCE, R_MASTER, R_SAG, R_TONE, R_CHANNEL, R_LEVEL, R_BRIGHT, R_CUT, R_COUNT };
 
@@ -438,6 +507,123 @@ private:
     float depth_ = .5f, k_ = 1, norm_ = 1;
 };
 
+// Wah: a resonant state-variable bandpass swept 350 Hz - 2.2 kHz, either by your picking (Auto,
+// an envelope follower) or parked at one spot (Fixed, the "cocked wah" sound).
+class Wah : public Block {   // 0 mode (Auto/Fixed), 1 position, 2 sensitivity, 3 resonance, 4 level dB
+public:
+    bool Init(float sr, Arena&) override { sr_ = sr; atk_ = 1.f - expf(-1.f / (0.004f * sr)); rel_ = 1.f - expf(-1.f / (0.12f * sr)); return true; }
+    void Process(float* l, float*, size_t n) override
+    {
+        CheckUpdate();
+        for (size_t i = 0; i < n; i++) {
+            float x = l[i];
+            float a = fabsf(x);
+            env_ += (a > env_ ? atk_ : rel_) * (a - env_);
+            float pos = posS_.Process(auto_ ? clampf(pos_ + sens_ * env_, 0.f, 1.f) : pos_);
+            if ((i & 7) == 0) {                                  // filter frequency every 8 samples
+                float w = kPi * 350.f * powf(6.3f, pos) / sr_;    // 350 Hz .. 2.2 kHz
+                f_ = 2.f * w * (1.f - w * w * (1.f / 6.f));       // 2 sin(w), w < 0.15
+            }
+            const float f = f_;
+            // Chamberlin SVF, run twice per sample for stability at high resonance
+            for (int k = 0; k < 2; k++) {
+                lp_ += 0.5f * f * bp_;
+                float hp = x - lp_ - damp_ * bp_;
+                bp_ += 0.5f * f * hp + kDenorm;
+            }
+            l[i] = (bp_ * bpGain_ + 0.15f * lp_) * level_;
+        }
+    }
+protected:
+    void Update() override
+    {
+        auto_ = p_[0] < 0.5f;
+        pos_ = knob(p_[1]);
+        sens_ = 8.f * knob(p_[2]);
+        float q = lerpf(1.5f, 9.f, knob(p_[3]));
+        damp_ = 1.f / q;
+        bpGain_ = 1.8f / sqrtf(q);   // keeps the level roughly even as resonance goes up
+        level_ = dbToLin(p_[4]);
+        posS_.Init(sr_, 6.f);
+    }
+private:
+    Smoother posS_;
+    float env_ = 0, atk_ = 1, rel_ = 1, lp_ = 0, bp_ = 0, f_ = 0.1f;
+    float pos_ = .5f, sens_ = 0, damp_ = .3f, bpGain_ = 1, level_ = 1;
+    bool auto_ = true;
+};
+
+// Phaser: four first-order allpass stages swept 200 Hz - 1.6 kHz by a sine LFO, with feedback.
+class Phaser : public Block {   // 0 rate Hz, 1 depth %, 2 feedback %, 3 mix %
+public:
+    bool Init(float sr, Arena&) override { sr_ = sr; return true; }
+    void Process(float* l, float*, size_t n) override
+    {
+        CheckUpdate();
+        for (size_t i = 0; i < n; i++) {
+            if ((i & 7) == 0) {   // allpass frequency every 8 samples
+                float sweep = 0.5f + 0.5f * depth_ * lfo_.Sine();
+                float w = kPi * 200.f * powf(8.f, sweep) / sr_;
+                float t = w * (1.f + w * w * (1.f / 3.f));   // tan(w), w < 0.11
+                a_ = (t - 1.f) / (t + 1.f);
+            }
+            const float a = a_;
+            float u = l[i] + fb_ * last_;
+            for (int s = 0; s < 4; s++) {
+                float y = a * u + z_[s];
+                z_[s] = u - a * y + kDenorm;
+                u = y;
+            }
+            last_ = u;
+            l[i] = l[i] * dry_ + u * wet_;
+        }
+    }
+protected:
+    void Update() override
+    {
+        lfo_.SetRate(sr_, clampf(p_[0], 0.05f, 8.f) * 8.f);   // the LFO steps once every 8 samples
+        depth_ = clampf(p_[1], 0, 100) * .01f;
+        fb_ = clampf(p_[2], 0, 90) * .01f * 0.9f;
+        float mix = clampf(p_[3], 0, 100) * .01f;
+        wet_ = mix * (1.f - 0.5f * fb_);
+        dry_ = 1.f - 0.5f * mix;
+    }
+private:
+    Lfo lfo_;
+    float z_[4] = {}, last_ = 0, a_ = -0.9f, depth_ = .7f, fb_ = 0, wet_ = .5f, dry_ = .75f;
+};
+
+// Flanger: a 0.3-6 ms delay swept by a sine LFO, mixed with the dry signal, with feedback.
+class Flanger : public Block {   // 0 rate Hz, 1 depth %, 2 manual, 3 feedback %, 4 mix %
+public:
+    bool Init(float sr, Arena& a) override { sr_ = sr; return dl_.Init(a, uint32_t(0.008f * sr)); }
+    void Process(float* l, float*, size_t n) override
+    {
+        CheckUpdate();
+        for (size_t i = 0; i < n; i++) {
+            float d = base_ + range_ * (0.5f + 0.5f * lfo_.Sine());
+            float w = dl_.Read(d);
+            dl_.Write(l[i] + fb_ * w);
+            l[i] = l[i] * dry_ + w * wet_;
+        }
+    }
+protected:
+    void Update() override
+    {
+        lfo_.SetRate(sr_, clampf(p_[0], 0.05f, 5.f));
+        base_ = (0.3f + 1.7f * knob(p_[2])) * 0.001f * sr_;
+        range_ = 4.f * 0.001f * sr_ * clampf(p_[1], 0, 100) * .01f;
+        fb_ = clampf(p_[3], 0, 90) * .01f;
+        float mix = clampf(p_[4], 0, 100) * .01f;
+        wet_ = mix * (1.f - 0.5f * fb_);
+        dry_ = 1.f - 0.5f * mix;
+    }
+private:
+    DelayLine dl_;
+    Lfo lfo_;
+    float base_ = 50, range_ = 100, fb_ = 0, wet_ = .5f, dry_ = .75f;
+};
+
 // ---------------------------------------------------------------- delays
 class DigitalDelay : public Block {   // stereo. 0 time ms, 1 repeats %, 2 mix %, 3 tone
 public:
@@ -620,6 +806,8 @@ Block* CreateBlock(uint16_t id, float sr, Arena& a)
     case kSqueeze: b = make<Squeeze>(a); break;
     case kBoost: b = make<Boost>(a); break;
     case kEmber: b = make<EmberOD>(a); break;
+    case kFuzz: b = make<Fuzz>(a); break;
+    case kDistortion: b = make<Distortion>(a); break;
     case kRanchero: b = make<Amp>(a, vRanchero); break;
     case kAlbion: b = make<Amp>(a, vAlbion); break;
     case kObsidian: b = make<Amp>(a, vObsidian); break;
@@ -633,6 +821,9 @@ Block* CreateBlock(uint16_t id, float sr, Arena& a)
     case kEq5: b = make<Eq5>(a); break;
     case kChorus: b = make<Chorus>(a); break;
     case kTremolo: b = make<Tremolo>(a); break;
+    case kPhaser: b = make<Phaser>(a); break;
+    case kWah: b = make<Wah>(a); break;
+    case kFlanger: b = make<Flanger>(a); break;
     case kDigitalDelay: b = make<DigitalDelay>(a); break;
     case kTapeEcho: b = make<TapeEcho>(a); break;
     case kSpring: b = make<Reverb>(a, vSpring); break;

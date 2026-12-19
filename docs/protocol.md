@@ -76,16 +76,16 @@ A **block type** is one processing algorithm: an amp model, a delay, and so on. 
 | Category (high byte) | Category | v1 block types (key → display name) |
 |---|---|---|
 | `0x01` | Dynamics | `dyn.gate` Gate · `dyn.comp` Squeeze |
-| `0x02` | Drive | `drv.boost` Clean boost · `drv.ember` Ember OD · `drv.fuzz` Fuzz |
+| `0x02` | Drive | `drv.boost` Clean boost · `drv.ember` Ember OD · `drv.fuzz` Hornet Fuzz · `drv.dist` Grinder DS |
 | `0x03` | Amp | `amp.ranchero57` · `amp.albion` Albion JTM · `amp.obsidian` Obsidian HG · `amp.velvet` Velvet ODS · `amp.bluebird` Bluebird 65 · `amp.regent` Regent 30 · `amp.sovereign` Sovereign 83 · `amp.redwood` Redwood Lead · `amp.capture` Neural capture (file) |
 | `0x04` | Cab | `cab.ir` Cab with dual-mic IR set (file) |
 | `0x05` | EQ | `eq.5band` |
-| `0x06` | Modulation | `mod.chorus` · `mod.phaser` · `mod.trem` |
+| `0x06` | Modulation | `mod.chorus` · `mod.phaser` · `mod.trem` · `mod.wah` Wah · `mod.flanger` |
 | `0x07` | Delay | `dly.digital` · `dly.tape` Tape echo |
 | `0x08` | Reverb | `rev.spring` · `rev.plate` · `rev.hall` · `rev.shimmer` |
 | `0x09` | Utility | `utl.volume` |
 
-The catalog only lists what the running firmware implements. Daisy firmware 0.1 has all of the above except `drv.fuzz`, `mod.phaser`, `rev.shimmer` and `amp.capture` (added in 0.4); their parameters are listed in [daisy-firmware.md](daisy-firmware.md#block-catalog).
+The catalog only lists what the running firmware implements. Daisy firmware 0.1 has all of the above except `rev.shimmer` (not implemented yet), `amp.capture` (added in 0.4), and the four newer amps and five pedals (added after 0.4); their parameters are listed in [daisy-firmware.md](daisy-firmware.md#block-catalog).
 
 ### 3.2 Parameter descriptor (from the catalog)
 | Field | Type | Notes |
