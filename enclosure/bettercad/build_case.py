@@ -22,10 +22,12 @@ Z_TOP = Z_CEIL + LID_T
 JACK_Y, JACK_Z = -79.61, Z_PCB + 9.52      # J2 axis
 Z_SPLIT = JACK_Z
 JACK_FRONT = 60.0                          # J2 housing front face (= board edge); its 3/8" thread comes out here
-# wall clamped between housing and nut; the nut's 15.6 mm collar hides the hole. 13 mm (was 11): on Proto 1 the
-# lid's half-hole came down on the bushing about 1 mm before the lid pillars reached the board, so the hole reaches
-# 1 mm higher; kept centred on the axis, so the bottom's half gets 1 mm more room as well.
-JACK_WALL, JACK_HOLE = 3.0, 13.0
+# Hole through the 3 mm wall for the jack's 10.9 mm front, with no nut covering it, so it is sized snug: 11.6 mm.
+# On Proto 1 the jack sits about 1 mm above the axis the model gives (JACK_Z): with an 11 mm hole the lid came down
+# on it ~1 mm early, and in the 13 mm centred hole it sat visibly high. So the hole is centred 1 mm higher. The
+# split stays at JACK_Z; the bottom's opening is 11.4 mm wide there, still wider than the jack.
+JACK_WALL, JACK_HOLE = 3.0, 11.6
+JACK_HOLE_Z = JACK_Z + 1.0
 PHONES_X, PHONES_Z, PHONES_D = 132.0, Z_PCB + 4.09, 6.0   # J3 nose, front at Y = -47.7
 USBC_Y, USBC_Z = -96.45, Z_PCB + 3.22
 DAISY_USB_Y, DAISY_USB_Z = -80.9, 22.1
@@ -59,7 +61,7 @@ c("extrude", sketch="sketch2", distance=Z_CEIL - FLOOR, operation="cut", targets
 
 # ---- openings through the walls ----
 # J2: hole for the threaded bushing; the nut goes on outside. The split runs through its axis.
-c("add_shape", kind="cylinder", size={"x": JACK_HOLE, "z": 6}, position={"x": IX0 - WL - 2, "y": JACK_Y, "z": JACK_Z},
+c("add_shape", kind="cylinder", size={"x": JACK_HOLE, "z": 6}, position={"x": IX0 - WL - 2, "y": JACK_Y, "z": JACK_HOLE_Z},
   rotation={"y": 90}, id="jackHole", hole=True, name="Guitar jack hole")
 # J3: nose hole, opened up to the split so the nose drops in; the lid fills the slot back down
 c("add_shape", kind="cylinder", size={"x": PHONES_D + 0.6, "z": 6}, position={"x": PHONES_X, "y": IY1 - 1, "z": PHONES_Z},
@@ -79,9 +81,12 @@ def rrect(cu, cv, w, h, r, n=6):
     return {"type": "outline", "points": pts}
 USBC_W, USBC_H = 13.5, 9.5                 # power USB-C (was 12.6 x 7.0: too low for a plug's grip)
 DAISY_USB_W, DAISY_USB_H = 13.0, 9.2       # was 7.6: on the print the connector sat ~0.4 mm low, ~2 mm off the bottom edge
-DAISY_SLOT_Z = DAISY_USB_Z - 0.5          # so the slot is centred 0.5 mm lower: ~3 mm all round the connector
+# Proto 1 (v2 print): the connector sat ~1.25 mm off centre towards the "USB" label (gaps 3.6 / 1.1 mm) and ~0.5 mm
+# high (2.5 mm above, 3.5 below), measured from a photo. The slot follows it: centred on the connector again.
+DAISY_SLOT_Y = DAISY_USB_Y + 1.25
+DAISY_SLOT_Z = DAISY_USB_Z
 c("add_sketch", plane="YZ", offset=IX1 - 1, name="USB slots", shapes=[
-    rrect(USBC_Y, USBC_Z, USBC_W, USBC_H, 2.5), rrect(DAISY_USB_Y, DAISY_SLOT_Z, DAISY_USB_W, DAISY_USB_H, 2.5)])
+    rrect(USBC_Y, USBC_Z, USBC_W, USBC_H, 2.5), rrect(DAISY_SLOT_Y, DAISY_SLOT_Z, DAISY_USB_W, DAISY_USB_H, 2.5)])
 c("extrude", sketch="sketch3", distance=W + 2, operation="cut", targets=["shell"], name="USB-C slots")
 
 # ---- split into bottom and lid at the guitar jack's axis ----
