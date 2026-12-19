@@ -30,8 +30,10 @@ POT, LED = (71.8, -96.9), (85.25, -96.75)
 BUTTONS = [(94.05, -95.45), (94.05, -103.75)]
 
 WALL = 2.0
-# inner cavity: board edges (60..148, -110..-50) + 0.4 mm (0.1 on the jack side), and a pod round the ESP32 antenna
-IX0, IX1, IY0, IY1 = JACK_FRONT - 0.1, 148.4, -110.4, -49.6
+# inner cavity: board edges (60..148, -110..-50) + 0.4 mm (0.1 on the jack side), and a pod round the ESP32 antenna.
+# The USB-C side gets 0.7 mm: J1's shell sticks out 0.57 mm past the board edge, and the strip of wall above its
+# slot (slot top 14.0, split 15.5) caught it as the board went in at 0.4.
+IX0, IX1, IY0, IY1 = JACK_FRONT - 0.1, 148.7, -110.4, -49.6
 ANT_X0, ANT_X1, ANT_Y = 99.4, 118.6, -116.9                          # ESP32 module x 100..118, to y -116.44
 inner = [(IX0, IY0), (ANT_X0, IY0), (ANT_X0, ANT_Y), (ANT_X1, ANT_Y), (ANT_X1, IY0), (IX1, IY0), (IX1, IY1),
          (IX0, IY1)]
@@ -110,9 +112,12 @@ for i, (fx, fy) in enumerate([(73, -102), (135, -102), (73, -58), (135, -58)], 1
     tools.append({"body": f"foot{i}", "op": "cut"})
 c("combine_bodies", target="shell", tools=tools, name="Screw holes and feet")
 
-# alignment tabs: rise 2.5 mm from the bottom's walls, 0.15 mm inside the lid's walls, so the halves can't shift.
-# They print straight up from the walls. Gaps where the lid's pillars, ribs, knob well and slot filler come down,
-# and where the guitar jack sits.
+# alignment tabs: hang 2.5 mm down from the lid's walls, 0.15 mm inside the bottom's walls, so the halves can't
+# shift. They used to rise from the bottom, on a wall thickened inward below the split: that stood 1.35 mm over the
+# board's edge (only 0.1-0.4 mm away from the walls), so the board couldn't be lowered into the bottom. Now the
+# bottom's walls are straight inside, and the lid carries the tabs and their roots (the same volume, mirrored about
+# the split, so they still miss the lid's pillars, ribs, knob well and slot filler, and the guitar jack).
+# The lid prints top-face-down, so the tabs print straight up from its walls.
 TAB_T, TAB_H, TAB_GAP = 1.2, 2.5, 0.15
 TABS = [("y", IY1 - TAB_GAP - TAB_T / 2, 72, 92), ("y", IY1 - TAB_GAP - TAB_T / 2, 100, 120),      # top wall
         ("y", IY0 + TAB_GAP + TAB_T / 2, 86, 97), ("y", IY0 + TAB_GAP + TAB_T / 2, 122, 140),      # bottom wall
@@ -121,18 +126,18 @@ TABS = [("y", IY1 - TAB_GAP - TAB_T / 2, 72, 92), ("y", IY1 - TAB_GAP - TAB_T / 
 tools = []
 for i, (axis, at, a0, a1) in enumerate(TABS, 1):
     size = {"x": a1 - a0, "y": TAB_T, "z": TAB_H + 0.5} if axis == "y" else {"x": TAB_T, "y": a1 - a0, "z": TAB_H + 0.5}
-    pos = {"x": (a0 + a1) / 2, "y": at, "z": Z_SPLIT - 0.5} if axis == "y" else {"x": at, "y": (a0 + a1) / 2, "z": Z_SPLIT - 0.5}
+    pos = {"x": (a0 + a1) / 2, "y": at, "z": Z_SPLIT - TAB_H} if axis == "y" else {"x": at, "y": (a0 + a1) / 2, "z": Z_SPLIT - TAB_H}
     c("add_shape", kind="box", size=size, position=pos, id=f"tab{i}", name=f"Alignment tab {i}")
-    # below the split the wall is thickened inward to carry the tab (a 1.35 mm ledge underneath prints fine)
+    # above the split the lid's wall is thickened inward to carry the tab (its ledge faces up as the lid prints)
     root = TAB_GAP + TAB_T + 0.5           # from 0.5 mm inside the wall to the tab's inner face
     inward = 1 if (axis == "x" and at < 100) or (axis == "y" and at < -80) else -1   # direction into the cavity
     wall_face = (IX0 if at < 100 else IX1) if axis == "x" else (IY0 if at < -80 else IY1)
     mid = wall_face + inward * (root / 2 - 0.5)
     rsize = {"x": a1 - a0, "y": root, "z": 3.0} if axis == "y" else {"x": root, "y": a1 - a0, "z": 3.0}
-    rpos = {"x": (a0 + a1) / 2, "y": mid, "z": Z_SPLIT - 3.0} if axis == "y" else {"x": mid, "y": (a0 + a1) / 2, "z": Z_SPLIT - 3.0}
+    rpos = {"x": (a0 + a1) / 2, "y": mid, "z": Z_SPLIT} if axis == "y" else {"x": mid, "y": (a0 + a1) / 2, "z": Z_SPLIT}
     c("add_shape", kind="box", size=rsize, position=rpos, id=f"tabRoot{i}", name=f"Alignment tab {i} root")
     tools += [{"body": f"tab{i}", "op": "join"}, {"body": f"tabRoot{i}", "op": "join"}]
-c("combine_bodies", target="shell", tools=tools, name="Alignment tabs")
+c("combine_bodies", target="lid", tools=tools, name="Alignment tabs")
 PILLAR_D = 7.4                             # lid pillar: takes an M3 heat-set insert (4.0 mm hole) with 1.7 mm round it
 tools = []
 for i, (hx, hy) in enumerate(HOLES, 1):    # relief in the bottom's walls so the pillars clear them by 0.7 mm
