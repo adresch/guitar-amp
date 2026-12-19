@@ -32,3 +32,7 @@ tools/build/
 # yourself and put them here for KiCad's 3D view: Neutrik NMJ4HCD2 and Alps RK09K1130A5R.
 kicad/amp_board/rev_a/guitar_amp.3dshapes/NMJ4HCD2.stp
 kicad/amp_board/rev_a/guitar_amp.3dshapes/RK09K1130A5R.stp
+
+# Server: local virtualenv and generated certificates
+server/.venv/
+server/certs/

@@ -1,0 +1,11 @@
+# Only the Flutter app and the server go into the image.
+*
+!app/
+!server/requirements.txt
+!server/app/
+app/build/
+app/.dart_tool/
+app/android/
+app/ios/
+app/macos/
+**/__pycache__/

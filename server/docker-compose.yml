@@ -1,0 +1,21 @@
+# Example: docker compose -f server/docker-compose.yml up -d --build
+# On Unraid you can use this with the Compose Manager plugin, or fill the same values into a
+# Docker template (see server/README.md).
+services:
+  pocket-amp:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: pocket-amp:latest
+    container_name: pocket-amp
+    restart: unless-stopped
+    ports:
+      - "8443:8443"
+    volumes:
+      - /mnt/user/appdata/pocket-amp/certs:/certs
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      DATABASE_URL: postgresql://pocketamp:${POSTGRES_PASSWORD}@192.168.1.20:5432/pocketamp
+      TLS_HOSTS: 192.168.1.20,tower.local      # every address you'll open the app at
+      CLAUDE_MODEL: claude-opus-5-5
+      # API_TOKEN: pick-a-long-random-string   # optional: require a token for the API

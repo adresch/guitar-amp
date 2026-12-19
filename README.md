@@ -12,7 +12,7 @@ Everything is in this repository: the circuit boards (KiCad), the 3D-printed cas
 
 ## Features
 
-- **4 amp models**, from clean to high gain (Ranchero 57, Velvet ODS, Albion JTM, Obsidian HG), each with its own knobs and its own faceplate in the app. Oversampled gain stages, tone stack and power-amp sag.
+- **8 amp models**, from clean to high gain (Bluebird 65, Ranchero 57, Regent 30, Velvet ODS, Albion JTM, Sovereign 83, Redwood Lead, Obsidian HG), each with its own knobs and its own faceplate in the app. Oversampled gain stages, tone stack and power-amp sag.
 - **Neural amp captures**: load NAM A2 captures of real amps and pedals (for example from [TONE3000](https://www.tone3000.com)) from the app. The amp runs them at their A2-Lite size, using TONE3000's open-source engine.
 - **Speaker cab**: a built-in model, or load your own impulse response (WAV) from the app.
 - **Effects**: noise gate, compressor, clean boost, overdrive, 5-band EQ, chorus, tremolo, digital delay, tape echo, spring, plate and hall reverbs. Up to 8 blocks in any order.
@@ -21,6 +21,7 @@ Everything is in this repository: the circuit boards (KiCad), the 3D-printed cas
 - **Bluetooth music**: play songs from your phone and jam along. The amp mixes them with the guitar at a level you set.
 - **Low latency**: 48 kHz audio with 1 ms buffers.
 - **The app** (Flutter) runs on iOS, Android, macOS, and in Chrome or Edge. It connects over Bluetooth LE or USB, and reconnects to your amp automatically if you want it to. Try it with no hardware: the built-in demo amp runs the real protocol.
+- **Song presets (optional, self-hosted)**: type a song and Claude builds a preset that sounds like it, saved in a preset library on your own server. See [server/](server/).
 - **Firmware updates from the app or from a computer**, over USB or Bluetooth, for both chips. A failed update rolls back by itself.
 
 ## How it works
@@ -55,6 +56,7 @@ Everything is in this repository: the circuit boards (KiCad), the 3D-printed cas
 | [firmware/common/](firmware/common/) | Protocol definitions shared by both firmwares | [docs/protocol.md](docs/protocol.md) |
 | [firmware/tools/](firmware/tools/) | Command-line tools: flash either chip over USB, upload IRs | |
 | [app/](app/) | The Flutter app | [docs/app.md](docs/app.md) |
+| [server/](server/) | Self-hosted server (Docker): the web app over HTTPS, song presets made by Claude, preset library in PostgreSQL | [server/README.md](server/README.md) |
 | [docs/](docs/) | Design notes, protocol, and plans for the next revisions | [docs/notes.md](docs/notes.md) |
 
 ## Getting started
@@ -106,6 +108,9 @@ cd firmware/esp32/host && make test && make e2e   # Bluetooth bridge, and app â†
 ```
 ```bash
 cd app && flutter test
+```
+```bash
+cd server && python -m pytest tests     # song-preset server (fake Claude client, no database)
 ```
 
 `make render` in `firmware/daisy/host` renders every factory preset to a WAV file, so you can hear the DSP without a board.
