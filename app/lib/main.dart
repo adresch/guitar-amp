@@ -9,6 +9,7 @@ import 'ui/screens/connect_screen.dart';
 import 'ui/screens/device_screen.dart';
 import 'ui/screens/library_screen.dart';
 import 'ui/screens/presets_screen.dart';
+import 'ui/screens/songs_screen.dart';
 import 'ui/screens/tuner_screen.dart';
 
 Future<void> main() async {
@@ -68,6 +69,7 @@ class _HomeShellState extends State<HomeShell> {
       PresetsScreen(onOpened: () => setState(() => tab = 1)),
       const AmpScreen(),
       const TunerScreen(),
+      SongsScreen(onLoaded: () => setState(() => tab = 1)),
       const LibraryScreen(),
       DeviceScreen(onDisconnect: () {
         AutoConnect.instance.pause();   // the user chose to leave: don't connect straight back
@@ -86,6 +88,7 @@ class _HomeShellState extends State<HomeShell> {
           NavigationDestination(icon: Icon(Icons.list), label: 'Presets'),
           NavigationDestination(icon: Icon(Icons.tune), label: 'Amp'),
           NavigationDestination(icon: Icon(Icons.music_note_outlined), label: 'Tuner'),
+          NavigationDestination(icon: Icon(Icons.auto_awesome_outlined), label: 'Songs'),
           NavigationDestination(icon: Icon(Icons.library_music_outlined), label: 'Library'),
           NavigationDestination(icon: Icon(Icons.settings_outlined), label: 'Device'),
         ],
@@ -96,7 +99,7 @@ class _HomeShellState extends State<HomeShell> {
   /// Computer layout: a navigation rail on the left. "Presets" and "Amp" become one page, with the
   /// preset list as a fixed column next to the amp; the other pages are capped in width and centred.
   Widget _wide(BuildContext context, AmpClient c, List<Widget> pages) {
-    final rail = tab == 0 ? 0 : tab - 1;   // rail: 0 Amp (with presets), 1 Tuner, 2 Library, 3 Device
+    final rail = tab == 0 ? 0 : tab - 1;   // rail: 0 Amp (with presets), 1 Tuner, 2 Songs, 3 Library, 4 Device
     final extended = MediaQuery.sizeOf(context).width >= 1280;
     final Widget body = rail == 0
         ? Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -123,6 +126,7 @@ class _HomeShellState extends State<HomeShell> {
             destinations: const [
               NavigationRailDestination(icon: Icon(Icons.tune), label: Text('Amp & presets')),
               NavigationRailDestination(icon: Icon(Icons.music_note_outlined), label: Text('Tuner')),
+              NavigationRailDestination(icon: Icon(Icons.auto_awesome_outlined), label: Text('Songs')),
               NavigationRailDestination(icon: Icon(Icons.library_music_outlined), label: Text('Library')),
               NavigationRailDestination(icon: Icon(Icons.settings_outlined), label: Text('Device')),
             ],

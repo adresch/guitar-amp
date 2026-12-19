@@ -326,6 +326,17 @@ class AmpClient extends ChangeNotifier {
         await refreshPresetList();
       });
 
+  /// Stores a whole preset (e.g. from the song library) in slot [i] and plays it. The amp checks the
+  /// chain limits and refuses it (CPU_LIMIT / BAD_ARG) without changing anything if it doesn't fit.
+  Future<void> writePreset(int i, Preset p) => _guard(() async {
+        _flushParams();
+        await request(Msg.savePreset, [i, 1, ...p.encode()], timeout: const Duration(seconds: 3));
+        await request(Msg.loadPreset, [i]);
+        current = i;
+        await refreshPresetList();
+        await refreshEdit();
+      });
+
   Future<void> revert() => loadPreset(current);
 
   Future<void> rename(int i, String name) => _guard(() async {
