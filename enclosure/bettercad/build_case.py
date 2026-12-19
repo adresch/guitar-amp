@@ -22,10 +22,10 @@ Z_TOP = Z_CEIL + LID_T
 JACK_Y, JACK_Z = -79.61, Z_PCB + 9.52      # J2 axis
 Z_SPLIT = JACK_Z
 JACK_FRONT = 60.0                          # J2 housing front face (= board edge); its 3/8" thread comes out here
-JACK_WALL, JACK_HOLE = 3.0, 11.0           # wall clamped between housing and nut; the nut's 15.6 mm collar hides the hole
-# The hole sits 1 mm below the nominal axis: on Proto 1 the bushing landed in the bottom's half-hole about 1 mm
-# before the board reached the floor posts. The split stays at JACK_Z (the slot is still 10.8 mm wide there).
-JACK_HOLE_Z = JACK_Z - 1.0
+# wall clamped between housing and nut; the nut's 15.6 mm collar hides the hole. 13 mm (was 11): on Proto 1 the
+# lid's half-hole came down on the bushing about 1 mm before the lid pillars reached the board, so the hole reaches
+# 1 mm higher; kept centred on the axis, so the bottom's half gets 1 mm more room as well.
+JACK_WALL, JACK_HOLE = 3.0, 13.0
 PHONES_X, PHONES_Z, PHONES_D = 132.0, Z_PCB + 4.09, 6.0   # J3 nose, front at Y = -47.7
 USBC_Y, USBC_Z = -96.45, Z_PCB + 3.22
 DAISY_USB_Y, DAISY_USB_Z = -80.9, 22.1
@@ -59,7 +59,7 @@ c("extrude", sketch="sketch2", distance=Z_CEIL - FLOOR, operation="cut", targets
 
 # ---- openings through the walls ----
 # J2: hole for the threaded bushing; the nut goes on outside. The split runs through its axis.
-c("add_shape", kind="cylinder", size={"x": JACK_HOLE, "z": 6}, position={"x": IX0 - WL - 2, "y": JACK_Y, "z": JACK_HOLE_Z},
+c("add_shape", kind="cylinder", size={"x": JACK_HOLE, "z": 6}, position={"x": IX0 - WL - 2, "y": JACK_Y, "z": JACK_Z},
   rotation={"y": 90}, id="jackHole", hole=True, name="Guitar jack hole")
 # J3: nose hole, opened up to the split so the nose drops in; the lid fills the slot back down
 c("add_shape", kind="cylinder", size={"x": PHONES_D + 0.6, "z": 6}, position={"x": PHONES_X, "y": IY1 - 1, "z": PHONES_Z},
