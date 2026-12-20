@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../protocol/protocol.dart';
 import '../common.dart';
+import '../preset_share_ui.dart';
 import '../skins.dart';
 import 'amp_screen.dart';
 
@@ -34,6 +35,7 @@ class _PresetsScreenState extends State<PresetsScreen> {
         child: Row(children: [
           const Text('Presets', style: TextStyle(fontSize: 30, fontWeight: FontWeight.w600)),
           const Spacer(),
+          IconButton(tooltip: 'Import a preset', onPressed: () => importPreset(context, onLoaded: widget.onOpened), icon: const Icon(Icons.download_outlined)),
           if (c.dirty)
             FilledButton.icon(
               style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: Colors.black),
@@ -119,6 +121,7 @@ class _PresetsScreenState extends State<PresetsScreen> {
       backgroundColor: Palette.card,
       builder: (ctx) => SafeArea(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
+          ListTile(leading: const Icon(Icons.ios_share), title: const Text('Share'), onTap: () => Navigator.pop(ctx, 'share')),
           ListTile(leading: const Icon(Icons.edit_outlined), title: const Text('Rename'), onTap: () => Navigator.pop(ctx, 'rename')),
           if (i > 0) ListTile(leading: const Icon(Icons.arrow_upward), title: const Text('Move up'), onTap: () => Navigator.pop(ctx, 'up')),
           if (i < presetCount - 1)
@@ -127,6 +130,7 @@ class _PresetsScreenState extends State<PresetsScreen> {
       ),
     );
     if (!context.mounted || action == null) return;
+    if (action == 'share') return sharePresetSlot(context, i);
     if (action == 'up') return runAction(context, () => c.movePreset(i, i - 1));
     if (action == 'down') return runAction(context, () => c.movePreset(i, i + 1));
     final ctl = TextEditingController(text: c.presets[i]?.name);

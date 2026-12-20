@@ -255,6 +255,15 @@ class AmpClient extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// A stored preset as it is on the amp, without loading it (the edit buffer stays as it is).
+  Future<Preset> readPreset(int i) async {
+    final r = (await request(Msg.getPreset, [i])).reader;
+    r.u8(); // index
+    r.u8(); // dirty
+    r.u8(); // missing files
+    return Preset.decode(r);
+  }
+
   Future<void> refreshGlobals() async {
     final f = await request(Msg.getGlobals, []);
     final r = f.reader;

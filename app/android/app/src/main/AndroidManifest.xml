@@ -7,6 +7,8 @@
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="30" />
     <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
+    <!-- The song presets server on the LAN (Songs tab). Debug builds get this from the debug manifest, release builds don't. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:label="Pocket amp"
         android:name="${applicationName}"

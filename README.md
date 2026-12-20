@@ -22,6 +22,7 @@ Everything is in this repository: the circuit boards (KiCad), the 3D-printed cas
 - **Low latency**: 48 kHz audio with 1 ms buffers.
 - **The app** (Flutter) runs on iOS, Android, macOS, and in Chrome or Edge. It connects over Bluetooth LE or USB, and reconnects to your amp automatically if you want it to. Try it with no hardware: the built-in demo amp runs the real protocol.
 - **Song presets (optional, self-hosted)**: type a song and Claude builds a preset that sounds like it, saved in a preset library on your own server. See [server/](server/).
+- **Share presets**: a QR code, a short code to paste in any message (`pamp1:…`) or a `.pamp` file. Import from the Presets list. Files uploaded to your amp (custom IRs, captures) stay behind.
 - **Firmware updates from the app or from a computer**, over USB or Bluetooth, for both chips. A failed update rolls back by itself.
 
 ## How it works

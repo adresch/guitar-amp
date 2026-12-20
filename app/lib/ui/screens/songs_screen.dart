@@ -7,7 +7,9 @@ import '../../client/amp_client.dart';
 import '../../cloud/cloud_api.dart';
 import '../../cloud/preset_json.dart';
 import '../../protocol/protocol.dart';
+import '../../share/preset_share.dart';
 import '../common.dart';
+import '../preset_share_ui.dart';
 import '../skins.dart';
 import 'amp_screen.dart' show SkinThumb;
 
@@ -314,6 +316,8 @@ class _SongsScreenState extends State<SongsScreen> {
     switch (action) {
       case 'load':
         await _sendToAmp(e);
+      case 'share':
+        await showShareSheet(context, exportJson(e.preset, c, song: e.song, artist: e.artist));
       case 'favorite':
         await runAction(context, () async {
           await api.update(e.id, {'favorite': !e.favorite});
@@ -358,57 +362,7 @@ class _SongsScreenState extends State<SongsScreen> {
   }
 
   Future<void> _sendToAmp(LibraryEntry e) async {
-    final c = AmpScope.of(context);
-    final conv = presetFromJson(e.preset, c);
-    if (conv.preset.slots.every((s) => s.isEmpty)) {
-      _snack('This amp has none of the preset\'s blocks.');
-      return;
-    }
-    // Default to the first empty ("Init") slot, else the current one.
-    var target = List.generate(presetCount, (i) => i).firstWhere((i) => c.presets[i]?.name == 'Init', orElse: () => c.current);
-    final slot = await showDialog<int>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setState) => AlertDialog(
-          title: Text('Load “${conv.preset.name}”'),
-          content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            DropdownButtonFormField<int>(
-              initialValue: target,
-              isExpanded: true,
-              decoration: const InputDecoration(labelText: 'Into preset slot'),
-              items: [
-                for (var i = 0; i < presetCount; i++)
-                  DropdownMenuItem(value: i, child: Text('${presetNumber(i)}  ${c.presets[i]?.name ?? ''}', overflow: TextOverflow.ellipsis)),
-              ],
-              onChanged: (v) => setState(() => target = v ?? target),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              [
-                if (c.presets[target]?.name != 'Init') 'This replaces “${c.presets[target]?.name}” on the amp.',
-                if (c.dirty) 'Unsaved edits to the current sound are lost.',
-              ].join(' '),
-              style: const TextStyle(color: Palette.muted, fontSize: 13),
-            ),
-          ]),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
-            FilledButton(onPressed: () => Navigator.pop(ctx, target), child: const Text('Load')),
-          ],
-        ),
-      ),
-    );
-    if (slot == null || !mounted) return;
-    var ok = false;
-    await runAction(context, () async {
-      await c.writePreset(slot, conv.preset);
-      ok = true;
-    });
-    if (!ok || !mounted) return;
-    _snack(conv.skipped.isEmpty
-        ? '“${conv.preset.name}” is on preset ${presetNumber(slot)}'
-        : 'Loaded on ${presetNumber(slot)} without: ${conv.skipped.join(', ')} (not on this amp)');
-    widget.onLoaded?.call();
+    if (await loadPresetIntoAmp(context, presetFromJson(e.preset, AmpScope.of(context)))) widget.onLoaded?.call();
   }
 
   Future<void> _saveCurrent(BuildContext context) async {
@@ -574,6 +528,7 @@ class _Details extends StatelessWidget {
           child: OutlinedButton.icon(onPressed: () => Navigator.pop(context, 'rename'), icon: const Icon(Icons.edit_outlined), label: const Text('Rename')),
         ),
         const SizedBox(width: 8),
+        IconButton(tooltip: 'Share', onPressed: () => Navigator.pop(context, 'share'), icon: const Icon(Icons.ios_share)),
         IconButton(tooltip: 'Delete', onPressed: () => Navigator.pop(context, 'delete'), icon: const Icon(Icons.delete_outline)),
       ]),
     ]);

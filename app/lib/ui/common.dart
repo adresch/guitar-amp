@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../client/amp_client.dart';
 import '../protocol/protocol.dart';
 import 'knob.dart';
+import 'preset_share_ui.dart';
 import 'skins.dart';
 
 /// Windows at least this wide (a computer, a tablet in landscape) get the desktop layout:
@@ -95,6 +96,14 @@ class PresetHeader extends StatelessWidget {
           Text(
             c.status.hasBattery ? '${c.status.batteryPct}%' : 'USB powered',
             style: const TextStyle(color: Palette.muted, fontSize: 12),
+          ),
+          IconButton(
+            tooltip: 'Share this sound',
+            visualDensity: VisualDensity.compact,
+            iconSize: 18,
+            color: Palette.muted,
+            onPressed: c.edit == null ? null : () => shareCurrentSound(context),
+            icon: const Icon(Icons.ios_share),
           ),
         ]),
       ),
