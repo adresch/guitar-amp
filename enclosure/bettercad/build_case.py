@@ -193,12 +193,23 @@ c("add_sketch", plane="XY", offset=FLOOR_Z + 1.6, name="Knob well", shapes=[hull
 c("extrude", sketch="sketch5", distance=Z_TOP + 1 - (FLOOR_Z + 1.6), operation="cut", targets=["lid"], name="Knob well")
 KNOB_TOP = (POT[0], POT[1])
 
+# button guide tubes: on Proto 1 the plungers, guided only by the 2 mm lid, tipped and jammed. Each now slides in a
+# tube hanging 7.5 mm under the lid: 9.5 mm of guide at 0.2 mm a side, so it can tip ~2 degrees at most. The lid
+# prints top-face-down, so the tubes print straight up from it.
+PLUNGER_D, BTN_BORE, TUBE_WALL, TUBE_BOTTOM = 4.8, 5.2, 1.2, Z_CEIL - 7.5
+tools = []
+for i, (bx, by) in enumerate(BUTTONS, 1):
+    c("add_shape", kind="cylinder", size={"x": BTN_BORE + 2 * TUBE_WALL, "z": Z_CEIL + 0.5 - TUBE_BOTTOM}, position={"x": bx, "y": by, "z": TUBE_BOTTOM},
+      id=f"btnTube{i}", name=f"Button guide tube {i}")
+    tools.append({"body": f"btnTube{i}", "op": "join"})
+c("combine_bodies", target="lid", tools=tools, name="Button guide tubes")
+
 tools = []
 c("add_shape", kind="cylinder", size={"x": 7.2, "z": 8}, position={"x": POT[0], "y": POT[1], "z": Z_PCB + 9}, id="potHole", hole=True, name="Pot shaft hole")
 c("add_shape", kind="cylinder", size={"x": 5.4, "z": 30}, position={"x": LED[0], "y": LED[1], "z": Z_PCB}, id="ledHole", hole=True, name="LED hole")
 tools += [{"body": "potHole", "op": "cut"}, {"body": "ledHole", "op": "cut"}]
 for i, (bx, by) in enumerate(BUTTONS, 1):
-    c("add_shape", kind="cylinder", size={"x": 5.4, "z": 30}, position={"x": bx, "y": by, "z": Z_PCB}, id=f"btnHole{i}", hole=True, name=f"Button hole {i}")
+    c("add_shape", kind="cylinder", size={"x": BTN_BORE, "z": 30}, position={"x": bx, "y": by, "z": Z_PCB}, id=f"btnHole{i}", hole=True, name=f"Button hole {i}")
     tools.append({"body": f"btnHole{i}", "op": "cut"})
 for i, (hx, hy) in enumerate(HOLES, 1):
     # M3 heat-set insert (M3 x 5.7, pressed in from below), then room for the end of an M3 x 12 screw
@@ -218,13 +229,17 @@ for body, face, txt, at in [("lid", "-x", "IN", [OX0, -62.0, 22.0]), ("lid", "+y
     c("engrave_text", body=body, face=face, text=txt, height=3.5, depth=0.5, at=at)
 
 # ---- button plungers ----
-tools = []
+# A 4.8 mm rod from the switch to 1.2 mm above the lid, with a 7 mm flange 0.4 mm under its guide tube so it can't
+# fall out of the top: drop each one into its tube from inside before closing the case. A 45-degree cone under the
+# flange lets it print upright without supports.
 for i, (bx, by) in enumerate(BUTTONS, 1):
     z0 = Z_PCB + 5.8 + 0.2
-    c("add_shape", kind="cylinder", size={"x": 4.8, "z": Z_TOP + 1.2 - z0}, position={"x": bx, "y": by, "z": z0}, id=f"plunger{i}", name=f"Plunger {i}", colour="#e0702a")
-    c("add_shape", kind="cylinder", size={"x": 7.0, "z": 0.8}, position={"x": bx, "y": by, "z": Z_CEIL - 2.6}, id=f"flange{i}", name=f"Plunger {i} flange")
-    c("add_shape", kind="cone", size={"x": 7.0, "z": 2.5}, position={"x": bx, "y": by, "z": Z_CEIL - 1.8}, id=f"cone{i}", name=f"Plunger {i} taper")
+    fz = TUBE_BOTTOM - 0.4 - 0.8           # flange bottom
+    c("add_shape", kind="cylinder", size={"x": PLUNGER_D, "z": Z_TOP + 1.2 - z0}, position={"x": bx, "y": by, "z": z0}, id=f"plunger{i}", name=f"Plunger {i}", colour="#e0702a")
+    c("add_shape", kind="cylinder", size={"x": 7.0, "z": 0.8}, position={"x": bx, "y": by, "z": fz}, id=f"flange{i}", name=f"Plunger {i} flange")
+    c("add_shape", kind="cone", size={"x": 7.0, "z": 3.5}, position={"x": bx, "y": by, "z": fz}, rotation={"x": 180}, id=f"cone{i}", name=f"Plunger {i} flange support")
     c("combine_bodies", target=f"plunger{i}", tools=[{"body": f"flange{i}", "op": "join"}, {"body": f"cone{i}", "op": "join"}], name=f"Plunger {i}")
+    c("chamfer_edges", body=f"plunger{i}", edges=["top"], distance=0.5)
 
 # ---- volume pot extension: a plain 10 mm cylinder pushed onto the pot's 6 mm D-shaft, up to 8 mm above the lid ----
 # The same 10 mm all along (no step), so it is the knob itself, or takes a knob with a 10 mm bore. The pot shaft ends
