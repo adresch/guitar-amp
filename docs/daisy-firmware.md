@@ -12,7 +12,7 @@ The audio and control firmware for the Daisy Seed. It speaks the protocol in [pr
 ## Status
 | | |
 |---|---|
-| **Tested on a computer** | 315 protocol and engine checks pass (`make test`): every message type the app uses, chain limits, saving and reloading through storage, the UART framing, the firmware update (staging, SHA-256, refusing bad images, install) and the tuner (within 1 cent on 65–330 Hz test tones). All six factory presets render with no NaN or runaway feedback, at −13 to −16 dBFS RMS. |
+| **Tested on a computer** | 601 protocol and engine checks pass (`make test`): every message type the app uses, chain limits, saving and reloading through storage, the UART framing, the firmware update (staging, SHA-256, refusing bad images, install) and the tuner (within 1 cent on 65–330 Hz test tones). All 18 named factory presets render with no NaN or runaway feedback (`make render`), at −10 to −17 dBFS RMS (Sunday clean, the quietest, at −22), all peaking below −1.5 dBFS. |
 | **Compiled, not run** | Builds for the STM32H750 with ARM GCC 13.3 and current libDaisy with no warnings from this code: a 131 KB image (run from SRAM through the Daisy bootloader), 108 KB of the 128 KB fast data RAM (DTCM) used, and 8 MB of SDRAM for the effect arenas. It has never run on a Daisy, so the first power-up is still the real test. |
 | **Not listened to** | The amp, cab and effect voicings are designed and measured, not tuned by ear. Expect to adjust them once you hear them through the real input stage. |
 | **Firmware update from the app** | Daisy firmware 0.3 updates itself over Bluetooth or USB (app: Device → Amp firmware → Update…; computer: `amp_usb.py daisy-flash`). Tried on board 1 over USB: 183 KB sent in 5 s, installed in 3 s, back after a restart, both from `amp_usb.py` and from the app's own code (`app/test/usb_amp_test.dart`). How it works and what happens if it fails: [core/fw_update.h](../firmware/daisy/core/fw_update.h). |
@@ -153,7 +153,16 @@ The **Capture** amp block (`amp.capture`, `0x0305`) runs a [Neural Amp Modeler](
 | 07 | Boulevard | Gate → Clean boost → Albion JTM → Cab (4x12) |
 | 08 | Boulevard intro | Same as 07, band-limited to 300 Hz – 3 kHz, plus Tremolo |
 | 09 | Bass DI | Squeeze → Titan 300B → Cab (8x10 bass, low cut 30 Hz) |
-| 10–64 | Init | Ranchero 57 → Cab |
+| 10 | Fuzz and chime | Gate → Hornet Fuzz → Regent 30 → Cab (2x12 alnico) → Spring |
+| 11 | Funk wah | Squeeze → Wah (Auto) → Bluebird 65 (Bright) → Cab (2x10 open) → Plate |
+| 12 | Cocked wah lead | Gate → Wah (Fixed) → Sovereign 83 → Cab (4x12) → Digital delay → Hall |
+| 13 | Garage grind | Gate → Grinder DS → Bluebird 65 → Cab (2x12 alnico) → Spring (off) |
+| 14 | Phased plexi | Gate → Phaser → Albion JTM → Cab (4x12) → Plate |
+| 15 | Jet flanger | Gate → Flanger → Sovereign 83 → Cab (4x12) → Digital delay (off) |
+| 16 | Fuzz wall | Gate → Hornet Fuzz → Bluebird 65 → Cab (2x10 open) → Tape echo → Hall |
+| 17 | Bass grind | Squeeze → Grinder DS → Titan 300B → Cab (8x10 bass, low cut 30 Hz) |
+| 18 | Swirl blues | Squeeze → Phaser → Ranchero 57 → Cab (4x10 tweed) → Spring |
+| 19–64 | Init | Ranchero 57 → Cab |
 
 ## Block catalog
 This is what the app receives through `GET_CATALOG`. It was generated from [catalog.cpp](../firmware/daisy/core/catalog.cpp). Parameter indexes are what `SET_PARAM` uses. CPU figures were measured on the Daisy (see above), except those marked *est.*: the five newer amps, estimated from the amps with the same number of gain stages, and the five newer pedals, estimated from similar blocks. They will be replaced once measured on the board. The Cab's is with an IR.

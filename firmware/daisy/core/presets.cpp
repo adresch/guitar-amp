@@ -66,7 +66,8 @@ void MakeInitPreset(pa_preset_t& p)
     SetSlotBlock(p, 1, kCab);
 }
 
-// Factory presets: the six shown in the app mockups, two for "Boulevard", one for bass, the rest Init.
+// Factory presets: the six shown in the app mockups, two for "Boulevard", one for bass, eight for the
+// pedals (10-17), the rest Init.
 void MakeFactoryBank(pa_preset_t bank[PA_PRESET_COUNT])
 {
     for (unsigned i = 0; i < PA_PRESET_COUNT; i++) MakeInitPreset(bank[i]);
@@ -138,6 +139,84 @@ void MakeFactoryBank(pa_preset_t bank[PA_PRESET_COUNT])
     SetSlotBlock(*p, 1, kTitan);
     SetSlotBlock(*p, 2, kCab); SetSlotParam(*p, 2, "cab", 6); SetSlotParam(*p, 2, "low_cut", 30);
     SetSlotParam(*p, 2, "high_cut", 5000);
+
+    // ---- pedals (level_db set by rendering each against the presets above, see host/render.cpp)
+    // Fuzz into a chimey class-A amp just breaking up.
+    p = &bank[9]; Header(*p, "Fuzz and chime"); p->level_db = -2.f;
+    SetSlotBlock(*p, 0, kGate); SetSlotParam(*p, 0, "threshold", -62);
+    SetSlotBlock(*p, 1, kFuzz); SetSlotParam(*p, 1, "fuzz", 8); SetSlotParam(*p, 1, "tone", 6);
+    SetSlotBlock(*p, 2, kRegent); SetSlotParam(*p, 2, "volume", 4); SetSlotParam(*p, 2, "cut", 3);
+    SetSlotBlock(*p, 3, kCab); SetSlotParam(*p, 3, "cab", 1);
+    SetSlotBlock(*p, 4, kSpring); SetSlotParam(*p, 4, "mix", 20);
+
+    // Picking-controlled wah into a sparkling clean amp.
+    p = &bank[10]; Header(*p, "Funk wah");
+    SetSlotBlock(*p, 0, kSqueeze); SetSlotParam(*p, 0, "sustain", 5); SetSlotParam(*p, 0, "attack", 5);
+    SetSlotBlock(*p, 1, kWah); SetSlotParam(*p, 1, "mode", 0); SetSlotParam(*p, 1, "position", 1.5f);
+    SetSlotParam(*p, 1, "sensitivity", 7); SetSlotParam(*p, 1, "resonance", 6);
+    SetSlotBlock(*p, 2, kBluebird); SetSlotParam(*p, 2, "volume", 4); SetSlotParam(*p, 2, "bright", 1);
+    SetSlotBlock(*p, 3, kCab); SetSlotParam(*p, 3, "cab", 5);
+    SetSlotBlock(*p, 4, kPlate); SetSlotParam(*p, 4, "mix", 12);
+
+    // A parked wah in front of a British crunch amp: a vocal, nasal lead.
+    p = &bank[11]; Header(*p, "Cocked wah lead");
+    SetSlotBlock(*p, 0, kGate); SetSlotParam(*p, 0, "threshold", -62);
+    SetSlotBlock(*p, 1, kWah); SetSlotParam(*p, 1, "mode", 1); SetSlotParam(*p, 1, "position", 6);
+    SetSlotParam(*p, 1, "resonance", 6);
+    SetSlotBlock(*p, 2, kSovereign); SetSlotParam(*p, 2, "gain", 7); SetSlotParam(*p, 2, "middle", 6);
+    SetSlotBlock(*p, 3, kCab); SetSlotParam(*p, 3, "cab", 2);
+    SetSlotBlock(*p, 4, kDigitalDelay); SetSlotParam(*p, 4, "time", 420); SetSlotParam(*p, 4, "mix", 18);
+    SetSlotBlock(*p, 5, kHall); SetSlotParam(*p, 5, "mix", 15);
+
+    // Op-amp distortion doing all the work into a clean amp.
+    p = &bank[12]; Header(*p, "Garage grind"); p->level_db = -1.5f;
+    SetSlotBlock(*p, 0, kGate); SetSlotParam(*p, 0, "threshold", -60);
+    SetSlotBlock(*p, 1, kDistortion); SetSlotParam(*p, 1, "distortion", 7); SetSlotParam(*p, 1, "filter", 5);
+    SetSlotBlock(*p, 2, kBluebird); SetSlotParam(*p, 2, "volume", 3);
+    SetSlotBlock(*p, 3, kCab); SetSlotParam(*p, 3, "cab", 1);
+    SetSlotBlock(*p, 4, kSpring, false);
+
+    // Slow phaser in front of a cranked plexi.
+    p = &bank[13]; Header(*p, "Phased plexi");
+    SetSlotBlock(*p, 0, kGate); SetSlotParam(*p, 0, "threshold", -64);
+    SetSlotBlock(*p, 1, kPhaser); SetSlotParam(*p, 1, "rate", 0.4f); SetSlotParam(*p, 1, "feedback", 30);
+    SetSlotBlock(*p, 2, kAlbion); SetSlotParam(*p, 2, "drive", 6.5f);
+    SetSlotBlock(*p, 3, kCab); SetSlotParam(*p, 3, "cab", 2);
+    SetSlotBlock(*p, 4, kPlate); SetSlotParam(*p, 4, "mix", 15);
+
+    // Slow, deep flanger with lots of feedback into crunch: the jet-plane sweep.
+    p = &bank[14]; Header(*p, "Jet flanger");
+    SetSlotBlock(*p, 0, kGate); SetSlotParam(*p, 0, "threshold", -62);
+    SetSlotBlock(*p, 1, kFlanger); SetSlotParam(*p, 1, "rate", 0.15f); SetSlotParam(*p, 1, "depth", 80);
+    SetSlotParam(*p, 1, "manual", 3); SetSlotParam(*p, 1, "feedback", 70);
+    SetSlotBlock(*p, 2, kSovereign); SetSlotParam(*p, 2, "gain", 6.5f);
+    SetSlotBlock(*p, 3, kCab); SetSlotParam(*p, 3, "cab", 2);
+    SetSlotBlock(*p, 4, kDigitalDelay, false);
+
+    // Fuzz into a clean amp, washed in tape echo and a long hall.
+    p = &bank[15]; Header(*p, "Fuzz wall"); p->level_db = -6.f;
+    SetSlotBlock(*p, 0, kGate); SetSlotParam(*p, 0, "threshold", -64);
+    SetSlotBlock(*p, 1, kFuzz); SetSlotParam(*p, 1, "fuzz", 9); SetSlotParam(*p, 1, "tone", 4);
+    SetSlotBlock(*p, 2, kBluebird); SetSlotParam(*p, 2, "volume", 5);
+    SetSlotBlock(*p, 3, kCab); SetSlotParam(*p, 3, "cab", 5);
+    SetSlotBlock(*p, 4, kTapeEcho); SetSlotParam(*p, 4, "mix", 25); SetSlotParam(*p, 4, "repeats", 45);
+    SetSlotBlock(*p, 5, kHall); SetSlotParam(*p, 5, "decay", 8); SetSlotParam(*p, 5, "mix", 45);
+
+    // For a bass guitar: the distortion pedal growling into the bass amp.
+    p = &bank[16]; Header(*p, "Bass grind");
+    SetSlotBlock(*p, 0, kSqueeze); SetSlotParam(*p, 0, "sustain", 4); SetSlotParam(*p, 0, "attack", 15);
+    SetSlotBlock(*p, 1, kDistortion); SetSlotParam(*p, 1, "distortion", 3); SetSlotParam(*p, 1, "filter", 2);
+    SetSlotBlock(*p, 2, kTitan); SetSlotParam(*p, 2, "gain", 5);
+    SetSlotBlock(*p, 3, kCab); SetSlotParam(*p, 3, "cab", 6); SetSlotParam(*p, 3, "low_cut", 30);
+    SetSlotParam(*p, 3, "high_cut", 5000);
+
+    // Phaser and spring reverb on a tweed-style amp at the edge of breakup.
+    p = &bank[17]; Header(*p, "Swirl blues"); p->level_db = -1.f;
+    SetSlotBlock(*p, 0, kSqueeze); SetSlotParam(*p, 0, "sustain", 3);
+    SetSlotBlock(*p, 1, kPhaser); SetSlotParam(*p, 1, "rate", 0.8f); SetSlotParam(*p, 1, "depth", 60); SetSlotParam(*p, 1, "mix", 40);
+    SetSlotBlock(*p, 2, kRanchero); SetSlotParam(*p, 2, "volume", 5);
+    SetSlotBlock(*p, 3, kCab); SetSlotParam(*p, 3, "cab", 3);
+    SetSlotBlock(*p, 4, kSpring); SetSlotParam(*p, 4, "mix", 25);
 }
 
 bool IsInitPreset(const pa_preset_t& p)

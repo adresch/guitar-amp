@@ -111,7 +111,8 @@ int main(int argc, char** argv)
     WriteWav(dir + "/00_dry_input.wav", dry, dry);
     int bad = 0;
     printf("%-18s %8s %8s %10s\n", "preset", "peak dB", "rms dB", "x realtime");
-    for (int p = 0; p < 6; p++) {
+    for (int p = 0; p < int(PA_PRESET_COUNT); p++) {
+        if (strcmp(e.Stored(p).name, "Init") == 0) continue;   // render the named factory presets
         e.LoadPreset(p);
         std::vector<float> L(in.size()), R(in.size());
         auto t0 = std::chrono::steady_clock::now();
