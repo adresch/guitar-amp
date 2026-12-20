@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../protocol/protocol.dart';
 import 'cloud_api.dart';
 
 /// A preset to add to the library.
@@ -38,7 +39,9 @@ class NewEntry {
 abstract class PresetLibrary {
   /// Where the presets live, for the screen ("on this device", "on the server").
   String get where;
-  Future<List<LibraryEntry>> list({String query = '', bool favorites = false});
+  /// [query] matches the name, song, artist, notes and tips, and the name of any block in the chain
+  /// (amps, pedals, cabs). [catalog] names the blocks; the server uses its own.
+  Future<List<LibraryEntry>> list({String query = '', bool favorites = false, List<BlockDesc> catalog = const []});
   Future<LibraryEntry> add(NewEntry e);
   /// [changes] may hold name, song, artist, notes, tips, favorite and preset.
   Future<LibraryEntry> update(int id, Map<String, dynamic> changes);
@@ -51,7 +54,8 @@ class ServerLibrary implements PresetLibrary {
   @override
   String get where => 'on the server';
   @override
-  Future<List<LibraryEntry>> list({String query = '', bool favorites = false}) => api.list(query: query, favorites: favorites);
+  Future<List<LibraryEntry>> list({String query = '', bool favorites = false, List<BlockDesc> catalog = const []}) =>
+      api.list(query: query, favorites: favorites);
   @override
   Future<LibraryEntry> add(NewEntry e) => api.add(e.toJson());
   @override
@@ -83,13 +87,19 @@ class DeviceLibrary implements PresetLibrary {
       (await SharedPreferences.getInstance()).setString(_kEntries, jsonEncode(rows));
 
   @override
-  Future<List<LibraryEntry>> list({String query = '', bool favorites = false}) async {
-    final q = query.toLowerCase();
+  Future<List<LibraryEntry>> list({String query = '', bool favorites = false, List<BlockDesc> catalog = const []}) async {
+    final q = query.trim().toLowerCase();
+    final blocks = {
+      for (final b in catalog)
+        if (q.isNotEmpty && (b.name.toLowerCase().contains(q) || b.key.toLowerCase().contains(q))) b.key,
+    };
+    bool usesBlock(Map<String, dynamic> r) =>
+        ((r['preset'] as Map?)?['slots'] as List? ?? const []).whereType<Map>().any((s) => blocks.contains(s['block']));
     final rows = await _read();
     return [
       for (final r in rows.reversed)
         if ((!favorites || r['favorite'] == true) &&
-            (q.isEmpty || '${r['name']} ${r['song']} ${r['artist']}'.toLowerCase().contains(q)))
+            (q.isEmpty || '${r['name']} ${r['song']} ${r['artist']} ${r['notes']} ${r['tips']}'.toLowerCase().contains(q) || usesBlock(r)))
           LibraryEntry.fromJson(r),
     ];
   }

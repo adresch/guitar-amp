@@ -134,7 +134,8 @@ def create_app(library=None) -> FastAPI:
 
     @app.get("/api/presets", dependencies=[Depends(auth)])
     def list_presets(q: str = "", favorites: bool = False):
-        return [out(r) for r in lib().list(q.strip(), favorites)]
+        q = q.strip()
+        return [out(r) for r in lib().list(q, favorites, blocks=catalog.blocks_matching(q) if q else None)]
 
     @app.get("/api/presets/{pid}", dependencies=[Depends(auth)])
     def get_preset(pid: int):

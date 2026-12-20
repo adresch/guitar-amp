@@ -20,9 +20,12 @@ class MemoryLibrary:
     def close(self): ...
     def ping(self): return True
 
-    def list(self, q="", favorites=False, limit=200):
-        rows = [r for r in self.rows.values() if (not q or q.lower() in (r["name"] + r["song"] + r["artist"]).lower())
-                and (not favorites or r["favorite"])]
+    def list(self, q="", favorites=False, limit=200, blocks=None):
+        def hit(r):
+            text = " ".join([r["name"], r["song"], r["artist"], r["notes"], r["tips"]]).lower()
+            used = {s["block"] for s in r["preset"]["slots"]}
+            return q.lower() in text or bool(used & set(blocks or ()))
+        rows = [r for r in self.rows.values() if (not q or hit(r)) and (not favorites or r["favorite"])]
         return sorted(rows, key=lambda r: -r["id"])
 
     def get(self, pid): return self.rows.get(pid)
@@ -119,6 +122,10 @@ def test_api_library(api):
     assert entry["preset"]["slots"][1]["params"]["tone"] == 7      # Claude's list form, stored as a dict
     assert [e["name"] for e in api.get("/api/presets").json()] == ["Sultans of Swing"]
     assert api.get("/api/presets?q=dire").json()[0]["id"] == 1
+    assert len(api.get("/api/presets?q=fender-style").json()) == 1           # in the notes
+    assert len(api.get("/api/presets?q=RANCHERO").json()) == 1               # the amp's name
+    assert len(api.get("/api/presets?q=plate").json()) == 1                  # any block, bypassed or not
+    assert api.get("/api/presets?q=velvet").json() == []
     assert api.patch("/api/presets/1", json={"favorite": True}).json()["favorite"] is True
     assert api.delete("/api/presets/1").status_code == 204
     assert api.get("/api/presets/1").status_code == 404

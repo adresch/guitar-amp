@@ -74,6 +74,11 @@ class Catalog:
                 for p in b["params"])
             self.blocks[b["key"]] = Block(b["typeId"], b["key"], b["name"], b["cpuCost"], params)
 
+    def blocks_matching(self, text: str) -> list[str]:
+        """Keys of the blocks whose name (or key) contains [text], for searching the library by amp or pedal."""
+        t = text.strip().lower()
+        return [b.key for b in self.blocks.values() if t and (t in b.name.lower() or t in b.key.lower())]
+
     @classmethod
     def load(cls) -> "Catalog":
         here = Path(__file__).resolve().parent

@@ -56,11 +56,17 @@ class Library:
         except Exception:
             return False
 
-    def list(self, q: str = "", favorites: bool = False, limit: int = 200) -> list[dict]:
+    def list(self, q: str = "", favorites: bool = False, limit: int = 200, blocks: list[str] | None = None) -> list[dict]:
+        """[q] matches the name, song, artist, notes and tips; [blocks] (keys) matches presets that use one of them."""
         where, args = [], []
         if q:
-            where.append("(name ILIKE %s OR song ILIKE %s OR artist ILIKE %s)")
-            args += [f"%{q}%"] * 3
+            text = "name ILIKE %s OR song ILIKE %s OR artist ILIKE %s OR notes ILIKE %s OR tips ILIKE %s"
+            args += [f"%{q}%"] * 5
+            if blocks:
+                text += (" OR EXISTS (SELECT 1 FROM jsonb_array_elements(preset->'slots') s"
+                         " WHERE s->>'block' = ANY(%s))")
+                args.append(list(blocks))
+            where.append(f"({text})")
         if favorites:
             where.append("favorite")
         sql = f"SELECT {COLUMNS} FROM presets"

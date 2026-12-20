@@ -215,6 +215,13 @@ void main() {
     expect(b.id, a.id + 1);
     expect((await lib.list()).map((e) => e.name), ['My tone', 'Sultans of Swing']);
     expect((await lib.list(query: 'dire')).single.id, a.id);
+    expect((await lib.list(query: 'fender-style')), isEmpty, reason: 'no notes given yet');
+    final n = await lib.add(NewEntry(preset: preset, name: 'Notes test', notes: 'Strat into a Fender-style combo.'));
+    expect((await lib.list(query: 'fender-STYLE')).single.id, n.id);
+    expect((await lib.list(query: 'ranchero', catalog: c.catalog)).length, 3, reason: 'every entry uses the Ranchero 57');
+    expect(await lib.list(query: 'velvet', catalog: c.catalog), isEmpty);
+    expect(await lib.list(query: 'ranchero'), isEmpty, reason: 'block names come from the catalog');
+    await lib.delete(n.id);
     expect(a.sources.single.url, 'https://example.com');
     expect(a.generated, isTrue);
     await lib.update(a.id, {'favorite': true, 'name': 'Sultans'});

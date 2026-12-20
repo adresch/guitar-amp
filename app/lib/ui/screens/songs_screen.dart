@@ -53,10 +53,11 @@ class _SongsScreenState extends State<SongsScreen> {
 
   Future<void> _refresh() async {
     if (!mounted) return;
+    final catalog = AmpScope.of(context).catalog;
     setState(() => loading = true);
     try {
       final lib = await activeLibrary();
-      final list = await lib.list(query: query, favorites: favorites);
+      final list = await lib.list(query: query, favorites: favorites, catalog: catalog);
       if (!mounted) return;
       setState(() {
         library = lib;
@@ -278,7 +279,7 @@ class _SongsScreenState extends State<SongsScreen> {
         const SizedBox(height: 10),
         TextField(
           decoration: InputDecoration(
-            hintText: 'Search songs, artists or names',
+            hintText: 'Search songs, artists, notes or amps',
             prefixIcon: const Icon(Icons.search),
             filled: true,
             fillColor: Palette.card,
