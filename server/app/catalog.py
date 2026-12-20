@@ -21,9 +21,6 @@ NAME_MAX = 23             # char[24] with its terminating zero
 TEMPO_MIN, TEMPO_MAX = 30.0, 300.0
 LEVEL_MIN, LEVEL_MAX = -20.0, 6.0
 
-CATEGORIES = {1: "Dynamics", 2: "Drive", 3: "Amp", 4: "Cab", 5: "EQ", 6: "Modulation",
-              7: "Delay", 8: "Reverb", 9: "Utility"}
-UNITS = {0: "", 1: "dB", 2: "ms", 3: "Hz", 4: "%", 5: "note", 6: "choice", 7: "file", 8: "0-10 knob"}
 UNIT_FILE, UNIT_ENUM = 7, 6
 
 
@@ -86,31 +83,6 @@ class Catalog:
             if c and Path(c).is_file():
                 return cls(json.loads(Path(c).read_text(encoding="utf-8")))
         raise FileNotFoundError("firmware_catalog.json not found (set CATALOG_PATH)")
-
-    # ------------------------------------------------------------------ for Claude
-    def generatable(self) -> list[Block]:
-        """Blocks Claude may use: everything that works without a file uploaded to the amp."""
-        return [b for b in self.blocks.values() if not b.needs_file]
-
-    def describe(self) -> str:
-        """The catalog as compact text for the system prompt."""
-        lines = []
-        for cat, cat_name in CATEGORIES.items():
-            blocks = [b for b in self.generatable() if b.category == cat]
-            if not blocks:
-                continue
-            lines.append(f"## {cat_name}")
-            for b in blocks:
-                lines.append(f"- `{b.key}` \"{b.name}\" (cpu {b.cpu})")
-                for p in b.params:
-                    if p.unit == UNIT_FILE:
-                        continue          # file references: the app/user picks files, always leave at default
-                    if p.labels:
-                        rng = "choice: " + ", ".join(f"{i}={l}" for i, l in enumerate(p.labels))
-                    else:
-                        rng = f"{p.min:g}..{p.max:g} {UNITS.get(p.unit, '')}".rstrip()
-                    lines.append(f"    - `{p.key}` {p.name}: {rng}; default {p.default:g}")
-        return "\n".join(lines)
 
     # ------------------------------------------------------------------ validation
     def normalize(self, preset: dict, *, strict: bool) -> tuple[dict, list[str]]:

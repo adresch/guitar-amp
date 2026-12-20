@@ -14,8 +14,7 @@ services:
     volumes:
       - /mnt/user/appdata/pocket-amp/certs:/certs
     environment:
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
-      DATABASE_URL: postgresql://pocketamp:${POSTGRES_PASSWORD}@192.168.1.20:5432/pocketamp
       TLS_HOSTS: 192.168.1.20,tower.local      # every address you'll open the app at
-      CLAUDE_MODEL: claude-opus-5-5
+      # Optional: a shared preset library for all your devices. Leave it out to serve the web app only.
+      DATABASE_URL: postgresql://pocketamp:${POSTGRES_PASSWORD}@192.168.1.20:5432/pocketamp
       # API_TOKEN: pick-a-long-random-string   # optional: require a token for the API

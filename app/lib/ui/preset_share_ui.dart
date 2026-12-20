@@ -10,6 +10,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../cloud/cloud_api.dart';
+import '../cloud/library.dart';
 import '../cloud/preset_json.dart';
 import '../protocol/protocol.dart';
 import '../share/preset_share.dart';
@@ -218,8 +219,6 @@ Future<String?> _openFile(BuildContext context) async {
 
 Future<void> _preview(BuildContext context, Map<String, dynamic> json, VoidCallback? onLoaded) async {
   final c = AmpScope.of(context);
-  final api = CloudApi.instance;
-  await api.load();
   if (!context.mounted) return;
   final conv = presetFromJson(json, c);
   final song = '${json['song'] ?? ''}', artist = '${json['artist'] ?? ''}';
@@ -246,7 +245,7 @@ Future<void> _preview(BuildContext context, Map<String, dynamic> json, VoidCallb
       ]),
       actions: [
         TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
-        if (api.configured) TextButton(onPressed: () => Navigator.pop(ctx, 'library'), child: const Text('Save to library')),
+        TextButton(onPressed: () => Navigator.pop(ctx, 'library'), child: const Text('Save to library')),
         FilledButton(onPressed: chain.isEmpty ? null : () => Navigator.pop(ctx, 'amp'), child: const Text('Load to the amp')),
       ],
     ),
@@ -254,8 +253,15 @@ Future<void> _preview(BuildContext context, Map<String, dynamic> json, VoidCallb
   if (!context.mounted || action == null) return;
   if (action == 'library') {
     await runAction(context, () async {
-      await api.add(preset: json, name: conv.preset.name, song: song, artist: artist);
-      if (context.mounted) _snack(context, 'Saved to the library');
+      final entry = NewEntry(preset: json, name: conv.preset.name, song: song, artist: artist, origin: 'shared');
+      try {
+        final lib = await activeLibrary();
+        await lib.add(entry);
+        if (context.mounted) _snack(context, 'Saved to the Songs library ${lib.where}');
+      } on CloudError {
+        await DeviceLibrary.instance.add(entry);
+        if (context.mounted) _snack(context, 'The server can\'t be reached: saved on this device instead.');
+      }
     });
     return;
   }

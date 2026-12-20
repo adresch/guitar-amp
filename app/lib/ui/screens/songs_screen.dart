@@ -1,11 +1,16 @@
-// Songs: ask Claude (through the Pocket amp server) for a preset that sounds like a song, and keep
-// presets in the server's library to send to the amp later.
+// Songs: ask Claude for a preset that sounds like a song, with your own Claude API key, straight from
+// the app; keep presets in a library on this device, or on your Pocket amp server if it has a database.
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../client/amp_client.dart';
+import '../../cloud/claude_generator.dart';
+import '../../cloud/claude_settings.dart';
 import '../../cloud/cloud_api.dart';
+import '../../cloud/library.dart';
 import '../../cloud/preset_json.dart';
+import '../../cloud/preset_rules.dart';
 import '../../protocol/protocol.dart';
 import '../../share/preset_share.dart';
 import '../common.dart';
@@ -23,18 +28,19 @@ class SongsScreen extends StatefulWidget {
 
 class _SongsScreenState extends State<SongsScreen> {
   final api = CloudApi.instance;
+  final claude = ClaudeSettings.instance;
   final song = TextEditingController(), artist = TextEditingController();
   final guitar = TextEditingController(), wish = TextEditingController();
   bool more = false, generating = false, loading = false, favorites = false;
   String query = '';
-  String? listError;
-  ServerHealth? health;
+  String? listError, serverNote;
+  PresetLibrary library = DeviceLibrary.instance;
   List<LibraryEntry> entries = [];
 
   @override
   void initState() {
     super.initState();
-    api.load().then((_) => _refresh());
+    Future.wait([api.load(), claude.load()]).then((_) => _refresh());
   }
 
   @override
@@ -46,21 +52,28 @@ class _SongsScreenState extends State<SongsScreen> {
   }
 
   Future<void> _refresh() async {
-    if (!api.configured) {
-      if (mounted) setState(() {});
-      return;
-    }
+    if (!mounted) return;
     setState(() => loading = true);
     try {
-      health ??= await api.health();
-      final list = await api.list(query: query, favorites: favorites);
+      final lib = await activeLibrary();
+      final list = await lib.list(query: query, favorites: favorites);
       if (!mounted) return;
       setState(() {
+        library = lib;
         entries = list;
         listError = null;
+        serverNote = api.configured && api.explicit && lib is DeviceLibrary
+            ? 'Your server has no database, so presets are kept on this device.'
+            : null;
       });
     } catch (e) {
-      if (mounted) setState(() => listError = e.toString());
+      if (mounted) {
+        setState(() {
+          entries = [];
+          library = ServerLibrary(api);
+          listError = '$e. Check the address in the settings, or clear it to keep presets on this device.';
+        });
+      }
     } finally {
       if (mounted) setState(() => loading = false);
     }
@@ -72,21 +85,48 @@ class _SongsScreenState extends State<SongsScreen> {
       ..showSnackBar(SnackBar(content: Text(text), behavior: SnackBarBehavior.floating));
   }
 
+  /// Adds to the library in use; if the server can't be reached, keeps the preset on this device
+  /// rather than losing it.
+  Future<LibraryEntry> _addToLibrary(NewEntry e) async {
+    try {
+      return await (await activeLibrary()).add(e);
+    } on CloudError {
+      final saved = await DeviceLibrary.instance.add(e);
+      if (mounted) _snack('The server can\'t be reached: saved on this device instead.');
+      return saved;
+    }
+  }
+
   Future<void> _generate() async {
     if (song.text.trim().isEmpty || generating) return;
+    if (!claude.configured) return _settings(context);
     FocusScope.of(context).unfocus();
+    final c = AmpScope.of(context);
     setState(() => generating = true);
+    final gen = ClaudeGenerator(apiKey: claude.apiKey, model: claude.model, catalog: c.catalog);
     try {
-      final e = await api.generate(song: song.text.trim(), artist: artist.text.trim(), guitar: guitar.text.trim(), notes: wish.text.trim());
+      final r = await gen.generate(GenerationRequest(song: song.text.trim(), artist: artist.text.trim(), guitar: guitar.text.trim(), notes: wish.text.trim()));
+      final saved = await _addToLibrary(NewEntry(
+        preset: r.preset,
+        name: '${r.preset['name']}',
+        song: r.song,
+        artist: r.artist,
+        notes: r.notes,
+        tips: r.tips,
+        sources: r.sources,
+        origin: 'ai',
+        model: r.model,
+      ));
       if (!mounted) return;
       song.clear();
       artist.clear();
       wish.clear();
       await _refresh();
-      if (mounted) await _open(e);
+      if (mounted) await _open(saved);
     } catch (e) {
       if (mounted) _snack(e.toString());
     } finally {
+      gen.close();
       if (mounted) setState(() => generating = false);
     }
   }
@@ -95,77 +135,78 @@ class _SongsScreenState extends State<SongsScreen> {
   Widget build(BuildContext context) {
     final c = AmpScope.of(context);
     return ListenableBuilder(
-      listenable: api,
+      listenable: Listenable.merge([api, claude]),
       builder: (context, _) => RefreshIndicator(
         onRefresh: _refresh,
         child: ListView(padding: const EdgeInsets.fromLTRB(16, 12, 16, 24), children: [
           Row(children: [
             const Text('Songs', style: TextStyle(fontSize: 30, fontWeight: FontWeight.w600)),
             const Spacer(),
-            if (api.configured)
-              IconButton(
-                tooltip: 'Save the current sound to the library',
-                onPressed: c.edit == null ? null : () => _saveCurrent(context),
-                icon: const Icon(Icons.cloud_upload_outlined),
-              ),
-            IconButton(tooltip: 'Server', onPressed: () => _settings(context), icon: const Icon(Icons.dns_outlined)),
+            IconButton(
+              tooltip: 'Save the current sound to the library',
+              onPressed: c.edit == null ? null : () => _saveCurrent(context),
+              icon: const Icon(Icons.library_add_outlined),
+            ),
+            IconButton(tooltip: 'Claude and library settings', onPressed: () => _settings(context), icon: const Icon(Icons.settings_outlined)),
           ]),
           const SizedBox(height: 4),
-          if (!api.configured) _setupCard(context, c) else ...[
-            if (health != null && (!health!.claude || !health!.database)) _warning(health!),
-            _generateCard(context, c),
-            const SizedBox(height: 20),
-            _libraryHeader(),
-            const SizedBox(height: 8),
-            if (listError != null)
-              Padding(padding: const EdgeInsets.all(16), child: Text(listError!, style: const TextStyle(color: Palette.muted)))
-            else if (loading && entries.isEmpty)
-              const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator()))
-            else if (entries.isEmpty)
-              const Padding(
-                padding: EdgeInsets.all(24),
-                child: Text('No presets yet. Generate one from a song above, or save the amp\'s current sound.',
-                    textAlign: TextAlign.center, style: TextStyle(color: Palette.muted)),
-              )
-            else
-              for (final e in entries) _tile(context, c, e),
-          ],
+          if (claude.configured) _generateCard(context, c) else _keyCard(context, c),
+          if (serverNote != null) Padding(padding: const EdgeInsets.only(top: 12), child: _note(serverNote!)),
+          const SizedBox(height: 20),
+          _libraryHeader(),
+          const SizedBox(height: 8),
+          if (listError != null)
+            Padding(padding: const EdgeInsets.all(16), child: Text(listError!, style: const TextStyle(color: Palette.muted)))
+          else if (loading && entries.isEmpty)
+            const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator()))
+          else if (entries.isEmpty)
+            Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text(
+                  claude.configured
+                      ? 'No presets yet. Generate one from a song above, or save the amp\'s current sound.'
+                      : 'No presets yet. Save the amp\'s current sound, or import a shared preset from the Presets list.',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: Palette.muted)),
+            )
+          else
+            for (final e in entries) _tile(context, c, e),
         ]),
       ),
     );
   }
 
-  Widget _setupCard(BuildContext context, AmpClient c) => Container(
+  Widget _keyCard(BuildContext context, AmpClient c) => Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(color: Palette.card, borderRadius: BorderRadius.circular(14)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text('Connect to your Pocket amp server', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
+          Row(children: [
+            Icon(Icons.auto_awesome, color: c.accent, size: 20),
+            const SizedBox(width: 8),
+            const Expanded(child: Text('Presets from a song, made by Claude', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16))),
+          ]),
           const SizedBox(height: 8),
-          const Text('Song presets are made by Claude on your server, which also keeps the preset library. '
-              'Enter its address, for example https://192.168.1.20:8443.',
+          const Text(
+              'Type a song and Claude works out the guitar tone and builds a preset for your amp. '
+              'It uses your own Claude API key: create one in the Claude Console (platform.claude.com, API keys). '
+              'Each preset costs a few cents on your Anthropic account.',
               style: TextStyle(color: Palette.muted)),
           const SizedBox(height: 12),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: Colors.black),
             onPressed: () => _settings(context),
-            child: const Text('Set up'),
+            child: const Text('Add your API key'),
           ),
         ]),
       );
 
-  Widget _warning(ServerHealth h) => Container(
-        margin: const EdgeInsets.only(bottom: 12),
+  Widget _note(String text) => Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(color: const Color(0xFF3A2A14), borderRadius: BorderRadius.circular(12)),
         child: Row(children: [
-          const Icon(Icons.warning_amber, color: Color(0xFFE0A54A)),
+          const Icon(Icons.info_outline, color: Color(0xFFE0A54A)),
           const SizedBox(width: 10),
-          Expanded(
-            child: Text([
-              if (!h.claude) 'The server has no Anthropic API key, so it can\'t generate presets.',
-              if (!h.database) 'The server can\'t reach its database.',
-            ].join(' ')),
-          ),
+          Expanded(child: Text(text)),
         ]),
       );
 
@@ -219,17 +260,21 @@ class _SongsScreenState extends State<SongsScreen> {
                 : const Icon(Icons.auto_awesome),
             label: Text(generating ? 'Claude is working out the tone…' : 'Generate preset'),
           ),
-          if (generating)
-            const Padding(
-              padding: EdgeInsets.only(top: 8),
-              child: Text('Researching the gear can take a minute or two.',
-                  textAlign: TextAlign.center, style: TextStyle(color: Palette.faint, fontSize: 12)),
-            ),
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+                generating
+                    ? 'Researching the gear can take a minute or two. Keep the app open.'
+                    : 'With ${claudeModels.firstWhere((m) => m.id == claude.model).name}, on your API key',
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Palette.faint, fontSize: 12)),
+          ),
         ]),
       );
 
   Widget _libraryHeader() => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('LIBRARY', style: TextStyle(color: Palette.faint, fontSize: 11, letterSpacing: 2, fontWeight: FontWeight.w700)),
+        Text('LIBRARY · ${library.where.toUpperCase()}',
+            style: const TextStyle(color: Palette.faint, fontSize: 11, letterSpacing: 2, fontWeight: FontWeight.w700)),
         const SizedBox(height: 10),
         TextField(
           decoration: InputDecoration(
@@ -290,7 +335,7 @@ class _SongsScreenState extends State<SongsScreen> {
           trailing: Row(mainAxisSize: MainAxisSize.min, children: [
             if (e.favorite) Icon(Icons.star, color: c.accent, size: 18),
             const SizedBox(width: 4),
-            Icon(e.generated ? Icons.auto_awesome : Icons.memory, color: Palette.faint, size: 16),
+            Icon(_originIcon(e.origin), color: Palette.faint, size: 16),
           ]),
           onTap: () => _open(e),
         ),
@@ -301,6 +346,7 @@ class _SongsScreenState extends State<SongsScreen> {
   // ------------------------------------------------------------------ details
   Future<void> _open(LibraryEntry e) async {
     final c = AmpScope.of(context);
+    final lib = library;
     final action = await showModalBottomSheet<String>(
       context: context,
       isScrollControlled: true,
@@ -315,12 +361,12 @@ class _SongsScreenState extends State<SongsScreen> {
     if (!mounted || action == null) return;
     switch (action) {
       case 'load':
-        await _sendToAmp(e);
+        if (await loadPresetIntoAmp(context, presetFromJson(e.preset, c))) widget.onLoaded?.call();
       case 'share':
         await showShareSheet(context, exportJson(e.preset, c, song: e.song, artist: e.artist));
       case 'favorite':
         await runAction(context, () async {
-          await api.update(e.id, {'favorite': !e.favorite});
+          await lib.update(e.id, {'favorite': !e.favorite});
           await _refresh();
         });
       case 'rename':
@@ -338,7 +384,7 @@ class _SongsScreenState extends State<SongsScreen> {
         );
         if (name == null || name.isEmpty || !mounted) return;
         await runAction(context, () async {
-          await api.update(e.id, {'name': name, 'preset': {...e.preset, 'name': name}});
+          await lib.update(e.id, {'name': name, 'preset': {...e.preset, 'name': name}});
           await _refresh();
         });
       case 'delete':
@@ -346,7 +392,7 @@ class _SongsScreenState extends State<SongsScreen> {
           context: context,
           builder: (ctx) => AlertDialog(
             title: Text('Delete “${e.name}”?'),
-            content: const Text('It is removed from the server\'s library. Presets already on the amp stay.'),
+            content: Text('It is removed from the library ${lib.where}. Presets already on the amp stay.'),
             actions: [
               TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
               FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Delete')),
@@ -355,14 +401,10 @@ class _SongsScreenState extends State<SongsScreen> {
         );
         if (ok != true || !mounted) return;
         await runAction(context, () async {
-          await api.delete(e.id);
+          await lib.delete(e.id);
           await _refresh();
         });
     }
-  }
-
-  Future<void> _sendToAmp(LibraryEntry e) async {
-    if (await loadPresetIntoAmp(context, presetFromJson(e.preset, AmpScope.of(context)))) widget.onLoaded?.call();
   }
 
   Future<void> _saveCurrent(BuildContext context) async {
@@ -388,35 +430,85 @@ class _SongsScreenState extends State<SongsScreen> {
     if (ok != true || !mounted) return;
     final json = presetToJson(edit, c)..['name'] = name.text.trim().isEmpty ? edit.name : name.text.trim();
     await runAction(this.context, () async {
-      await api.add(preset: json, name: json['name'] as String, song: songC.text.trim(), artist: artistC.text.trim());
+      await _addToLibrary(NewEntry(preset: json, name: json['name'] as String, song: songC.text.trim(), artist: artistC.text.trim()));
       await _refresh();
       if (mounted) _snack('Saved to the library');
     });
   }
 
   Future<void> _settings(BuildContext context) async {
-    final url = TextEditingController(text: api.baseUrl.isEmpty ? api.defaultUrl : api.baseUrl);
+    final key = TextEditingController(text: claude.apiKey);
+    var model = claude.model;
+    final url = TextEditingController(text: api.explicit ? api.baseUrl : '');
     final tok = TextEditingController(text: api.token);
     String? status;
-    var busy = false;
+    var busy = false, showKey = false;
+    Widget heading(String t) => Padding(
+          padding: const EdgeInsets.only(top: 4, bottom: 4),
+          child: Text(t, style: const TextStyle(color: Palette.faint, fontSize: 11, letterSpacing: 2, fontWeight: FontWeight.w700)),
+        );
     await showDialog<void>(
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setState) => AlertDialog(
-          title: const Text('Pocket amp server'),
-          content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            TextField(
-              controller: url,
-              keyboardType: TextInputType.url,
-              decoration: const InputDecoration(labelText: 'Address', hintText: 'https://192.168.1.20:8443'),
+          title: const Text('Songs settings'),
+          content: SizedBox(
+            width: 460,
+            child: SingleChildScrollView(
+              child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                heading('CLAUDE'),
+                TextField(
+                  controller: key,
+                  obscureText: !showKey,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  decoration: InputDecoration(
+                    labelText: 'Your Claude API key',
+                    hintText: 'sk-ant-…',
+                    suffixIcon: IconButton(
+                      tooltip: showKey ? 'Hide' : 'Show',
+                      onPressed: () => setState(() => showKey = !showKey),
+                      icon: Icon(showKey ? Icons.visibility_off : Icons.visibility),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                DropdownButtonFormField<String>(
+                  initialValue: model,
+                  isExpanded: true,
+                  decoration: const InputDecoration(labelText: 'Model'),
+                  items: [
+                    for (final m in claudeModels)
+                      DropdownMenuItem(value: m.id, child: Text('${m.name} · ${m.note}', overflow: TextOverflow.ellipsis)),
+                  ],
+                  onChanged: (v) => setState(() => model = v ?? model),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                    'Create a key in the Claude Console (platform.claude.com, API keys). Usage is billed to that account. '
+                    'The key stays on this device and is only sent to Anthropic.'
+                    '${kIsWeb ? ' In a browser, scripts on this page could read it: use it only on your own devices.' : ''}',
+                    style: const TextStyle(color: Palette.muted, fontSize: 12)),
+                const SizedBox(height: 20),
+                heading('LIBRARY SERVER (OPTIONAL)'),
+                TextField(
+                  controller: url,
+                  keyboardType: TextInputType.url,
+                  decoration: const InputDecoration(labelText: 'Server address', hintText: 'https://192.168.1.20:8443'),
+                ),
+                TextField(
+                  controller: tok,
+                  obscureText: true,
+                  decoration: const InputDecoration(labelText: 'Server token, if it has one'),
+                ),
+                const SizedBox(height: 8),
+                const Text('A Pocket amp server with a database keeps one library for all your devices. '
+                    'Leave it empty to keep presets on this device.',
+                    style: TextStyle(color: Palette.muted, fontSize: 12)),
+                if (status != null) Padding(padding: const EdgeInsets.only(top: 12), child: Text(status!, style: const TextStyle(color: Color(0xFFE0A54A)))),
+              ]),
             ),
-            TextField(
-              controller: tok,
-              obscureText: true,
-              decoration: const InputDecoration(labelText: 'API token (if the server has one)'),
-            ),
-            if (status != null) Padding(padding: const EdgeInsets.only(top: 12), child: Text(status!, style: const TextStyle(color: Palette.muted))),
-          ]),
+          ),
           actions: [
             TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
             FilledButton(
@@ -427,10 +519,14 @@ class _SongsScreenState extends State<SongsScreen> {
                         busy = true;
                         status = 'Checking…';
                       });
-                      await api.configure(url.text, tok.text);
                       try {
-                        final h = await api.check();
-                        health = h;
+                        final k = key.text.trim();
+                        if (k.isNotEmpty && k != claude.apiKey) await checkClaudeKey(k);
+                        await claude.save(key: k, newModel: model);
+                        if (url.text.trim().isNotEmpty || api.explicit) {
+                          await api.configure(url.text, tok.text);
+                          if (api.explicit) await api.check();
+                        }
                         if (ctx.mounted) Navigator.pop(ctx);
                       } catch (e) {
                         setState(() => status = e.toString());
@@ -447,6 +543,18 @@ class _SongsScreenState extends State<SongsScreen> {
     if (mounted) _refresh();
   }
 }
+
+IconData _originIcon(String origin) => switch (origin) {
+      'ai' => Icons.auto_awesome,
+      'shared' => Icons.call_received,
+      _ => Icons.memory,
+    };
+
+String _originLabel(LibraryEntry e) => switch (e.origin) {
+      'ai' => 'Generated${e.model.isNotEmpty ? ' by ${e.model}' : ''}',
+      'shared' => 'Imported',
+      _ => 'Saved from the amp',
+    };
 
 class _Details extends StatelessWidget {
   const _Details({required this.entry, required this.client, required this.scroll});
@@ -479,8 +587,8 @@ class _Details extends StatelessWidget {
       Text(
         [
           if (tempo != null) '${tempo.round()} BPM',
-          'CPU ${(e.cpu / 10).toStringAsFixed(0)} %',
-          e.generated ? 'Generated${e.model.isNotEmpty ? ' by ${e.model}' : ''}' : 'Saved from the amp',
+          'CPU ${(presetCpu(e.preset, c.catalog) / 10).toStringAsFixed(0)} %',
+          _originLabel(e),
         ].join(' · '),
         style: const TextStyle(color: Palette.faint, fontSize: 12),
       ),

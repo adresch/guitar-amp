@@ -21,7 +21,7 @@ Everything is in this repository: the circuit boards (KiCad), the 3D-printed cas
 - **Bluetooth music**: play songs from your phone and jam along. The amp mixes them with the guitar at a level you set.
 - **Low latency**: 48 kHz audio with 1 ms buffers.
 - **The app** (Flutter) runs on iOS, Android, macOS, and in Chrome or Edge. It connects over Bluetooth LE or USB, and reconnects to your amp automatically if you want it to. Try it with no hardware: the built-in demo amp runs the real protocol.
-- **Song presets (optional, self-hosted)**: type a song and Claude builds a preset that sounds like it, saved in a preset library on your own server. See [server/](server/).
+- **Song presets**: type a song and Claude builds a preset that sounds like it, using your own Claude API key, straight from the app on every platform. Presets go to a library on the device, or on your own server if you run one with a database. See [server/](server/).
 - **Share presets**: a QR code, a short code to paste in any message (`pamp1:â€¦`) or a `.pamp` file. Import from the Presets list. Files uploaded to your amp (custom IRs, captures) stay behind.
 - **Firmware updates from the app or from a computer**, over USB or Bluetooth, for both chips. A failed update rolls back by itself.
 
@@ -57,7 +57,7 @@ Everything is in this repository: the circuit boards (KiCad), the 3D-printed cas
 | [firmware/common/](firmware/common/) | Protocol definitions shared by both firmwares | [docs/protocol.md](docs/protocol.md) |
 | [firmware/tools/](firmware/tools/) | Command-line tools: flash either chip over USB, upload IRs | |
 | [app/](app/) | The Flutter app | [docs/app.md](docs/app.md) |
-| [server/](server/) | Self-hosted server (Docker): the web app over HTTPS, song presets made by Claude, preset library in PostgreSQL | [server/README.md](server/README.md) |
+| [server/](server/) | Optional self-hosted server (Docker): the web app over HTTPS, and a shared preset library if given a PostgreSQL database | [server/README.md](server/README.md) |
 | [docs/](docs/) | Design notes, protocol, and plans for the next revisions | [docs/notes.md](docs/notes.md) |
 
 ## Getting started
@@ -111,7 +111,7 @@ cd firmware/esp32/host && make test && make e2e   # Bluetooth bridge, and app â†
 cd app && flutter test
 ```
 ```bash
-cd server && python -m pytest tests     # song-preset server (fake Claude client, no database)
+cd server && python -m pytest tests     # web app server and preset library (no database needed)
 ```
 
 `make render` in `firmware/daisy/host` renders every factory preset to a WAV file, so you can hear the DSP without a board.

@@ -1,8 +1,8 @@
-# Pocket amp server: the web app + the song-preset API (Claude) over self-signed HTTPS.
+# Pocket amp server: the web app over self-signed HTTPS, plus an optional preset library (PostgreSQL).
 #
 #   docker build -t pocket-amp .
 #   docker run -p 8443:8443 -v ./certs:/certs \
-#     -e ANTHROPIC_API_KEY=... -e DATABASE_URL=postgresql://... -e TLS_HOSTS=192.168.1.20 pocket-amp
+#     -e TLS_HOSTS=192.168.1.20 [-e DATABASE_URL=postgresql://...] pocket-amp
 #
 # See server/README.md for the Unraid setup.
 
