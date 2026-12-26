@@ -18,6 +18,7 @@ class Msg {
   static const ack = 0x7F;
   static const fwBegin = 0x80, fwChunk = 0x81, fwEnd = 0x82, fwProgress = 0x83;
   static const btGetInfo = 0xE0, btInfo = 0xE1, btSetName = 0xE2, btForgetAll = 0xE3;
+  static const espFwBegin = 0xE4, espFwChunk = 0xE5, espFwEnd = 0xE6, espFwProgress = 0xE7;
 }
 
 /// Which chip a firmware image is for, from its first bytes (§4.9). null = not a firmware image.

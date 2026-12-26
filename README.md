@@ -130,7 +130,7 @@ cd server && python -m pytest tests     # web app server and preset library (no 
 | Proto 1 board | Built and running (USB-powered) |
 | Daisy firmware | Running on the board. 315 tests pass on a computer. Voicings not yet tuned by ear |
 | ESP32 firmware | Running on the board: app over Bluetooth LE, Bluetooth music, updates through the Daisy |
-| App | Used with the real amp over Bluetooth (Android) and USB (Chrome). Not yet run on iOS |
+| App | Used with the real amp over Bluetooth (Android) and USB (Chrome). USB in the Android, macOS and Windows apps and Bluetooth firmware updates are written but not yet tried on the amp. iOS builds, not yet run on an iPhone |
 | Case | v2 designed: bottom, lid and button caps (93.5 × 71.3 × 29.7 mm) |
 | Brain module rev B | Schematic done, PCB placed and mostly routed |
 | Battery version | Planned: two 18650 cells in parallel, USB-C charging ([notes](docs/notes.md)) |

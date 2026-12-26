@@ -131,8 +131,16 @@ class _ConnectScreenState extends State<ConnectScreen> {
 
   /// The browser's port picker must open straight from the tap, before anything else is awaited.
   Future<void> _usb() async {
-    final t = await UsbTransport.pick();
-    if (t != null) await _open(t);
+    AmpTransport? t;
+    try {
+      t = await UsbTransport.pick();
+    } on StateError catch (e) {
+      if (mounted) setState(() => scanError = e.message);
+      return;
+    }
+    if (t == null) return;
+    if (mounted) setState(() => scanError = null);
+    await _open(t);
   }
 
   Future<void> _demo() async {

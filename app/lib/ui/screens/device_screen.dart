@@ -120,7 +120,7 @@ class _DeviceScreenState extends State<DeviceScreen> {
       const Text('ABOUT', style: TextStyle(color: Palette.faint, fontSize: 11, letterSpacing: 2, fontWeight: FontWeight.w700)),
       ListTile(
         title: const Text('Amp firmware'),
-        subtitle: const Text('Update from a pocket_amp.bin file'),
+        subtitle: const Text('Update from pocket_amp.bin, or pocket_amp_esp32.bin for Bluetooth'),
         trailing: Row(mainAxisSize: MainAxisSize.min, children: [
           Text(v(c.fwDaisy)),
           const SizedBox(width: 8),

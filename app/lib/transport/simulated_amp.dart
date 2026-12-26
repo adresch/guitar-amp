@@ -6,6 +6,8 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart' show sha256;
+
 import '../protocol/protocol.dart';
 import 'transport.dart';
 
@@ -43,6 +45,17 @@ class SimulatedAmp implements AmpTransport {
 
   /// Simulated BLE latency.
   Duration latency = const Duration(milliseconds: 12);
+
+  /// Bluetooth (ESP32) firmware version, kept across reconnects so a demo update shows up.
+  List<int> espFw = [0, 1, 0];
+
+  /// Tests: drop this chunk offset once, like a lost BLE packet, to exercise the window resend.
+  int? dropEspChunkOnce;
+
+  // ESP32 update in progress (mirrors firmware/esp32/core/pa_bridge.c).
+  BytesBuilder? _ota;
+  int _otaSize = 0, _otaChunk = 0;
+  List<int> _otaSha = const [];
 
   @override
   Future<void> connect() async {
@@ -137,7 +150,7 @@ class SimulatedAmp implements AmpTransport {
         final w = ByteWriter()
           ..u8(1)
           ..u8(0)
-          ..bytes([0, 1, 0, 0, 1, 0])
+          ..bytes([0, 1, 0, ...espFw])
           ..u8(1)
           ..str('DEMO00000000', 12)
           ..u32(_hash)
@@ -334,8 +347,46 @@ class SimulatedAmp implements AmpTransport {
           ..u8(0)
           ..u8(0)
           ..u8(0)
-          ..bytes([0, 1, 0]);
+          ..bytes(espFw);
         _out(Msg.btInfo, s, w.take());
+      case Msg.espFwBegin:
+        final size = r.u32();
+        _otaSha = f.payload.sublist(4, 36);
+        if (size == 0) return _ack(s, Status.storageError);
+        _ota = BytesBuilder();
+        _otaSize = size;
+        _otaChunk = 0;
+        _out(Msg.ack, s, [Status.ok, 508 & 0xFF, 508 >> 8]); // detail = max chunk
+      case Msg.espFwChunk:
+        final ota = _ota;
+        if (ota == null) return _ack(s, Status.wrongState);
+        final off = r.u32();
+        final data = f.payload.sublist(4);
+        if (off == dropEspChunkOnce) {
+          dropEspChunkOnce = null;
+          return; // lost on the way: no ACK, and the chunks after it are refused
+        }
+        if (off + data.length > _otaSize) return _ack(s, Status.badArg);
+        if (_otaChunk == 0) _otaChunk = data.length;
+        final windowEnd = (off ~/ _otaChunk) % 8 == 7 || off + data.length == _otaSize;
+        if (off + data.length <= ota.length) {
+          if (windowEnd) _ack(s, Status.ok);
+          return;
+        }
+        if (off != ota.length) return _ack(s, Status.wrongState);
+        ota.add(data);
+        if (windowEnd) _ack(s, Status.ok);
+      case Msg.espFwEnd:
+        final ota = _ota;
+        _ota = null;
+        if (ota == null) return _ack(s, Status.wrongState);
+        final image = ota.takeBytes();
+        if (image.length != _otaSize) return _ack(s, Status.badArg);
+        if (sha256.convert(image).bytes.toString() != _otaSha.toString()) return _ack(s, Status.crcMismatch);
+        _ack(s, Status.ok);
+        // The new image's version, from its ESP-IDF app description (offset 0x20 + 0x10, "x.y.z").
+        final m = RegExp(r'(\d+)\.(\d+)\.(\d+)').firstMatch(String.fromCharCodes(image.sublist(0x30, math.min(image.length, 0x50)).where((b) => b != 0)));
+        espFw = m == null ? [espFw[0], espFw[1], espFw[2] + 1] : [for (var i = 1; i <= 3; i++) int.parse(m.group(i)!)];
       default:
         if (s != 0) _ack(s, Status.unknownType);
     }

@@ -543,6 +543,45 @@ class AmpClient extends ChangeNotifier {
     throw StateError('Updated, but the amp did not reconnect: connect to it again');
   }
 
+  /// Updates the Bluetooth (ESP32) firmware (§4.10). Over Bluetooth the frames go straight to the
+  /// ESP32; over USB the Daisy passes them through. The ESP32 writes the image to its spare slot,
+  /// checks the SHA-256, reboots into it (rolling back on its own if it fails to start), and the
+  /// app connects again. [onStage] gets 'Preparing', 'Sending', 'Checking' and 'Restarting'.
+  Future<void> updateEspFirmware(Uint8List image,
+      {void Function(String)? onStage,
+      void Function(double)? onProgress,
+      Duration restartWait = const Duration(seconds: 6)}) async {
+    final t = _t;
+    if (t == null) throw StateError('Not connected');
+    if (firmwareTarget(image) != FirmwareTarget.esp32) throw StateError('This is not a Bluetooth (ESP32) firmware file');
+    // BEGIN erases the ESP32's spare slot first, which takes several seconds; a retry would restart it.
+    onStage?.call('Preparing');
+    final begin = await request(
+        Msg.espFwBegin, (ByteWriter()..u32(image.length)..bytes(sha256.convert(image).bytes)).take(),
+        timeout: const Duration(seconds: 30), retries: 0);
+    var chunk = 512; // an 8-chunk window fits the Daisy's and the ESP32's buffers
+    if (begin.payload.length >= 3) {
+      final max = ByteData.sublistView(begin.payload).getUint16(1, Endian.little);
+      if (max > 0) chunk = math.min(chunk, max);
+    }
+    onStage?.call('Sending');
+    await _sendChunks(Msg.espFwChunk, image, chunk, onProgress);
+    onStage?.call('Checking');
+    await request(Msg.espFwEnd, [], timeout: const Duration(seconds: 20), retries: 0);
+
+    // The ESP32 reboots 0.5 s after its ACK. Over Bluetooth the link drops with it; over USB the
+    // Daisy stays up and learns the new version from the ESP32's BT_INFO once it has started.
+    onStage?.call('Restarting');
+    await Future<void>.delayed(restartWait);
+    for (var attempt = 0; attempt < 6; attempt++) {
+      await connect(t);
+      // Ready, and the Daisy already knows the ESP32's new version (or it has had 12 s to learn it).
+      if (state == LinkState.ready && (fwEsp.any((x) => x != 0) || attempt >= 2)) break;
+      await Future<void>.delayed(const Duration(seconds: 3));
+    }
+    if (state != LinkState.ready) throw StateError('Updated, but the amp did not reconnect: connect to it again');
+  }
+
   /// Converts a WAV (or .pair) file and uploads it as a cab IR. Returns its file ID.
   Future<int> uploadIr(String name, Uint8List file, {void Function(double)? onProgress}) =>
       uploadFile(FileKind.ir, name, irFromFile(file), onProgress: onProgress);

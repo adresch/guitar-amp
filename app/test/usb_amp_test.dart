@@ -91,4 +91,24 @@ void main() {
     if (want != null) expect(c.fwDaisy.join('.'), want);
     await c.disconnect();
   }, timeout: const Timeout(Duration(seconds: 120)), skip: port == null || fw == null ? 'set AMP_TCP and AMP_FW' : false);
+
+  final espFw = Platform.environment['AMP_ESP_FW'];
+  test('updates the Bluetooth (ESP32) firmware through the Daisy and reconnects', () async {
+    final t = _TcpUsb(port!);
+    final c = AmpClient();
+    await c.connect(t);
+    expect(c.isReady, isTrue);
+    final before = c.fwEsp.join('.');
+    final image = File(espFw!).readAsBytesSync();
+    final stages = <String>[];
+    var progress = 0.0;
+    final sw = Stopwatch()..start();
+    await c.updateEspFirmware(image, onStage: stages.add, onProgress: (v) => progress = v);
+    // ignore: avoid_print
+    print('ESP32 firmware $before -> ${c.fwEsp.join('.')}: ${image.length} B, ${sw.elapsedMilliseconds} ms in all');
+    expect(stages, ['Preparing', 'Sending', 'Checking', 'Restarting']);
+    expect(progress, 1.0);
+    expect(c.isReady, isTrue);
+    await c.disconnect();
+  }, timeout: const Timeout(Duration(seconds: 180)), skip: port == null || espFw == null ? 'set AMP_TCP and AMP_ESP_FW' : false);
 }
