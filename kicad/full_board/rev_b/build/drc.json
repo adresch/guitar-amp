@@ -1,0 +1,566 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-17T18:59:46",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "key": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "key": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "key": "silk_edge_clearance"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        },
+        {
+            "description": "Footprint doesn't match copy in library",
+            "key": "lib_footprint_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.99.0",
+    "schematic_parity": [
+        {
+            "description": "Field 'MPN' differs (PCB: 'S2B-XH-A(LF)(SN)', Schematic: 'B2B-XH-A(LF)(SN)')",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 124.1,
+                        "y": 125.3
+                    },
+                    "uuid": "3f356d25-57ba-46d1-bdda-8b0032fef411"
+                }
+            ],
+            "pos": {
+                "x": 124.1,
+                "y": 125.3
+            },
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        }
+    ],
+    "source": "guitar_amp.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [+3V3] on F.Cu, length 1.8250 mm",
+                    "pos": {
+                        "x": 100.6,
+                        "y": 75.775
+                    },
+                    "uuid": "e4ffeecc-b093-4ef7-818f-d81115caba43"
+                },
+                {
+                    "description": "Pad 7 [+3V3] of U12 on F.Cu",
+                    "pos": {
+                        "x": 98.3625,
+                        "y": 77.825
+                    },
+                    "uuid": "3950c199-5eab-49be-b06c-7aedf45a37ae"
+                }
+            ],
+            "pos": {
+                "x": 100.6,
+                "y": 75.775
+            },
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 73 [USB_INT_N] of U9 on F.Cu",
+                    "pos": {
+                        "x": 130.6625,
+                        "y": 98.75
+                    },
+                    "uuid": "205b949f-538f-4e9f-affc-5b191665784e"
+                },
+                {
+                    "description": "Pad 5 [USB_INT_N] of U5 on F.Cu",
+                    "pos": {
+                        "x": 147.45,
+                        "y": 110.3375
+                    },
+                    "uuid": "ef158a04-5593-42a1-8006-2195fdef391c"
+                }
+            ],
+            "pos": {
+                "x": 130.6625,
+                "y": 98.75
+            },
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 5 [USB_INT_N] of U5 on F.Cu",
+                    "pos": {
+                        "x": 147.45,
+                        "y": 110.3375
+                    },
+                    "uuid": "ef158a04-5593-42a1-8006-2195fdef391c"
+                },
+                {
+                    "description": "Pad 1 [USB_INT_N] of R22 on F.Cu",
+                    "pos": {
+                        "x": 153.6,
+                        "y": 100.425
+                    },
+                    "uuid": "0cc65105-3ead-4519-90bb-ee55f8c151a6"
+                }
+            ],
+            "pos": {
+                "x": 147.45,
+                "y": 110.3375
+            },
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 98 [/MCU: STM32H723, clock, boot, SWD, microSD, controls/SD_D0] of U9 on F.Cu",
+                    "pos": {
+                        "x": 130.6625,
+                        "y": 86.25
+                    },
+                    "uuid": "d299159a-709f-4d6e-90bd-b77884b66543"
+                },
+                {
+                    "description": "Pad 1 [/MCU: STM32H723, clock, boot, SWD, microSD, controls/SD_D0] of R15 on F.Cu",
+                    "pos": {
+                        "x": 137.0,
+                        "y": 70.325
+                    },
+                    "uuid": "88e34608-fe81-41c4-9f11-0af5a85f5db5"
+                }
+            ],
+            "pos": {
+                "x": 130.6625,
+                "y": 86.25
+            },
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/MCU: STM32H723, clock, boot, SWD, microSD, controls/SD_D0] of R15 on F.Cu",
+                    "pos": {
+                        "x": 137.0,
+                        "y": 70.325
+                    },
+                    "uuid": "88e34608-fe81-41c4-9f11-0af5a85f5db5"
+                },
+                {
+                    "description": "Pad 7 [/MCU: STM32H723, clock, boot, SWD, microSD, controls/SD_D0] of J4 on F.Cu",
+                    "pos": {
+                        "x": 136.925,
+                        "y": 51.35
+                    },
+                    "uuid": "e8428986-33fb-45ba-a776-9b0e0151bac4"
+                }
+            ],
+            "pos": {
+                "x": 137.0,
+                "y": 70.325
+            },
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [/MCU: STM32H723, clock, boot, SWD, microSD, controls/SD_D1] on B.Cu, length 2.0966 mm",
+                    "pos": {
+                        "x": 147.0468,
+                        "y": 66.4145
+                    },
+                    "uuid": "30c01403-b599-40f5-9605-0d50ae319522"
+                },
+                {
+                    "description": "Pad 1 [/MCU: STM32H723, clock, boot, SWD, microSD, controls/SD_D1] of R16 on F.Cu",
+                    "pos": {
+                        "x": 138.7,
+                        "y": 70.325
+                    },
+                    "uuid": "455b66f3-2229-4136-8094-43d8911743f3"
+                }
+            ],
+            "pos": {
+                "x": 147.0468,
+                "y": 66.4145
+            },
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 6 [I2C_SCL] of U5 on F.Cu",
+                    "pos": {
+                        "x": 146.95,
+                        "y": 110.3375
+                    },
+                    "uuid": "dacc86f5-7cbc-4ebc-b5fd-dacf774417d8"
+                },
+                {
+                    "description": "Pad 1 [I2C_SCL] of R20 on F.Cu",
+                    "pos": {
+                        "x": 153.6,
+                        "y": 95.825
+                    },
+                    "uuid": "5e9f1415-71b0-4c40-9487-dcb100dd01fd"
+                }
+            ],
+            "pos": {
+                "x": 146.95,
+                "y": 110.3375
+            },
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [I2C_SCL] of R20 on F.Cu",
+                    "pos": {
+                        "x": 153.6,
+                        "y": 95.825
+                    },
+                    "uuid": "5e9f1415-71b0-4c40-9487-dcb100dd01fd"
+                },
+                {
+                    "description": "Pad 139 [I2C_SCL] of U9 on F.Cu",
+                    "pos": {
+                        "x": 113.75,
+                        "y": 79.3375
+                    },
+                    "uuid": "c0acdc9c-7924-4e3b-9771-712f09ea1f3d"
+                }
+            ],
+            "pos": {
+                "x": 153.6,
+                "y": 95.825
+            },
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Power: charger + regulators/ISET] of R2 on F.Cu",
+                    "pos": {
+                        "x": 128.5375,
+                        "y": 108.138
+                    },
+                    "uuid": "2175274a-bd33-4983-8762-677c890d3416"
+                },
+                {
+                    "description": "Pad 10 [/Power: charger + regulators/ISET] of U1 on F.Cu",
+                    "pos": {
+                        "x": 128.5375,
+                        "y": 111.75
+                    },
+                    "uuid": "44e6fd9f-2677-4b44-9e7a-66687a11840a"
+                }
+            ],
+            "pos": {
+                "x": 128.5375,
+                "y": 108.138
+            },
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 11 [/Power: charger + regulators/TS] of U1 on F.Cu",
+                    "pos": {
+                        "x": 128.5375,
+                        "y": 112.25
+                    },
+                    "uuid": "bacc1356-1f72-4be6-acae-7aceb829f552"
+                },
+                {
+                    "description": "Track [/Power: charger + regulators/TS] on F.Cu, length 1.3120 mm",
+                    "pos": {
+                        "x": 125.176,
+                        "y": 112.0555
+                    },
+                    "uuid": "bf1ed385-0150-4d6f-a255-10dedefd7f67"
+                }
+            ],
+            "pos": {
+                "x": 128.5375,
+                "y": 112.25
+            },
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 22 [/Power: charger + regulators/REGN] of U1 on F.Cu",
+                    "pos": {
+                        "x": 132.4625,
+                        "y": 111.25
+                    },
+                    "uuid": "4ca4c1d5-6eb6-4774-829e-c42974b88c16"
+                },
+                {
+                    "description": "Pad 1 [/Power: charger + regulators/REGN] of R64 on F.Cu",
+                    "pos": {
+                        "x": 125.176,
+                        "y": 110.4055
+                    },
+                    "uuid": "953758f8-a3cb-4b7a-be53-db4c7330c339"
+                }
+            ],
+            "pos": {
+                "x": 132.4625,
+                "y": 111.25
+            },
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Power: charger + regulators/REGN] of C87 on F.Cu",
+                    "pos": {
+                        "x": 133.862,
+                        "y": 113.212
+                    },
+                    "uuid": "e0ed1e23-3775-47a7-b568-99870caf7a2f"
+                },
+                {
+                    "description": "Pad 22 [/Power: charger + regulators/REGN] of U1 on F.Cu",
+                    "pos": {
+                        "x": 132.4625,
+                        "y": 111.25
+                    },
+                    "uuid": "4ca4c1d5-6eb6-4774-829e-c42974b88c16"
+                }
+            ],
+            "pos": {
+                "x": 133.862,
+                "y": 113.212
+            },
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 23 [/Power: charger + regulators/PMID] of U1 on F.Cu",
+                    "pos": {
+                        "x": 132.4625,
+                        "y": 110.75
+                    },
+                    "uuid": "b883cd88-21db-419c-9786-a1d85ca41204"
+                },
+                {
+                    "description": "Pad 1 [/Power: charger + regulators/PMID] of C88 on F.Cu",
+                    "pos": {
+                        "x": 135.344,
+                        "y": 110.75
+                    },
+                    "uuid": "1dfebe43-8ad9-4c12-bfee-5a6f9e7e2477"
+                }
+            ],
+            "pos": {
+                "x": 132.4625,
+                "y": 110.75
+            },
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/Audio: guitar in, phones, line out/HPVDD] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 135.0,
+                        "y": 66.0
+                    },
+                    "uuid": "6d59299e-d0a6-4f86-a55c-a4802b7cfaad"
+                }
+            ],
+            "layer": "F.Cu",
+            "pos": {
+                "x": 135.0,
+                "y": 66.0
+            },
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/Power: charger + regulators/SW_5V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 143.0,
+                        "y": 102.0
+                    },
+                    "uuid": "43981e40-aa72-4b93-bbbe-cff74fdd2a5b"
+                }
+            ],
+            "layer": "F.Cu",
+            "pos": {
+                "x": 143.0,
+                "y": 102.0
+            },
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [SAI1_SD_B] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 103.0,
+                        "y": 82.0
+                    },
+                    "uuid": "17f3178c-e89b-47e2-ad7c-7e30fe727787"
+                }
+            ],
+            "layer": "F.Cu",
+            "pos": {
+                "x": 103.0,
+                "y": 82.0
+            },
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [QSPI_IO1] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 95.0,
+                        "y": 94.0
+                    },
+                    "uuid": "ca06ccb0-6e56-4956-82de-a3b8d8042d69"
+                }
+            ],
+            "layer": "F.Cu",
+            "pos": {
+                "x": 95.0,
+                "y": 94.0
+            },
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/Audio: guitar in, phones, line out/LINE_L_AC] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 111.0,
+                        "y": 70.0
+                    },
+                    "uuid": "1ede17e1-8dcb-4395-9d65-6e4c85113ebd"
+                }
+            ],
+            "layer": "F.Cu",
+            "pos": {
+                "x": 111.0,
+                "y": 70.0
+            },
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [unconnected-(J9-NC/TDI-Pad8)] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 143.0,
+                        "y": 78.0
+                    },
+                    "uuid": "59ca978e-ce45-4efe-b3f3-5e4dc4303a87"
+                }
+            ],
+            "layer": "F.Cu",
+            "pos": {
+                "x": 143.0,
+                "y": 78.0
+            },
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/Power: charger + regulators/CHG_LED_A] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 135.0,
+                        "y": 106.0
+                    },
+                    "uuid": "3206f2d3-8e00-40c4-9f2b-3159ea2e76bc"
+                }
+            ],
+            "layer": "F.Cu",
+            "pos": {
+                "x": 135.0,
+                "y": 106.0
+            },
+            "severity": "warning",
+            "type": "via_dangling"
+        }
+    ]
+}

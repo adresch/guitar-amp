@@ -4,8 +4,26 @@
     {
       "name": "app-web",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "app/build/web"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "--directory",
+        "app/build/web"
+      ],
       "port": 8765
+    },
+    {
+      "name": "render3d",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8766",
+        "--directory",
+        "/private/tmp/claude-501/s/001360167702/scratchpad/render3d"
+      ],
+      "port": 8766
     }
   ]
 }

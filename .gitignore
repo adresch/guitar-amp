@@ -21,6 +21,7 @@ firmware/daisy/build/
 firmware/esp32/build/
 firmware/esp32/sdkconfig.old
 firmware/daisy/host/out/
+firmware/daisy/host/build/
 
 # Tool output
 tools/build/

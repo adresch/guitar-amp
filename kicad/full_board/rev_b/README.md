@@ -3,7 +3,7 @@
 This is the [rev A full board](../README.md) (battery, charger, microSD, line out, ESP32) without the Daisy Seed. The [brain rev B](../../brain/rev_b/README.md) parts are put down directly on the board in its place: STM32H723, PSRAM, QSPI flash, PCM3060 codec.
 
 Status:
-- **Schematic:** generated from [design.py](design.py). `verify.py` checks it: 192 symbols, 125 nets and 621 pin connections all match the design. KiCad ERC reports 0 violations. PDF: [guitar_amp_schematic.pdf](guitar_amp_schematic.pdf).
+- **Schematic:** first generated from [design.py](design.py), then edited in KiCad (battery protection, charger settings, battery connector; see *Battery and power*). The KiCad files are now the source of truth: design.py, placement.py and `verify.py` describe the generated version and are not kept in sync. ERC: 0 errors, 1 warning (U8 ESP32 symbol differs from the newer KiCad library copy; cosmetic). PDF: [guitar_amp_schematic.pdf](guitar_amp_schematic.pdf) (from the generated version).
 - **PCB:** parts placed, not routed ([placement.py](placement.py), [render](board_top.png)). 98 × 80 mm, 4 layers, **all parts on the top side** (single-sided load). DRC: 0 violations and 0 schematic-parity issues; the 499 open connections are the routing still to do.
 - Part stock not checked. The passives the brain already chose parts for reuse those parts. The others keep rev A's generic descriptions.
 
@@ -26,6 +26,23 @@ All the other signals that went to a Daisy pin now go to the MCU pin the Daisy u
 The 5 V boost stays because the PCM3060 needs 4.5 V or more on VCC. Without the Daisy's 5 V → 3.3 V LDO (about 0.3 W at full load), battery life should improve a lot. The README's phase-2 note estimated about +30 %. Not measured.
 
 **3.3 V budget (TPS63001):** H723 about 0.15 A, ESP32 up to 0.35 A peaks, SD card 0.1 A, memories, codec and phones amp about 0.1 A: around 0.7 A peak. The TPS63001 gives 1.2 A in buck mode and 0.8 A in boost mode (VIN > 2.4 V). That is enough, with little margin when the cell is low. If the bring-up shows brown-outs, move to the TPS63020.
+
+## Battery and power
+
+**Pack:** two bare 21700 cells in a holder behind the board, in parallel (1S2P, about 10 Ah), on two leads to **J1**, a JST XH side-entry header (S2B-XH-A, 3 A per pin). The cells have no protection PCB, so the board protects them.
+
+**Protection (U14, Q3, Q4):** DW01A with two AO3400A N-FETs back to back in the negative lead. The cell's minus is `BATT_N`; the board's GND is the pack minus after the FETs. Q3 (gate = OD) opens on over-discharge (2.4 V) and over-current; Q4 (gate = OC) opens on over-charge (4.3 V). R62 100 Ω + C85 100 nF filter the DW01A supply; R63 1 kΩ is its current-sense input. Over-current trips at 150 mV across Q3 + Q4 (about 60–80 mΩ), so about 2–2.5 A, with short-circuit cut-off at about 1.35 V. The board draws at most about 1.2 A charging and about 1 A playing at a low cell. 2.4 V is below what a 21700 should see: the firmware should switch off at about 3.2 V on the PA3 sense (below).
+
+**Reverse polarity:** Q2 (AO3401A P-FET in the plus lead, gate to GND) stays. In the minus lead, the body diode of Q4 also blocks.
+
+**Charger (U1, BQ24074):** set for the 10 Ah pack.
+- R2 `ISET` 750 Ω: 1.19 A fast charge (was 1 kΩ, 0.89 A).
+- R3 `ILIM` 1.1 kΩ: 1.41 A input limit (the part's maximum is 1.5 A). The system load takes its share first (power path), so charging slows while playing.
+- R4 `TMR` 0 Ω to VSS: **safety timers off**. The longest timer (72 kΩ, 9.6 h nominal, 7.2 h worst case) is shorter than a full charge of 10 Ah at 1.2 A (about 9–10 h), so it would fault mid-charge. Termination (ITERM), the DW01A's 4.3 V over-charge cut-off and the charger's thermal regulation stay in place. Fit 72 kΩ to get the timer back.
+- R1 `TS`: fixed 10 kΩ to GND. The pack has no thermistor lead, so the resistor stands in for a 10 kΩ NTC at 25 °C, as the datasheet allows. The charger does not see the cell temperature: keep the pack away from heat while charging.
+- Full charge from empty takes about 9–10 h. Charging at 1.2 A from 5 V dissipates about 1.7 W in the BQ24074 at 3.6 V, so it will fold back under thermal regulation. A faster charge needs a switching charger (see open question in HANDOFF.md).
+
+**Battery sense:** R11/R12 1 MΩ/1 MΩ from VBAT to PA3 with C15 100 nF: 4.2 V reads as 2.1 V, well inside the 3.3 V ADC range.
 
 ## Floor plan
 
